@@ -1,0 +1,60 @@
+site_name: ThinPAD · RV32 与 INT8 NPU
+site_author: Gin
+site_url: https://gingyj.github.io/cod-docs/
+repo_url: https://github.com/GinGYJ/cod-docs
+repo_name: GinGYJ/cod-docs
+edit_uri: ""
+use_directory_urls: false
+theme:
+  name: material
+  language: zh
+  font: false
+  icon:
+    logo: material/memory
+  palette:
+    - scheme: default
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: 夜间模式
+    - scheme: slate
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: 日间模式
+  features: [navigation.top, navigation.footer, navigation.sections, toc.follow, search.highlight, content.code.copy]
+extra:
+  generator: false
+extra_css: [style.css]
+plugins:
+  - search:
+      lang: [zh, en]
+  - offline
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+nav:
+  - 实验概览: index.md
+  - RV32 处理器:
+      - 五级流水线数据通路: cpu.md
+      - 数据前传与停顿: hazards.md
+      - 分支预测与存储系统: memory.md
+      - 异常、中断与 Sv32: privilege.md
+      - 总线与外设: soc.md
+  - 整机验证:
+      - 监控程序运行结果展示: monitor.md
+      - 功能回归与性能探针: tests.md
+  - INT8 矩阵加速器:
+      - 硬件与数据流: npu.md
+      - 分块与软件调度: kernel.md
+      - 性能评测与优化: perf.md
+      - 周期分解与 Roofline: analysis.md
+  - 答辩与复现:
+      - 思考题: questions.md
+      - 现场演示与分工: defense.md
