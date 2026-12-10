@@ -1,0 +1,2 @@
+window,cycles,weight,multiply,L0A_read,L0B_read,L0C_read,L0C_write,mmio_data,mmio_control,compute_only,ifetch_bus,data_bus,other,ic_hits,ic_misses
+0,16408,0,0,0,0,0,0,0,0,0,21,8192,8195,6140,7
