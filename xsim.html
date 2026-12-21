@@ -1,0 +1,1523 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+        <meta name="description" content="第 22 组 ThinPAD 实验报告。五级流水线、8×8 权重驻留阵列、双缓冲与实板测量。">
+
+
+        <meta name="author" content="Gin">
+
+
+        <link rel="canonical" href="https://gingyj.github.io/cod-docs/xsim.html">
+
+
+        <link rel="prev" href="debug.html">
+
+
+        <link rel="next" href="board-results.html">
+
+
+
+
+
+      <link rel="icon" href="assets/images/favicon.png">
+
+
+
+
+        <title>Vivado 仿真波形 - 计算机组成原理大实验 · 第 22 组</title>
+
+
+
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+
+
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+
+
+
+
+
+
+
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+
+
+
+
+
+
+      <link rel="stylesheet" href="style.css">
+
+      <link rel="stylesheet" href="report.css">
+
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+  </head>
+
+
+
+
+
+
+
+
+
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#vivado" class="md-skip">
+          跳转至
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-header__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            计算机组成原理大实验 · 第 22 组
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              Vivado 仿真波形
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+        <form class="md-header__option" data-md-component="palette">
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
+
+      <label class="md-header__button md-icon" title="夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
+
+      <label class="md-header__button md-icon" title="日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+
+
+</form>
+
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+
+
+        <label class="md-header__button md-icon" for="__search">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+      <div class="md-header__source">
+        <a href="https://github.com/GinGYJ/cod-docs" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GinGYJ/cod-docs
+  </div>
+</a>
+      </div>
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-nav__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
+
+    </a>
+    计算机组成原理大实验 · 第 22 组
+  </label>
+
+    <div class="md-nav__source">
+      <a href="https://github.com/GinGYJ/cod-docs" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GinGYJ/cod-docs
+  </div>
+</a>
+    </div>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    实验报告
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+
+
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    RV32 处理器
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    RV32 处理器
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="cpu.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    五级流水线数据通路
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="hazards.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    数据前递与停顿
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="memory.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    分支预测与存储系统
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="privilege.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    异常、中断与 Sv32
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="tests.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    专项实验与整机回归
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+
+
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    系统与外设
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    系统与外设
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="soc.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    总线、SRAM 与 GPIO
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="video.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    按键与 VGA 实板演示
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="monitor.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    监控程序与处理器实测
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+
+
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    INT8 矩阵加速器
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    INT8 矩阵加速器
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="npu.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    硬件与数据流
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="kernel.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    片上分块与双缓冲
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="perf.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    矩阵乘法实板性能
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="analysis.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    四阶段对比与周期分解
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    调试与验证
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--active">
+
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+
+
+
+
+
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+
+      <a href="xsim.html" class="md-nav__link md-nav__link--active">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#dep" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        数据相关
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#branch" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        动态分支预测
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#cache" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        ICache 和 DCache
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#mul" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        位运算、乘法和计数器
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#tlb" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Sv32、异常及中断
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#gpio" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        GPIO 按键中断
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#vga" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        VGA 显存读写
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#dual" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        双缓冲与 DMA 写回
+
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    附录
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="questions.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    思考题
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="defense.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    验证范围与复现
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#dep" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        数据相关
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#branch" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        动态分支预测
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#cache" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        ICache 和 DCache
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#mul" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        位运算、乘法和计数器
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#tlb" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Sv32、异常及中断
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#gpio" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        GPIO 按键中断
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#vga" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        VGA 显存读写
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#dual" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        双缓冲与 DMA 写回
+
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+
+              <article class="md-content__inner md-typeset">
+
+
+
+
+
+<h1 id="vivado">Vivado 仿真波形<a class="headerlink" href="#vivado" title="Permanent link">&para;</a></h1>
+<p>我们用 Vivado 2024.2 的 XSim 对 <code>cpu-final</code> 进行行为仿真。<code>report_tb</code> 实例化工程中的 <code>sim_top</code>，系统时钟 40 MHz，像素时钟 50 MHz。复位保持八拍。首个有效上升沿为 212.5 ns，记作第 0 拍，此后每拍间隔 25 ns。这里的拍号从复位释放后开始，原 Verilator 记录沿用各自的时间戳。</p>
+<p>波形图从 XSim 导出的 VCD 中抽取各上升沿前的稳定值，用 tikz-timing 排版。周期、寄存器编号和计数器用十进制，数据及地址用十六进制。无效拍保留信号原值，阴影表示未确定的总线值。原生 WDB 随本地报告附件提供，层次路径为 <code>/report_tb</code>。</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>仿真条件</th>
+<th>本页采用的波形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>original</code></td>
+<td><code>dbd267d</code> 工程原始 RTL</td>
+<td>前递、BHT、BTB、Cache、显存接口</td>
+</tr>
+<tr>
+<td><code>comb</code></td>
+<td>只将 <code>rv_wb</code> 两路读函数调用放入 <code>always_comb</code></td>
+<td>位操作、乘法、计数器、异常、分页、中断、GPIO、DMA</td>
+</tr>
+</tbody>
+</table>
+<p>两种写法使用相同的测试顶层。<a href="debug.html#wb">原版失败及读口对照</a>保留了两种波形。原工程 <code>mem_cpu_ack</code> 的声明在使用之后，编译使用 <code>xvlog -relax</code>。仿真 0 ns 时 <code>rv_ex</code> 的 <code>unique case</code> 产生过未匹配警告。以下只说明所列采样窗口。</p>
+<p>原版 <code>smoke</code>、<code>zmmul</code>、<code>overlap</code> 分别在第 100、158、546 拍向串口写 F。<code>tlb</code> 原版前 340 拍出现 42 次陷入，未得到预期的页表访问结果。对照版三个程序分别写 B、Z、P，<code>tlb</code> 同一时段未陷入。部分测试只取了指定窗口，未见结束字符的窗口只用于分析信号，不能据此判定整个程序通过。</p>
+<p><a href="measurements/xsim-vcd.zip">下载本页及读口对照的原始 VCD</a>　<a href="measurements/xsim.csv">逐拍数据 CSV</a>　<a href="https://github.com/GinGYJ/cod-docs/tree/main/experiments/xsim">测试程序与采样脚本</a></p>
+<h2 id="dep">数据相关<a class="headerlink" href="#dep" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-dep.svg"><img alt="dep 读后写相关及旁路" src="fig/xs-dep.svg" /></a></p>
+<p>第 51 拍检测到 load-use 相关，<code>id_advance</code> 拉低。第 52 拍 DCache 命中，EX 空一拍。第 53 拍 ADDI 取到 1。第 55 拍 SUB 的两个输入分别为 4、2。第 58 拍 x31 写入 8。<code>dep.S</code> 的结束标志为 <code>D</code>，第 101 拍可在串口写事务中看到。</p>
+<h2 id="branch">动态分支预测<a class="headerlink" href="#branch" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-branch.svg"><img alt="BHT 循环退出" src="fig/xs-branch.svg" /></a></p>
+<p><code>control</code> 中地址 <code>0x80000008</code> 的 BNE 共执行 1,025 次。第 13 拍首次执行时预测不跳，实际跳转。第 30 拍再次执行时预测正确。图中第 4,122 拍退出循环，预测地址为 <code>0x80000010</code>，实际为 <code>0x8000000C</code>，第二次发生纠错。</p>
+<p><a href="fig/xs-jalr.svg"><img alt="JALR 在固定调用点更换目标" src="fig/xs-jalr.svg" /></a></p>
+<p><code>jalr</code> 在计时窗口内有 2,048 次 JALR，前两次目标未命中。计时结束后，程序在同一条 JALR 上换了目标。第 5,188 拍 BTB 仍给出 <code>0x80000038</code>，EX 算出的地址为 <code>0x80000040</code>。这次纠错不计入性能表。</p>
+<h2 id="cache">ICache 和 DCache<a class="headerlink" href="#cache" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-cache.svg"><img alt="整字写穿及下一拍同址读" src="fig/xs-cache.svg" /></a></p>
+<p><code>cache</code> 第 81 拍整字写收到 <code>wb_ack</code>，<code>d_fill</code> 有效。下一拍从相同地址读，<code>d_hit</code> 和 <code>d_done</code> 同时为 1。</p>
+<p><a href="fig/xs-data.svg"><img alt="取指与连续四字数据读取" src="fig/xs-data.svg" /></a></p>
+<p><code>data</code> 第 79～82 拍从 <code>0x800000B8</code> 开始连续读取四个字，返回 1、2、3、4。四拍中指令和数据均命中，没有发出 Wishbone 请求。该图只截取预热后的四次读，完整循环的计数见<a href="memory.html">缓存专项</a>。</p>
+<h2 id="mul">位运算、乘法和计数器<a class="headerlink" href="#mul" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-bits.svg"><img alt="位操作的操作数和结果" src="fig/xs-bits.svg" /></a></p>
+<p><code>smoke</code> 第 101 拍 SBSET 取 <code>0x23</code> 的低五位，在第 3 位置 1，得到 8。第 102 拍 CTZ 返回 3，第 104 拍 PCNT 返回 1。</p>
+<p><a href="fig/xs-mul.svg"><img alt="有符号乘法和相关指令" src="fig/xs-mul.svg" /></a></p>
+<p><code>zmmul</code> 第 120 拍计算 7 × (−3)，得到 <code>0xFFFFFFEB</code>。第 125 拍用该结果自乘得到 <code>0x1B9</code>，第 129 拍再加 1，得到 442。</p>
+<p><a href="fig/xs-perf.svg"><img alt="条件分支计数与误判计数" src="fig/xs-perf.svg" /></a></p>
+<p><code>perf</code> 第 62 拍退出循环，<code>branch</code> 和 <code>ex_redirect</code> 同时为 1。下一拍分支计数由 7 变为 8，误判计数由 0 变为 1。</p>
+<h2 id="tlb">Sv32、异常及中断<a class="headerlink" href="#tlb" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-tlb.svg"><img alt="DTLB 未命中的两级页表访问" src="fig/xs-tlb.svg" /></a></p>
+<p><code>tlb</code> 第 195、199 拍分别在 <code>0x80004000</code>、<code>0x80005008</code> 取得页表项。虚拟地址 <code>0x2000</code> 对应的物理地址为 <code>0x80002000</code>，第 203 拍读到 3。</p>
+<p><a href="fig/xs-div.svg"><img alt="DIV 触发非法指令异常" src="fig/xs-div.svg" /></a></p>
+<p><code>zmmul</code> 第 170 拍确认非法指令异常，原因码为 2。当前指令不写回，前端改取异常入口。</p>
+<p><a href="fig/xs-timer.svg"><img alt="mtime 读数和循环退出" src="fig/xs-timer.svg" /></a></p>
+<p><code>timer</code> 轮询 <code>mtime</code> 低 32 位。第 4,119 拍读到 <code>0x405</code>，下一拍比较值相等，退出循环。本例检查计时器读数和频率。</p>
+<p><a href="fig/xs-irq.svg"><img alt="UART 接收触发机器外部中断" src="fig/xs-irq.svg" /></a></p>
+<p><code>irq</code> 中，测试顶层在复位释放 4,000 拍后以 115200 8N1 发送字符 X。第 7,545 拍进入机器外部中断，原因码为 <code>0x8000000B</code>，入口为 <code>0x80000034</code>。第 7,605 拍串口写入 I。</p>
+<h2 id="gpio">GPIO 按键中断<a class="headerlink" href="#gpio" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-gpio.svg"><img alt="BTN1 与先前的 BTN3 事件合并" src="fig/xs-gpio.svg" /></a></p>
+<p><code>gpio</code> 第 524,287 拍确认 BTN1 按下。原来 BTN3 留下的挂起位为 4，下一拍 <code>pending</code> 变成 5，外部中断有效。</p>
+<p><a href="fig/xs-clear.svg"><img alt="处理程序逐位清除挂起事件" src="fig/xs-clear.svg" /></a></p>
+<p>第 524,338 拍写 1 清除 BTN1，下一拍仍能读到 4。第 524,375 拍再写 4 清除 BTN3。第 524,400 拍向串口写 G。</p>
+<h2 id="vga">VGA 显存读写<a class="headerlink" href="#vga" title="Permanent link">&para;</a></h2>
+<p><a href="fig/xs-vga.svg"><img alt="高半字写入和同步读回" src="fig/xs-vga.svg" /></a></p>
+<p><code>vga</code> 先整字写 <code>0x12345678</code>，再向字节 1 写 <code>0x9A</code>。第 65 拍从偏移 2 写半字 <code>0xBCDE</code>，字节使能为 <code>0xC</code>。第 71 拍请求读整个字，第 72 拍应答返回 <code>0xBCDE9A78</code>。</p>
+<h2 id="dual">双缓冲与 DMA 写回<a class="headerlink" href="#dual" title="Permanent link">&para;</a></h2>
+<p>为缩短仿真时间，<code>overlap.S</code> 取 M = 64、N = 8、K = 16，A、B 中各元素均为 1。沿 K 分两块，第一轮乘加覆盖 C，第二轮累加。</p>
+<p><a href="fig/xs-dual.svg"><img alt="DMA 与第一轮乘加并行" src="fig/xs-dual.svg" /></a></p>
+<p>第 735 拍同时启动下一组输入的搬运和当前组的装权。第 746 拍开始乘加。两轮 TMUL 共忙 160 拍，其中 80 拍与 DMA 重叠。</p>
+<p><a href="fig/xs-store.svg"><img alt="最后一次同步后 DMA 从 L0C 写回" src="fig/xs-store.svg" /></a></p>
+<p>第 1,260 拍写入最后一行 L0C，第 1,261 拍两队越过 SYNC，第 1,268 拍第一个结果字写入 SRAM。整个窗口记录到 512 次 <code>dma_write_valid</code>，没有一次与 TMUL 同拍。CPU 逐项检查后，第 8,096 拍向串口写 P。该用例用于验证调度和读回，不计入板上 145 次矩阵乘法。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+
+      </main>
+
+        <footer class="md-footer">
+
+
+
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+
+
+          <a href="debug.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 遇到的问题及解决方法">
+            <div class="md-footer__button md-icon">
+
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                遇到的问题及解决方法
+              </div>
+            </div>
+          </a>
+
+
+
+          <a href="board-results.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 197 号板实测记录">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                197 号板实测记录
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+
+      </nav>
+
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+
+
+
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "navigation.footer", "navigation.sections", "toc.follow", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+
+
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+
+        <script src="flow.js"></script>
+
+        <script src="experiments.js"></script>
+
+
+  </body>
+</html>

@@ -918,7 +918,7 @@
   <span class="md-ellipsis">
 
 
-    附录
+    调试与验证
 
 
 
@@ -931,6 +931,149 @@
 
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -983,6 +1126,34 @@
 
 
     验证范围与复现
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
 
 
 
@@ -1199,6 +1370,7 @@
 <h2 id="dma_1">DMA 写回测试<a class="headerlink" href="#dma_1" title="Permanent link">&para;</a></h2>
 <p>命令写入得到应答时，硬件只保证参数已经入队。驱动在 <a href="kernel.html">WAIT 返回</a>后才读 C。测试先让 CPU 把参考结果的按位取反值写进输出区，使 DCache 中有意保留旧值。DMA 写回后再逐项读出，可以同时发现结果漏写和失效遗漏。</p>
 <p><a href="measurements/rtl-fetch.csv">ICache 开关对照数据</a> · <a href="soc.html">总线与 SRAM 仲裁</a></p>
+<p><a href="xsim.html#branch">Vivado 仿真波形 · BHT、BTB 和 DCache</a></p>
 
 
 

@@ -907,7 +907,7 @@
   <span class="md-ellipsis">
 
 
-    附录
+    调试与验证
 
 
 
@@ -920,6 +920,149 @@
 
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -972,6 +1115,34 @@
 
 
     验证范围与复现
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
 
 
 
@@ -1130,6 +1301,7 @@
 <p>被屏蔽的 BTN3 只触发轮询路径。BTN1 使处理程序进入外部中断，逐位清除后输出 G，串口完整序列为 <code>?BG</code>。另将 SW31 置一，暂停期间两次读取的 PC 显示值均为 0023。按 BTN5 单步，LED 先后显示 0000、0001。恢复连续运行后，实验五再次输出 <code>done!</code>。一拍可能仍在等待访存，单步期间允许 PC 保持。</p>
 <p>单步时，LED 显示 PC[17:2]，数码管显示 PC[7:0]。BTN6 负责复位。连续运行时，LED 与数码管显示软件写入的值。</p>
 <p><a href="measurements/board-gpio.csv">下载 GPIO 实板记录</a> · <a href="video.html">查看按键如何改变矩阵</a></p>
+<p><a href="xsim.html#gpio">Vivado 仿真波形 · 按键中断及挂起位清除</a></p>
 
 
 

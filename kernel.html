@@ -918,7 +918,7 @@
   <span class="md-ellipsis">
 
 
-    附录
+    调试与验证
 
 
 
@@ -931,6 +931,149 @@
 
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -983,6 +1126,34 @@
 
 
     验证范围与复现
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
 
 
 
@@ -1175,6 +1346,7 @@
 <p>驱动令 s 从 0 走到分块数，并用 s 的最低位选组。只要还有下一块，就把输入装到该组。自第二轮开始，阵列读取另一组，第一次覆盖 C，其后累加。每轮最后同时向两条队列写入同步标记。最后一轮没有新输入，专门算完已预取的块。</p>
 <p>写 <code>DMA_CMD</code>（偏移 30）和 <code>CMD</code>（偏移 00）分别提交搬运和计算。写 <code>SYNC</code>（偏移 40）向两路各插入标记。只有两个标记都到达队头并且两引擎都空闲，才同时越过标记。最后提交 STORE_C，读取 <code>WAIT</code>（偏移 1C）等待全部动作结束并取回错误位。以上偏移均为十六进制。</p>
 <p>队满时硬件延迟写应答。读 WAIT 会等待队列和两个执行单元全部空闲，并返回本批 DMA 错误状态。输入和输出的时序差异可以在<a href="analysis.html">周期分解</a>中核对。</p>
+<p><a href="xsim.html#dual">Vivado 仿真波形 · 两组输入交替及写回</a></p>
 
 
 

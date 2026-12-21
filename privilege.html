@@ -918,7 +918,7 @@
   <span class="md-ellipsis">
 
 
-    附录
+    调试与验证
 
 
 
@@ -931,6 +931,149 @@
 
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -983,6 +1126,34 @@
 
 
     验证范围与复现
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
 
 
 
@@ -1168,6 +1339,7 @@
 </table>
 <p>两条路径分别进入 <code>0x80003000</code> 和 <code>0x80004000</code> 的二级表，叶子均给出物理页号 <code>0x80100</code>。整机仿真和实板分别运行两个入口，都收到起止字节 06、07，数据区先后读回 37、73。</p>
 <p>两端独立查表让指令和数据可以保留不同的热点翻译。地址翻译成功后，才用物理地址查询相应缓存。参见<a href="soc.html">总线地址表</a>和<a href="monitor.html">监控程序记录</a>。</p>
+<p><a href="xsim.html#tlb">Vivado 仿真波形 · 页表遍历、异常和中断</a></p>
 
 
 

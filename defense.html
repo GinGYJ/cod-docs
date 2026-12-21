@@ -18,6 +18,8 @@
         <link rel="prev" href="questions.html">
 
 
+        <link rel="next" href="group.html">
+
 
 
 
@@ -809,16 +811,159 @@
 
 
 
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    调试与验证
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
 
 
 
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
 
 
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
 
 
 
@@ -836,8 +981,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
 
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -1016,6 +1161,34 @@
 
 
 
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
           </ul>
         </nav>
 
@@ -1152,6 +1325,10 @@
 <td><a href="tests.html">CPU 专项、缓存与调度</a>、<a href="monitor.html">三版监控程序</a>、<a href="video.html">VGA</a>、<a href="perf.html">矩阵计算</a></td>
 </tr>
 <tr>
+<td>Vivado XSim</td>
+<td>原版出现读口差异，原始失败及对照波形见 <a href="xsim.html">XSim 复测</a></td>
+</tr>
+<tr>
 <td>FPGA 实现</td>
 <td>Vivado 已完成布局布线和位流生成，已声明的时序约束满足</td>
 </tr>
@@ -1165,7 +1342,7 @@
 </tr>
 </tbody>
 </table>
-<p>网站公开报告和测量记录。以下命令在对应版本的硬件工程中运行。</p>
+<p><a href="xsim.html">Vivado XSim 复测</a>和<a href="board-results.html">197 号板的原始记录核对</a>单列。原先的周期表和逐拍回放沿用 Verilator 数据。XSim 中原版读口与组合过程写法有差异，详见<a href="debug.html#wb">寄存器堆读口对照</a>。</p>
 <h2 id="xc7a100t">XC7A100T 布局布线结果<a class="headerlink" href="#xc7a100t" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1248,6 +1425,7 @@
 <p>最终用量占器件 LUT、FF、BRAM Tile、DSP 的 18.76%、4.73%、13.33%、1.67%。GPIO 增加 75 个 LUT 和 129 个触发器。显存增加 8 个 BRAM Tile，L0 扩容再增加 5 个。综合器会重新映射存储和组合逻辑，因此版本间的 LUT 差值不能直接解释成单个模块的面积。</p>
 <p>最终版本已生成比特流。40 MHz 系统域与 50 MHz 像素域内的最差建立余量分别为 +1.459 ns 和 +5.738 ns。表中 WNS、WHS 取全部已声明约束的最差值。严格 Verilator lint 仍报告 23 条警告并返回非零，功能仿真与时序检查分别记录。</p>
 <h2 id="_3">软件和仿真<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>下列命令在 <code>cpu-final</code> 工程根目录下运行。<code>software/</code> 包含处理器测试、NPU 驱动和外设演示，<code>sim/</code> 中有仿真顶层、串口脚本和检查工具。随报告附上使用的测试代码和<a href="https://github.com/GinGYJ/cod-docs/tree/main/experiments">复核程序</a>。</p>
 <div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
 make<span class="w"> </span>monitor
 python3<span class="w"> </span>sim/monitor.py<span class="w"> </span>--long
@@ -1361,6 +1539,22 @@ make<span class="w"> </span>large-benchmark
             </div>
           </a>
 
+
+
+          <a href="group.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 小组分工与实验心得">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                小组分工与实验心得
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
 
       </nav>
 

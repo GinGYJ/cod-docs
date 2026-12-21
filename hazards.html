@@ -896,7 +896,7 @@
   <span class="md-ellipsis">
 
 
-    附录
+    调试与验证
 
 
 
@@ -909,6 +909,149 @@
 
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -961,6 +1104,34 @@
 
 
     验证范围与复现
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
 
 
 
@@ -1100,7 +1271,8 @@
 </tr>
 </tbody>
 </table>
-<p>这里的清空是将有效位置零。波形中即使仍能看到上一条的 PC，也要先看有效位。可下载<a href="measurements/rtl-wave.csv">波形采样</a>和<a href="measurements/rtl-signals.csv">信号对照</a>，筛选程序名 <code>dep</code>。</p><script id="samples" type="application/json">[{"t":58,"ii":1,"ip":2147483668,"idpc":2147483664,"idv":1,"expc":2147483688,"exv":1,"mempc":2147483684,"memv":0,"wb":0,"rd":9,"val":1,"ldu":0},{"t":59,"ii":0,"ip":2147483672,"idpc":2147483668,"idv":1,"expc":2147483664,"exv":1,"mempc":2147483688,"memv":1,"wb":0,"rd":9,"val":1,"ldu":1},{"t":60,"ii":1,"ip":2147483672,"idpc":2147483668,"idv":1,"expc":2147483668,"exv":0,"mempc":2147483664,"memv":1,"wb":0,"rd":0,"val":0,"ldu":0},{"t":61,"ii":1,"ip":2147483676,"idpc":2147483672,"idv":1,"expc":2147483668,"exv":1,"mempc":2147483668,"memv":0,"wb":1,"rd":7,"val":1,"ldu":0},{"t":62,"ii":1,"ip":2147483680,"idpc":2147483676,"idv":1,"expc":2147483672,"exv":1,"mempc":2147483668,"memv":1,"wb":0,"rd":28,"val":2151677953,"ldu":0},{"t":63,"ii":1,"ip":2147483684,"idpc":2147483680,"idv":1,"expc":2147483676,"exv":1,"mempc":2147483672,"memv":1,"wb":1,"rd":28,"val":2,"ldu":0},{"t":64,"ii":1,"ip":2147483688,"idpc":2147483684,"idv":1,"expc":2147483680,"exv":1,"mempc":2147483676,"memv":1,"wb":1,"rd":29,"val":4,"ldu":0},{"t":65,"ii":1,"ip":2147483664,"idpc":2147483688,"idv":1,"expc":2147483684,"exv":1,"mempc":2147483680,"memv":1,"wb":1,"rd":30,"val":2,"ldu":0},{"t":66,"ii":1,"ip":2147483668,"idpc":2147483664,"idv":1,"expc":2147483688,"exv":1,"mempc":2147483684,"memv":1,"wb":1,"rd":31,"val":8,"ldu":0}]</script>
+<p>这里的清空是将有效位置零。波形中即使仍能看到上一条的 PC，也要先看有效位。可下载<a href="measurements/rtl-wave.csv">波形采样</a>和<a href="measurements/rtl-signals.csv">信号对照</a>，筛选程序名 <code>dep</code>。</p>
+<p><a href="xsim.html#dep">Vivado 仿真波形 · LW、ADDI 及两路前递</a></p><script id="samples" type="application/json">[{"t":58,"ii":1,"ip":2147483668,"idpc":2147483664,"idv":1,"expc":2147483688,"exv":1,"mempc":2147483684,"memv":0,"wb":0,"rd":9,"val":1,"ldu":0},{"t":59,"ii":0,"ip":2147483672,"idpc":2147483668,"idv":1,"expc":2147483664,"exv":1,"mempc":2147483688,"memv":1,"wb":0,"rd":9,"val":1,"ldu":1},{"t":60,"ii":1,"ip":2147483672,"idpc":2147483668,"idv":1,"expc":2147483668,"exv":0,"mempc":2147483664,"memv":1,"wb":0,"rd":0,"val":0,"ldu":0},{"t":61,"ii":1,"ip":2147483676,"idpc":2147483672,"idv":1,"expc":2147483668,"exv":1,"mempc":2147483668,"memv":0,"wb":1,"rd":7,"val":1,"ldu":0},{"t":62,"ii":1,"ip":2147483680,"idpc":2147483676,"idv":1,"expc":2147483672,"exv":1,"mempc":2147483668,"memv":1,"wb":0,"rd":28,"val":2151677953,"ldu":0},{"t":63,"ii":1,"ip":2147483684,"idpc":2147483680,"idv":1,"expc":2147483676,"exv":1,"mempc":2147483672,"memv":1,"wb":1,"rd":28,"val":2,"ldu":0},{"t":64,"ii":1,"ip":2147483688,"idpc":2147483684,"idv":1,"expc":2147483680,"exv":1,"mempc":2147483676,"memv":1,"wb":1,"rd":29,"val":4,"ldu":0},{"t":65,"ii":1,"ip":2147483664,"idpc":2147483688,"idv":1,"expc":2147483684,"exv":1,"mempc":2147483680,"memv":1,"wb":1,"rd":30,"val":2,"ldu":0},{"t":66,"ii":1,"ip":2147483668,"idpc":2147483664,"idv":1,"expc":2147483688,"exv":1,"mempc":2147483684,"memv":1,"wb":1,"rd":31,"val":8,"ldu":0}]</script>
 
 
 

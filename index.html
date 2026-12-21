@@ -325,7 +325,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
-        系统结构
+        实验目标
 
     </span>
   </a>
@@ -336,7 +336,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
 
-        实现的功能及测试结果
+        系统结构
 
     </span>
   </a>
@@ -345,6 +345,17 @@
 
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        实现的功能及测试结果
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
         上板测试及资源占用
@@ -905,7 +916,7 @@
   <span class="md-ellipsis">
 
 
-    附录
+    调试与验证
 
 
 
@@ -918,6 +929,149 @@
 
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    附录
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -983,6 +1137,34 @@
 
 
 
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
           </ul>
         </nav>
 
@@ -1022,7 +1204,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
-        系统结构
+        实验目标
 
     </span>
   </a>
@@ -1033,7 +1215,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
 
-        实现的功能及测试结果
+        系统结构
 
     </span>
   </a>
@@ -1042,6 +1224,17 @@
 
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        实现的功能及测试结果
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
         上板测试及资源占用
@@ -1071,9 +1264,13 @@
 
 
 <h1 id="_1">计算机组成原理大实验报告<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>我们在 ThinPAD 上实现了五级流水的 RV32 处理器，并在此基础上接入了 8×8 的 INT8 脉动阵列。CPU 和 NPU 的时钟频率均为 40 MHz，VGA 的像素时钟为 50 MHz。</p>
+<h2 id="_2">实验目标<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>本实验要求在 ThinPAD 上实现五级流水的 RISC-V 处理器，接入两片 SRAM 和串口，运行课程提供的监控程序。我们用 v1 检查指令执行、访存和串口通信，用 v2 检查中断及现场恢复，再用 v3 检查 Sv32 地址翻译和用户程序的执行。</p>
+<p>在基本功能通过后，我们希望确定哪些停顿对程序运行时间影响最大。为此选取分支、间接跳转、连续访存和跨页访问等短程序，分别比较加入动态分支预测、DCache 和多项 TLB 前后的周期数，再用完整程序检查优化效果。</p>
+<p>矩阵加速部分的目标是在 40 MHz、8×8 阵列规模不变的条件下，减少重复访存，使 DMA 搬运和阵列计算能够同时进行。计时从软件开始分块到 C 全部写回 SRAM，每次计算后逐元素检查结果。最后用按键和拨码改变矩阵变换方式，通过 VGA 观察输出。</p>
 <p><a href="cpu.html">CPU 数据通路图</a>　<a href="hazards.html">流水线时序</a>　<a href="soc.html">地址分配</a>　<a href="perf.html">矩阵乘法实测</a></p>
-<h2 id="_2">系统结构<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><a href="debug.html">遇到的问题及解决方法</a>　<a href="xsim.html">Vivado 仿真波形</a>　<a href="board-results.html">上板测试记录</a></p>
+<h2 id="_3">系统结构<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div id="thinpad-soc-flow" class="lab">
   <div class="buttons" role="group" aria-label="选择矩阵乘法阶段">
     <button type="button" aria-pressed="true">全貌</button>
@@ -1086,7 +1283,7 @@
   <div class="soc-hint note" aria-live="polite">CPU 和 NPU 的 DMA 共用两片 SRAM，控制寄存器单独编址。</div>
 </div>
 
-<h2 id="_3">实现的功能及测试结果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">实现的功能及测试结果<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1102,12 +1299,12 @@
 <td>实板 16³ 标量乘法由 469,259 降至 33,174 拍，加速 14.15 倍</td>
 </tr>
 <tr>
-<td><a href="memory.html">控制流</a></td>
+<td><a href="memory.html">动态分支预测</a></td>
 <td>128 项两位 BHT，64 项带标签的 JALR BTB，EX 校验后继 PC</td>
 <td>完整 3CCT 在 RTL 中少用 33.33% 的周期，另外四项变化均小于 0.01%</td>
 </tr>
 <tr>
-<td><a href="privilege.html">缓存与分页</a></td>
+<td><a href="memory.html">DCache</a> 与 <a href="privilege.html">Sv32</a></td>
 <td>512 B ICache、1 KiB 写穿 DCache，DMA 写失效。Sv32 的 ITLB、DTLB 各 16 项</td>
 <td>四字读取与跨页循环分别加速 2.19 倍、5.53 倍，均为独立专项对照</td>
 </tr>
@@ -1128,7 +1325,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_4">上板测试及资源占用<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">上板测试及资源占用<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>我们在 197 号板上共做了 145 次矩阵乘法，逐元素比较均正确。按课程要求由 CPU 生成输入时，128×64×512 矩阵乘法后三次均为 116,447 拍，折合 2.882 GOPS，达到理论峰值的 56.28%。<a href="perf.html">串口记录及计时方法</a></p>
 <p><a href="analysis.html">优化前后的对比</a>使用同一组预先生成的输入，最后一版为 116,410 拍。两组测试相差 37 拍。</p>
 <p>最终版本使用 XC7A100T 的 11,895 个 LUT、6,001 个 FF、18 个 BRAM Tile 和 4 个 DSP。布局布线后 WNS 为 +0.213 ns，WHS 为 +0.048 ns。<a href="defense.html">各版资源用量及验证结果</a></p>

@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://gingyj.github.io/cod-docs/questions.html">
 
 
-        <link rel="prev" href="analysis.html">
+        <link rel="prev" href="board-results.html">
 
 
         <link rel="next" href="defense.html">
@@ -811,16 +811,159 @@
 
 
 
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    调试与验证
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    调试与验证
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="debug.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    遇到的问题及解决方法
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="xsim.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Vivado 仿真波形
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="board-results.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    197 号板实测记录
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
 
 
 
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
 
 
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
 
 
 
@@ -838,8 +981,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
 
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
 
 
@@ -916,10 +1059,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
 
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-cpu-cpu" class="md-nav__link">
     <span class="md-ellipsis">
 
-        1 连续的算术指令为什么可以不停顿？
+        1 多周期 CPU 与流水线 CPU 有何异同？气泡和旁路对性能有何影响？
 
     </span>
   </a>
@@ -1029,6 +1172,34 @@
 
 
 
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    小组分工与实验心得
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
           </ul>
         </nav>
 
@@ -1063,10 +1234,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
 
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-cpu-cpu" class="md-nav__link">
     <span class="md-ellipsis">
 
-        1 连续的算术指令为什么可以不停顿？
+        1 多周期 CPU 与流水线 CPU 有何异同？气泡和旁路对性能有何影响？
 
     </span>
   </a>
@@ -1157,8 +1328,10 @@
 
 
 <h1 id="_1">思考题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="1">1　连续的算术指令为什么可以不停顿？<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>前一条 ADD 的结果已经进入 EX/MEM 寄存器，下一条可以在 EX 直接选择这个结果。若没有旁路，消费者要等到生产者写回。相反，LW 在 EX 只有地址，下一条指令紧接着用其结果就要插入一拍。参见<a href="hazards.html">第 59 至 66 拍的实测过程</a>。</p>
+<h2 id="1-cpu-cpu">1　多周期 CPU 与流水线 CPU 有何异同？气泡和旁路对性能有何影响？<a class="headerlink" href="#1-cpu-cpu" title="Permanent link">&para;</a></h2>
+<p>实验五的多周期 CPU 用状态机依次完成取指、译码、执行、访存和写回。同一时刻只处理一条指令，取指和数据访问可以分时使用总线。五级流水线仍要完成这些操作，但允许不同指令同时占用不同级。我们用四组流水寄存器保存各条指令的操作数及控制信号，并处理数据相关、跳转和总线冲突。两种实现遇到未完成的 SRAM 请求都要等待应答。</p>
+<p>以相邻两条指令 <code>add x5,x1,x2</code>、<code>sub x6,x5,x3</code> 为例，假设取指和访存各一拍，WB 写入的值在同拍 ID 可读。只靠停顿时，SUB 要在 ID 等到 ADD 进入 WB，损失两拍。加入 EX/MEM 到 EX 的旁路后，两条指令可以相邻进入 EX。若将 ADD 换成 LW，数据到 MEM 末尾才返回，仍须插入一拍。</p>
+<p>参见<a href="hazards.html">第 59 至 66 拍的实测过程</a>。</p>
 <h2 id="2-flash">2　怎样扩展 Flash 启动？<a class="headerlink" href="#2-flash" title="Permanent link">&para;</a></h2>
 <p>当前从 BaseRAM 启动。以下是可选的扩展方案。</p>
 <p>可在地址空间增加只读启动 ROM 和 Flash 控制器，把复位 PC 指向 ROM。引导程序在中断关闭、分页未启用时，从 Flash 固定偏移读出镜像长度，按总线宽度组装数据并顺序写入 BaseRAM。拷贝结束后执行 FENCE.I，跳转到 SRAM 中的监控程序入口。这样仅需调整复位入口和总线译码，复制工作由已有的 load、store 和分支指令完成。</p>
@@ -1240,7 +1413,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
 
 
-          <a href="analysis.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 四阶段对比与周期分解">
+          <a href="board-results.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 197 号板实测记录">
             <div class="md-footer__button md-icon">
 
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1250,7 +1423,7 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                四阶段对比与周期分解
+                197 号板实测记录
               </div>
             </div>
           </a>
