@@ -1,5 +1,6 @@
 site_name: ThinPAD · RV32 与 INT8 NPU
 site_author: Gin
+site_description: 第 22 组 ThinPAD 实验报告。五级流水线、8×8 权重驻留阵列、双缓冲与实板测量。
 site_url: https://gingyj.github.io/cod-docs/
 repo_url: https://github.com/GinGYJ/cod-docs
 repo_name: GinGYJ/cod-docs
@@ -27,7 +28,9 @@ theme:
   features: [navigation.top, navigation.footer, navigation.sections, toc.follow, search.highlight, content.code.copy]
 extra:
   generator: false
-extra_css: [style.css]
+extra_css: [style.css, report.css]
+extra_javascript: [flow.js, experiments.js]
+hooks: [measurements.py]
 plugins:
   - search:
       lang: [zh, en]
@@ -46,15 +49,16 @@ nav:
       - 数据前传与停顿: hazards.md
       - 分支预测与存储系统: memory.md
       - 异常、中断与 Sv32: privilege.md
-      - 总线与外设: soc.md
-  - 整机验证:
-      - 监控程序运行结果展示: monitor.md
-      - 功能回归与性能探针: tests.md
+      - 专项实验与整机回归: tests.md
+  - 系统与外设:
+      - 总线、SRAM 与 GPIO: soc.md
+      - 按键与 VGA 实板演示: video.md
+      - 监控程序与处理器实测: monitor.md
   - INT8 矩阵加速器:
       - 硬件与数据流: npu.md
-      - 分块与软件调度: kernel.md
-      - 性能评测与优化: perf.md
-      - 周期分解与 Roofline: analysis.md
+      - 片上分块与双缓冲: kernel.md
+      - 矩阵乘法实板性能: perf.md
+      - 四阶段对比与周期分解: analysis.md
   - 答辩与复现:
       - 思考题: questions.md
-      - 现场演示与分工: defense.md
+      - 验证范围与复现: defense.md

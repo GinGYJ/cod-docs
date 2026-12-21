@@ -1,7 +1,17 @@
 # ThinPAD · RV32 与 INT8 NPU
 
-[在线阅读](https://gingyj.github.io/cod-docs/) · [数据通路](docs/fig/pipeline.svg) · [监控程序运行结果](docs/monitor.md) · [NPU 测量](docs/perf.md)
+[在线报告](https://gingyj.github.io/cod-docs/) · [流水线逐拍回放](https://gingyj.github.io/cod-docs/hazards.html) · [双缓冲调度](https://gingyj.github.io/cod-docs/kernel.html) · [VGA 实板演示](https://gingyj.github.io/cod-docs/video.html) · [周期对照](https://gingyj.github.io/cod-docs/analysis.html)
 
-文档对应 perf/monitor-timing 工作区，提交锚点 bc56e00。仅含说明、矢量图、仿真终端截图与本次观测数据。硬件工程独立维护。仿真结果与现场验收边界见 [复现说明](docs/defense.md)。
+第 22 组 `cpu-final` 实验报告，硬件版本 `1e6a8af`，实板记录归档 `dbd267d`。CPU 和 8×8 NPU 共用 40 MHz 系统时钟，VGA 使用独立的 50 MHz 像素时钟。报告区分整机仿真、实现时序和 197 号板实测。
 
-安装 requirements.txt 后执行 `python -m mkdocs serve` 预览，运行 `python -m mkdocs build --strict` 构建。发布目录为 site，GitHub Pages 使用 gh-pages 分支根目录。
+## 本地阅读
+
+```sh
+python -m pip install -r requirements.txt
+python -m mkdocs serve
+python -m mkdocs build --strict
+```
+
+构建后可直接打开 `site/index.html`，GitHub Pages 使用 `gh-pages` 分支根目录。构建钩子 `measurements.py` 从 [测量记录](docs/measurements/) 中提取依赖程序和四阶段对照数据，避免离线打开时请求 CSV。架构与输入组图是调度示意，流水线逐拍记录来自整机 RTL，[五幅 VGA 图](docs/board/)来自实板。
+
+本文档仓库不包含硬件工程、位流或用户程序镜像。旧版 `perf` 报告可从 [3a078f6](https://github.com/GinGYJ/cod-docs/tree/3a078f6/docs) 查看。

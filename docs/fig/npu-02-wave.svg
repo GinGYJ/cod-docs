@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="495" viewBox="0 0 1200 495" role="img"><title>输入错拍、输出对齐及当前行累加</title><rect width="1200" height="495" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="23" y="39.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">4 × 4 阵列中，跟踪同一行 A 的四个元素</text>
+<text x="1174" y="38.14" font-size="21" fill="#516575" font-weight="400" text-anchor="end">相对 TS_MUL 的拍号</text>
+<text x="274" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">0</text>
+<rect x="220" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="220" y="109" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="274" y="137.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(0,0)</text>
+<rect x="220" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="220" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="220" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<text x="392" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">1</text>
+<rect x="338" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="338" y="109" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="392" y="137.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(0,1)</text>
+<rect x="338" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="338" y="161" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="392" y="189.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(1,0)</text>
+<rect x="338" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="338" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<text x="510" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">2</text>
+<rect x="456" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="456" y="109" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="510" y="137.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(0,2)</text>
+<rect x="456" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="456" y="161" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="510" y="189.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(1,1)</text>
+<rect x="456" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="456" y="213" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="510" y="241.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(2,0)</text>
+<rect x="456" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<text x="628" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">3</text>
+<rect x="574" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="574" y="109" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="628" y="137.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(0,3)</text>
+<rect x="574" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="574" y="161" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="628" y="189.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(1,2)</text>
+<rect x="574" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="574" y="213" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="628" y="241.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(2,1)</text>
+<rect x="574" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="574" y="265" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="628" y="293.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(3,0)</text>
+<text x="746" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">4</text>
+<rect x="692" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="692" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="692" y="161" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="746" y="189.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(1,3)</text>
+<rect x="692" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="692" y="213" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="746" y="241.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(2,2)</text>
+<rect x="692" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="692" y="265" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="746" y="293.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(3,1)</text>
+<text x="864" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">5</text>
+<rect x="810" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="810" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="810" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="810" y="213" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="864" y="241.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(2,3)</text>
+<rect x="810" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="810" y="265" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="864" y="293.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(3,2)</text>
+<text x="982" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">6</text>
+<rect x="928" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="928" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="928" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="928" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="928" y="265" width="109" height="45" rx="3" fill="#ebf2fa" stroke="#23588b" stroke-width="1.6"/>
+<text x="982" y="293.8" font-size="20" fill="#23588b" font-weight="500" text-anchor="middle">PE(3,3)</text>
+<text x="1100" y="88.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">7</text>
+<rect x="1046" y="109" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="1046" y="161" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="1046" y="213" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<rect x="1046" y="265" width="109" height="45" rx="3" fill="#f3f6f8" stroke="#ffffff" stroke-width="1"/>
+<text x="29" y="138.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="start">A[0,0]  延时 0 拍</text>
+<text x="29" y="190.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="start">A[0,1]  延时 1 拍</text>
+<text x="29" y="242.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="start">A[0,2]  延时 2 拍</text>
+<text x="29" y="294.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="start">A[0,3]  延时 3 拍</text>
+<polyline points="25,328 1174,328" stroke="#bdced6" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="28" y="370.14" font-size="21" fill="#516575" font-weight="500" text-anchor="start">底部依次出现</text>
+<rect x="692" y="342" width="109" height="43" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="746.5" y="369.96" font-size="19" fill="#08736b" font-weight="600" text-anchor="middle">C[0,0]</text>
+<text x="746" y="413.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">再等 3 拍</text>
+<rect x="810" y="342" width="109" height="43" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="864.5" y="369.96" font-size="19" fill="#08736b" font-weight="600" text-anchor="middle">C[0,1]</text>
+<text x="864" y="413.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">再等 2 拍</text>
+<rect x="928" y="342" width="109" height="43" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="982.5" y="369.96" font-size="19" fill="#08736b" font-weight="600" text-anchor="middle">C[0,2]</text>
+<text x="982" y="413.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">再等 1 拍</text>
+<rect x="1046" y="342" width="109" height="43" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="1100.5" y="369.96" font-size="19" fill="#08736b" font-weight="600" text-anchor="middle">C[0,3]</text>
+<text x="1100" y="413.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">再等 0 拍</text>
+<polyline points="744,427 744,441 1100,441 1100,427" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="920" y="476.48" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">第 7 拍 · 整行对齐后写回</text>
+<rect x="25" y="403" width="578" height="65" rx="5" fill="#fff0df" stroke="#ae501e" stroke-width="2"/>
+<text x="314.0" y="442.98" font-size="22" fill="#ae501e" font-weight="600" text-anchor="middle">累加时第 6 拍先取出 L0C 的旧行</text>
+</svg>

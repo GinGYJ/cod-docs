@@ -1,53 +1,81 @@
-# 现场演示与分工
+# 验证范围与复现方法
 
-## 答辩顺序
+使用 `cpu-final` 分支，最终硬件为 `1e6a8af`，实板记录归档在 `dbd267d`。仿真使用 Verilator 5.054，裸机程序使用 RISC-V GCC 15.1.0、ILP32，C 程序以 `-O2` 编译。基础目标为 RV32I 加 Zicsr、Zifencei，启用乘法的程序另加 Zmmul。FPGA 实现使用 Vivado 2024.2。
 
-| 环节 | 当场展示 | 建议讲清的细节 |
-|---|---|---|
-| CPU | [总图](cpu.md) 和 [第 483 拍](hazards.md) | 为什么 SUB 的两个操作数分别来自 MEM、WB |
-| 系统 | [监控程序截图](monitor.md) | 如何排除同址覆盖后仍执行旧代码 |
-| NPU | [阵列图](npu.md) 和工程中的 tall.c | 哪些来自课程，哪些是接入与软件优化，ACC 怎样跨 K 保留部分和 |
-| 正确性 | bench.c 的 cycle 与对拍循环 | 输入随机化、五次连续调用、输出全部落回 SRAM |
-| 性能 | [五种形状](perf.md) 与 [Gantt 图](analysis.md) | 32³ 最快配置、4³ 反例、理论峰值为什么不变 |
-| 反思 | [Roofline](analysis.md) | 如何区分带宽上界、实测占用和可归因的收益 |
+## 各阶段验证结果
 
-## FPGA 现场清单
+| 验证范围 | 记录与边界 |
+| --- | --- |
+| 独立模块仿真 | 未单独列出最终版模块回归结果 |
+| 整机 RTL 仿真 | [CPU 专项、缓存与调度](tests.md)、[三版监控程序](monitor.md)、[VGA](video.md)、[矩阵计算](perf.md) |
+| FPGA 实现 | Vivado 已完成布局布线和位流生成，已声明的时序约束满足 |
+| 197 号实板 | 2026 年 12 月 21 日，同一份位流验证处理器、外设、145 次矩阵对拍 |
+| 课程机评 | 此次租用用于调试与复核，未发起最终版课程机评 |
 
-!!! warning "仍需云板实测"
-    本站的波形、计数、串口截图均来自 perf 整机仿真。完成 [课程验收](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/npu-final/) 仍需现场运行、核对正确性并展示 FPGA 串口实测。本站未提供本版本时序收敛或上板通过的结论。
+网站公开报告和测量记录。以下命令在对应版本的硬件工程中运行。
 
-1. 在 Vivado 2024.2 打开 perf 的 thinpad_top.xpr，检查顶层、时钟约束和实现后的时序报告。记录器件、实际时钟与 WNS，再使用对应 bitstream。
-2. 将该次构建的 npu.bin 写到 BaseRAM 偏移 0。连续运行时拨码为零，直连串口设 115200 8N1，复位并保留完整串口输出。单步检查单独进行，SW31 置位，BTN5 推进，BTN6 复位。
-3. 现场打开 software/bench.c、npu.c 和 tall.c。确认打印 19 行、每行 5 个周期数，最后出现 NPU PASS。若频率变更须同步修改串口参数和换算常数。任选一行手算 OPS 和利用率。
-4. 保存同一次构建的逻辑资源、时序、串口、SRAM 读回和监控程序截图。模块仿真、完整长测与机评另列，避免将缩短探针当作完整验收。
+## XC7A100T 布局布线结果
 
-## 仿真复现
+| 整机阶段 | LUT | FF | BRAM Tile | DSP | WNS / ns | WHS / ns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CPU 起点 `6625b83` | 10,072 | 5,088 | 5 | 0 | — | — |
+| CPU 扩展完成 | 11,717 | 5,933 | 5 | 4 | +0.143 | +0.053 |
+| 加入 GPIO | 11,792 | 6,062 | 5 | 4 | +0.100 | +0.077 |
+| 加入 VGA | 11,927 | 6,131 | 13 | 4 | +0.233 | +0.074 |
+| 扩大 L0 | 11,817 | 6,028 | 18 | 4 | +0.151 | +0.060 |
+| 顺序队列 | 11,875 | 5,989 | 18 | 4 | +0.191 | +0.061 |
+| **双缓冲整机** | **11,895** | **6,001** | **18** | **4** | **+0.213** | **+0.048** |
 
-命令在持有 perf 源码的工程根目录执行。公开文档仓库仅包含报告、图和测量记录。
+最终用量占器件 LUT、FF、BRAM Tile、DSP 的 18.76%、4.73%、13.33%、1.67%。GPIO 增加 75 个 LUT 和 129 个触发器。显存增加 8 个 BRAM Tile，L0 扩容再增加 5 个。综合器会重新映射存储和组合逻辑，因此版本间的 LUT 差值不能直接解释成单个模块的面积。
+
+最终版本已生成比特流。40 MHz 系统域与 50 MHz 像素域内的最差建立余量分别为 +1.459 ns 和 +5.738 ns。表中 WNS、WHS 取全部已声明约束的最差值。严格 Verilator lint 仍报告 23 条警告并返回非零，功能仿真与时序检查分别记录。
+
+## 软件和仿真
 
 ```bash
-ulimit -s 65536
 make check
-make perf-check
 make monitor
+python3 sim/monitor.py --long
+make perf-check cache-check mul-check
+make video-check
 make benchmark
-TRACE_PC=80000054 TRACE_SKIP=1 build/obj/Vsim_top +image=build/smoke.hex sim/smoke.cmd
+make large-benchmark
 ```
 
-本次由 PowerShell 调用 WSL Ubuntu 20.04，使用 Verilator 4.028、RV32I/ILP32 GCC 9.3.0、binutils 2.34 和 -O2。在临时副本中将旧工具链的 ISA 参数写为 rv32i，分两步生成模型并用 Make 编译，给旧版 Verilator 补充 sc_time_stamp 链接函数。周期来自驱动 ticks 与芯片 cycle 计数器。额外波形只增加顶层观察端口和采样，未改处理器、外设或阵列逻辑。编译器版本和指令布局会影响周期。
+小矩阵、固定向量和随机初始化使用不同程序。要复现课程补测，把报告的 `补充实验/supplement` 目录复制到工程根目录，执行 `make -f supplement/course.mk course`。五轮使用不同种子，输入准备与参考答案检查都在计时窗口外。
 
-| 验证层次 | 本次状态 |
-|---|---|
-| 独立模块仿真 | 未单独执行 |
-| 整机 RTL | 五项功能、两项探针、三种监控程序、95 次矩阵对拍通过 |
-| 五项完整监控性能程序 | 未运行 |
-| 综合与布线时序 | 未验证 |
-| ThinPAD 云板 | 未验证 |
+## 板上演示
 
-## 小组分工
+1. 在 Vivado 2024.2 打开 `thinpad_top.xpr`，选择 `thinpad_top` 为顶层，下载与软件配套的位流。
+2. 用 `make build/matrix_demo.bin` 生成演示镜像，写入 BaseRAM 偏移 0。写完再设拨码，保持 SW31 为 0，按 BTN6 复位。串口设为 115200、8N1。
+3. 按 BTN1 至 BTN4，观察复制、水平镜像、模糊和边缘。改变 SW0 至 SW3 检查循环右移。每次串口返回 D 后对照[实板抓帧](video.md)。
+4. 将 SW31 置 1，按 BTN5 单步，LED 和数码管显示 PC。VGA 仍按像素时钟继续刷新。
+5. 恢复连续运行。分别换用 `npu.bin`、`large.bin` 和 `course.bin`，每次写入后复位，核对串口输出与[实板记录](perf.md)。
 
-| 成员 | 实际负责内容 | 验证与交付 |
-|---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+## 课程模板与本组工作
+
+| 部分 | 课程提供的起点 | 本组完成的设计与集成 |
+| --- | --- | --- |
+| 开发板 | ThinPAD 工程、管脚约束、时钟框架、七段译码和独立演示 | 组织系统与像素两个时钟域，连接复位、单步和调试显示 |
+| 处理器 | 指令要求、总线规范、实验指导和测试程序 | 实现五级数据通路、冒险处理、CSR、异常中断、Sv32、缓存、预测、计数器和乘法扩展 |
+| 存储与串口 | SRAM 控制器实验框架、异步串口收发模块 | 实现 SRAM 读写状态机、仲裁、地址译码和监控程序使用的 UART 寄存器子集 |
+| 人机交互 | LED 移位、串口回显、VGA 彩条及时序模块 | 实现 GPIO 寄存器、按键事件、双端口显存、像素对齐和矩阵演示 |
+| 矩阵加速 | PE、脉动阵列、移位寄存器、L0、装权与乘加指令、v1/v2 软件 | 完成总线集成，调整阵列参数及存储组织，新增二维 DMA、队列、分块复用和同步机制 |
+
+课程模板版本为 `b038f72`，NPU 参考代码为 `cod-npu@6da881d`。阵列内部 PE、移位寄存器和脉动连接沿用课程实现。CPU 专项的比较基线 `6625b83` 已有本组早期实现的静态预测、取指缓存、最近一字写转发和单项 TLB，不能把它等同于课程模板。
+
+**AI 辅助说明。** 实验过程中使用 AI 辅助 RTL 与软件的实现和重构、测试编写、板卡操作、数据整理、绘图及报告起草。
+
+## 资料来源
+
+[1] 清华大学计算机组成原理教学组．[大实验及实验报告要求](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/lab6/lab6/) 与 [进阶功能提示](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/hint/)，2026．
+
+[2] 课程讲义《组成原理 Session 3 · 综合实验：流水线 RISC-V 处理器》，2026，第 6–10、19–21、23–35、37–41、49–50 页．
+
+[3] 计算机组成原理教学组．NPU 挑战实验，[性能评测与优化](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/npu-performance/)，2026．
+
+[4] 计算机组成原理教学组．NPU 挑战实验，[验收、答辩与报告要求](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/npu-final/)，2026．
+
+[5] 第 22 组．《ThinPAD 系统设计与性能分析》及工程 `cod26-grp22` 的 `report/cpu-final`、`report/peripherals`、`report/npu-simple` 和 `report/npu-final`，2026．
+
+网站早期章节编排参考[CPU 模块报告](https://yukun08042.github.io/cod_docs/cpu/basic/)。所用脉动阵列和基础驱动来自[课程 NPU](https://github.com/thu-cs-lab/cod-npu/tree/6da881dc5645a2ae37eba26207daa4a3c4589acc)。

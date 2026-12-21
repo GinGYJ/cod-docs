@@ -1,31 +1,47 @@
-<div class="eyebrow">THINPAD　 /　 PERF　 /　 BC56E00</div>
+---
+hide:
+  - toc
+---
 
-# 从一条指令到一次矩阵乘法
+<div class="eyebrow">计算机组成原理　/　第 22 组　/　CPU-FINAL</div>
 
-<p class="lead">一条 <code>sw</code> 可以把数据写进 ExtRAM，也可以启动 16 个乘加单元。区别发生在物理地址译码之后。这份报告沿着两条路径，追踪指令怎样提交、矩阵怎样搬运，以及时间花在哪里。</p>
+# ThinPAD 五级 RV32 与 INT8 矩阵加速器
 
-<div class="metrics"><div><b>5 级</b>按序执行 · RV32I</div><div><b>95 / 95</b>矩阵逐元素对拍 · RTL</div><div><b>25.67 MOPS</b>32³ · 20 MHz 仿真折算</div></div>
+<p class="lead">在 XC7A100T 上集成 40 MHz 顺序流水 CPU、8×8 脉动阵列和独立的 50 MHz VGA 扫描端。CPU 通过 MMIO 提交命令，二维 DMA 与阵列使用两组输入缓冲，128×64 的 INT32 输出块在片上完成累加。</p>
 
-[![五级流水线总图](fig/pipeline.svg)](fig/pipeline.svg)
+<div class="results"><div><b>2.882 GOPS</b>实板算力 · 峰值的 56.28%</div><div><b>145 / 145</b>实板矩阵逐元素核对</div><div><b>+0.213 ns</b>布局布线后最差建立余量</div></div>
 
-<span class="caption">图 1　从 IF 到 WB。点击任意图可查看原图。</span>
+<div id="thinpad-soc-flow" class="lab">
+  <div class="lab-heading"><strong>整机数据流</strong><span>16 × 16 矩阵乘法</span><span class="legend"><i></i>控制命令<i></i>数据传输</span></div>
+  <div class="buttons" role="group" aria-label="选择矩阵乘法阶段">
+    <button type="button" aria-pressed="true">全貌</button>
+    <button type="button" aria-pressed="false">预取</button>
+    <button type="button" aria-pressed="false">并行</button>
+    <button type="button" aria-pressed="false">收尾</button>
+    <button type="button" aria-pressed="false">写回</button>
+  </div>
+  <svg role="img" aria-label="CPU 通过两条命令队列控制 DMA 和阵列。CPU 与 DMA 共享外部 SRAM。DMA 和阵列通过片上存储交换数据。"></svg>
+  <div class="soc-hint note" aria-live="polite">A 和 B 交替使用两组片上存储，C 留在片上累加。</div>
+  <noscript><img src="fig/soc-main.svg" alt="整机静态连接图"></noscript>
+</div>
 
-## 阅读路线
+图中按调度阶段切换。对照[同一拍的 DMA 与阵列活动](analysis.md#timeline)，或[逐轮核对两组输入读写](kernel.md)。
 
-| 要回答的问题 | 从这里开始 | 对应实现 |
-|---|---|---|
-| 为什么 ADD 不必等写回，LW 却要停一拍？ | [数据通路](cpu.md) · [旁路波形](hazards.md) | rv_pipeline / rv_execute |
-| 已发出的取指遇到改道怎么办？ | [预测与缓存](memory.md) · [地址翻译](privilege.md) | rv_core / rv_mmu / rv_csr |
-| 同一地址写入新程序后能否执行？ | [三组 PowerShell 截图](monitor.md) · [整机回归](tests.md) | cod_soc / sim_top |
-| 32³ 为什么只需要装载 64 次权重？ | [阵列](npu.md) · [算子](kernel.md) | npu_core / tall.c |
-| 峰值 640 MOPS，实际为何只达到 4.01%？ | [五种规模](perf.md) · [逐拍分析](analysis.md) | bench.c / run.cpp |
+## 最终配置与实现效果
 
-## 实验范围
+| 功能 | 实现与参数 | 验证结果 |
+| --- | --- | --- |
+| [流水线与指令](cpu.md) | RV32I、Zicsr、Zifencei、Zmmul 和三条位操作。EX 单周期 33×33 乘法，MEM 统一处理异常 | 实板 16³ 标量乘法由 469,259 降至 33,174 拍，加速 14.15 倍 |
+| [控制流](memory.md) | 128 项两位 BHT，64 项带标签的 JALR BTB，EX 校验后继 PC | 完整 3CCT 在 RTL 中少用 33.33% 的周期，另外四项变化均小于 0.01% |
+| [缓存与分页](privilege.md) | 512 B ICache、1 KiB 写穿 DCache，DMA 写失效。Sv32 的 ITLB、DTLB 各 16 项 | 四字读取与跨页循环分别加速 2.19 倍、5.53 倍，均为独立专项对照 |
+| [监控程序与中断](monitor.md) | M/U 态，10 MHz 定时器，UART 和 GPIO 共用外部中断 | v1 至 v3 实板通过，v3 两个 G 入口分别读回 37、73 |
+| [NPU 与调度](kernel.md) | 64 个 INT8 乘加单元，35 KiB L0，DMA 和计算队列分别为 16、32 项 | 固定输入的 RTL 对照从 357,141 降到 116,410 拍，加速 3.07 倍 |
+| [GPIO 与 VGA](video.md) | 200×150 RGB332 双端口显存，4 倍放大到 800×600。按键选变换，拨码控制平移 | 五幅实板抓帧的 1,280 个输出色块全部匹配 |
 
-硬件与软件均取自 `perf/monitor-timing` 工作区，提交锚点 `bc56e00`。所有实验结果均在本次 perf 整机仿真中采集。监控程序的 v1～v3 是三种客体固件，NPU 的 v1、v2、tall、overlap 是同一镜像中的函数选择。处理器与阵列保持不变。
+## 计时口径与硬件代价
 
-本次未做单模块独立仿真、Vivado 综合布线或云端 FPGA 验收。20 MHz 为设计配置，串口图片来自 RTL 仿真。[现场演示清单](defense.md) 列出了还需要采集的证据。
+**实板算力。** 197 号板上，目标 CPU 逐轮生成 128×64×512 输入。计时从软件分块到全部 8,192 个结果写回 SRAM，后三轮均为 116,447 拍，约 2.911 ms。[五轮串口记录](perf.md) · [原始数据](measurements/board-course.csv)
 
-## 依据与归属
+**优化对照。** 同一形状使用预生成向量，固定 40 MHz 和 8×8 阵列。L0 扩容使 DMA 读量减半，双缓冲使 91.69% 的 TMUL 活动与搬运重叠。最终串行写回仍占总耗时约 29.9%。[四阶段与 13 种形状](analysis.md)
 
-章节编排参考 [CPU 模块报告](https://yukun08042.github.io/cod_docs/cpu/basic/)。图与信号说明按本工程绘制。课程要求见 [Lab 6](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/lab6/lab6/)、[NPU 概述](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/npu-overview/)、[评测方法](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/npu-performance/) 和 [验收与答辩](https://lab.cs.tsinghua.edu.cn/cod-lab-docs/labs/ex2/npu-final/)。阵列与基础驱动来源为 [课程 cod-npu](https://github.com/thu-cs-lab/cod-npu/tree/6da881dc5645a2ae37eba26207daa4a3c4589acc)。
+**实现资源。** 整机使用 11,895 LUT、6,001 FF、18 个 BRAM Tile 和 4 个 DSP。最差保持余量 +0.048 ns。硬件版本 `1e6a8af`，2026 年 12 月 21 日实板记录归档于 `dbd267d`。[验证边界与复现条件](defense.md)

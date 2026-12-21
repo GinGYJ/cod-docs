@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img"><title>按键采样与事件保留</title><rect width="1200" height="450" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="24" y="38.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">连续两次采样相同才改变 BUTTON</text>
+<text x="1175" y="37.480000000000004" font-size="22" fill="#516575" font-weight="400" text-anchor="end">示意时序 · 采样间隔 3.2768 ms</text>
+<polyline points="260,91 260,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="309.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s0</text>
+<polyline points="358,91 358,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="407.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s1</text>
+<polyline points="456,91 456,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="505.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s2</text>
+<polyline points="554,91 554,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="603.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s3</text>
+<polyline points="652,91 652,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="701.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s4</text>
+<polyline points="750,91 750,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="799.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s5</text>
+<polyline points="848,91 848,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="897.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s6</text>
+<polyline points="946,91 946,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="995.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s7</text>
+<polyline points="1044,91 1044,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="1093.0" y="74.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">s8</text>
+<polyline points="1142,91 1142,367" stroke="#bdced6" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<rect x="554" y="87" width="196" height="279" rx="3" fill="#fff0df" stroke="none" stroke-width="1.6"/>
+<text x="26" y="131.48" font-size="22" fill="#152e45" font-weight="500" text-anchor="start">同步后的采样值</text>
+<text x="309.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="407.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="505.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="603.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="701.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="799.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="897.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="995.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="1093.0" y="129.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<polyline points="260,139 358,139 358,105 456,105 456,139 554,139 554,105 652,105 652,105 750,105 750,105 848,105 848,105 946,105 946,139 1044,139 1044,139 1142,139" stroke="#23588b" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="26" y="201.48" font-size="22" fill="#152e45" font-weight="500" text-anchor="start">BUTTON 电平</text>
+<text x="309.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="407.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="505.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="603.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="701.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="799.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="897.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="995.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="1093.0" y="199.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<polyline points="260,209 358,209 358,209 456,209 456,209 554,209 554,209 652,209 652,175 750,175 750,175 848,175 848,175 946,175 946,175 1044,175 1044,209 1142,209" stroke="#08736b" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="26" y="271.48" font-size="22" fill="#152e45" font-weight="500" text-anchor="start">pressed 事件</text>
+<text x="309.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="407.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="505.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="603.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="701.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="799.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="897.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="995.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="1093.0" y="269.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<polyline points="260,279 358,279 358,279 456,279 456,279 554,279 554,279 652,279 652,245 750,245 750,279 848,279 848,279 946,279 946,279 1044,279 1044,279 1142,279" stroke="#ae501e" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="26" y="341.48" font-size="22" fill="#152e45" font-weight="500" text-anchor="start">PENDING 挂起位</text>
+<text x="309.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="407.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="505.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="603.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="701.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="799.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">1</text>
+<text x="897.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="995.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<text x="1093.0" y="339.46" font-size="19" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<polyline points="260,349 358,349 358,349 456,349 456,349 554,349 554,349 652,349 652,315 750,315 750,315 848,315 848,349 946,349 946,349 1044,349 1044,349 1142,349" stroke="#08736b" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="407.0" y="405.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="middle">短脉冲被滤掉</text>
+<text x="652" y="405.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="middle">确认一次按下</text>
+<text x="848" y="405.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="middle">写 1 清除</text>
+<text x="1078.3" y="405.14" font-size="21" fill="#152e45" font-weight="500" text-anchor="middle">确认松开</text>
+<text x="1170" y="436.46" font-size="19" fill="#516575" font-weight="400" text-anchor="end">每列是一次采样的观察结果。pressed 在实际电路中只持续一个系统时钟。</text>
+</svg>

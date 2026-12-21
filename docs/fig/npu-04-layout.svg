@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img"><title>一个输出块在片上怎样排列</title><rect width="1200" height="510" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="25" y="36.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">一次 K 分块 · 深度 8</text>
+<text x="1170" y="35.480000000000004" font-size="22" fill="#516575" font-weight="400" text-anchor="end">固定 M = 128，N = 64，K = 512</text>
+<text x="72" y="122.48" font-size="22" fill="#23588b" font-weight="600" text-anchor="start">输入 A</text>
+<rect x="65" y="175" width="155" height="231" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="142.5" y="284.0" font-size="25" fill="#23588b" font-weight="600" text-anchor="middle">128 × 8</text>
+<text x="142.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">1,024 B</text>
+<text x="263" y="288.24" font-size="36" fill="#516575" font-weight="400" text-anchor="middle">×</text>
+<rect x="321" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="369.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B0</text>
+<text x="369.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="321" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="369.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C0</text>
+<text x="369.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">0</text>
+<polyline points="370,151 370,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="425" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="473.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B1</text>
+<text x="473.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="425" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="473.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C1</text>
+<text x="473.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">128</text>
+<polyline points="474,151 474,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="529" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="577.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B2</text>
+<text x="577.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="529" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="577.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C2</text>
+<text x="577.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">256</text>
+<polyline points="578,151 578,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="633" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="681.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B3</text>
+<text x="681.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="633" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="681.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C3</text>
+<text x="681.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">384</text>
+<polyline points="682,151 682,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="737" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="785.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B4</text>
+<text x="785.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="737" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="785.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C4</text>
+<text x="785.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">512</text>
+<polyline points="786,151 786,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="841" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="889.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B5</text>
+<text x="889.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="841" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="889.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C5</text>
+<text x="889.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">640</text>
+<polyline points="890,151 890,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="945" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="993.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B6</text>
+<text x="993.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="945" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="993.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C6</text>
+<text x="993.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">768</text>
+<polyline points="994,151 994,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<rect x="1049" y="76" width="97" height="74" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="1097.5" y="105.14" font-size="21" fill="#23588b" font-weight="600" text-anchor="middle">B7</text>
+<text x="1097.5" y="138.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">8 × 8</text>
+<rect x="1049" y="175" width="97" height="231" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="1097.5" y="282.98" font-size="22" fill="#08736b" font-weight="600" text-anchor="middle">C7</text>
+<text x="1097.5" y="315.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">896</text>
+<polyline points="1098,151 1098,175" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<text x="733" y="438.14" font-size="21" fill="#08736b" font-weight="400" text-anchor="middle">C 各列块下的数字是 L0C 起始行号，每块占 128 行，合计 32 KiB</text>
+<polyline points="25,457 1175,457" stroke="#bdced6" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="600" y="489.48" font-size="22" fill="#152e45" font-weight="400" text-anchor="middle">A 读入一次，依次配合 B0 到 B7。下一轮更换 A、B，继续累加到同一组 C。</text>
+</svg>

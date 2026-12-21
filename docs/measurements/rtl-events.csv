@@ -1,0 +1,8 @@
+program,window,cycles,weight,multiply,L0A_read,L0B_read,L0C_read,L0C_write,mmio_data,mmio_control,compute_only,ifetch_bus,data_bus,other,dma_busy,dma_bus,dma_read_words,dma_write_words,dma_compute_overlap,branches,branch_misses,jalr,jalr_misses,ic_hits,ic_misses,dc_hits,dc_misses,itlb_lookups,itlb_misses,dtlb_lookups,dtlb_misses,interlocks,if_wait,mem_wait,bus_busy
+control_probe,0,4120,0,0,0,0,0,0,0,0,0,18,0,4102,0,0,0,0,0,1025,2,0,0,4096,6,0,0,0,0,0,0,0,18,0,18
+cache_probe,0,16408,0,0,0,0,0,0,0,0,0,21,8192,8195,0,0,0,0,0,1024,1,0,0,6140,7,2048,0,0,0,0,0,2046,23,8196,8213
+jalr_probe,0,5146,0,0,0,0,0,0,0,0,0,21,0,5125,0,0,0,0,0,1024,1,2048,2,5118,7,0,0,0,0,0,0,0,21,0,21
+data_probe,0,10292,0,0,0,0,0,0,0,0,0,33,12,10247,0,0,0,0,0,1024,1,0,0,10232,11,4092,4,0,0,0,0,0,37,23,45
+tlb_probe,0,7227,0,0,0,0,0,0,0,0,0,30,18,7179,0,0,0,0,0,1024,1,0,0,7163,8,2046,2,7171,1,2048,2,0,34,26,48
+mul_sw,0,469259,0,0,0,0,0,0,0,0,0,255,1874,467130,0,0,0,0,0,138626,11108,8194,4,467012,85,7975,262,0,0,0,0,0,288,1965,2129
+mul_hw,0,33174,0,0,0,0,0,0,0,0,0,132,1602,31440,0,0,0,0,0,4386,275,2,2,31390,44,8003,190,0,0,0,0,0,138,1615,1734

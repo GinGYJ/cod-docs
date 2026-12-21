@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="212" viewBox="0 0 1200 212"><title>bits</title><style>text{font-family:Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="e195680" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#195680"/></marker>
+<marker id="e00746D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#00746D"/></marker>
+<marker id="e16354D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16354D"/></marker>
+<marker id="eae4c1d" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae4c1d"/></marker>
+<marker id="e4c6475" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#4c6475"/></marker>
+</defs>
+<text x="9" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="start">时钟周期</text>
+<text x="265.6428571428571" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">109</text>
+<polyline points="195.00,43.00 195.00,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="406.92857142857144" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">110</text>
+<polyline points="336.29,43.00 336.29,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="548.2142857142857" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">111</text>
+<polyline points="477.57,43.00 477.57,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="689.5" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">112</text>
+<polyline points="618.86,43.00 618.86,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="830.7857142857142" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">113</text>
+<polyline points="760.14,43.00 760.14,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="972.0714285714284" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">114</text>
+<polyline points="901.43,43.00 901.43,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="1113.357142857143" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">115</text>
+<polyline points="1042.71,43.00 1042.71,202.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="9" y="71.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">EX 指令</text>
+<path d="M196.0 64.5 l7 -15.5 H328.2857142857143 l7 15.5 l-7 15.5 H203.0Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="265.6428571428571" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">SBSET</text>
+<path d="M337.2857142857143 64.5 l7 -15.5 H469.57142857142856 l7 15.5 l-7 15.5 H344.2857142857143Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="406.92857142857144" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">CTZ</text>
+<path d="M478.57142857142856 64.5 l7 -15.5 H610.8571428571429 l7 15.5 l-7 15.5 H485.57142857142856Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="548.2142857142858" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">BNE</text>
+<path d="M619.8571428571429 64.5 l7 -15.5 H752.1428571428571 l7 15.5 l-7 15.5 H626.8571428571429Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="689.5" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">PCNT</text>
+<path d="M761.1428571428571 64.5 l7 -15.5 H893.4285714285713 l7 15.5 l-7 15.5 H768.1428571428571Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="830.7857142857142" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">ADDI</text>
+<path d="M902.4285714285713 64.5 l7 -15.5 H1034.7142857142858 l7 15.5 l-7 15.5 H909.4285714285713Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="972.0714285714286" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">BNE</text>
+<path d="M1043.7142857142858 64.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1050.7142857142858Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1113.357142857143" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">SBSET</text>
+<text x="9" y="110.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">EX 输入 a / b</text>
+<path d="M196.0 103.5 l7 -15.5 H328.2857142857143 l7 15.5 l-7 15.5 H203.0Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="265.6428571428571" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">0 / 35</text>
+<path d="M337.2857142857143 103.5 l7 -15.5 H469.57142857142856 l7 15.5 l-7 15.5 H344.2857142857143Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="406.92857142857144" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">8 / 0</text>
+<path d="M478.57142857142856 103.5 l7 -15.5 H610.8571428571429 l7 15.5 l-7 15.5 H485.57142857142856Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="548.2142857142858" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">3 / 3</text>
+<path d="M619.8571428571429 103.5 l7 -15.5 H752.1428571428571 l7 15.5 l-7 15.5 H626.8571428571429Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="689.5" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">8 / 0</text>
+<path d="M761.1428571428571 103.5 l7 -15.5 H893.4285714285713 l7 15.5 l-7 15.5 H768.1428571428571Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="830.7857142857142" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">0 / 0</text>
+<path d="M902.4285714285713 103.5 l7 -15.5 H1034.7142857142858 l7 15.5 l-7 15.5 H909.4285714285713Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="972.0714285714286" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">1 / 1</text>
+<path d="M1043.7142857142858 103.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1050.7142857142858Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1113.357142857143" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">8 / 3</text>
+<text x="9" y="149.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">EX 结果</text>
+<path d="M196.0 142.5 l7 -15.5 H328.2857142857143 l7 15.5 l-7 15.5 H203.0Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="265.6428571428571" y="149.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">8</text>
+<path d="M337.2857142857143 142.5 l7 -15.5 H469.57142857142856 l7 15.5 l-7 15.5 H344.2857142857143Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="406.92857142857144" y="149.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">3</text>
+<path d="M478.57142857142856 142.5 l7 -15.5 H610.8571428571429 l7 15.5 l-7 15.5 H485.57142857142856Z" fill="#f3f6f8" stroke="#c5d4dc" stroke-width="1.5"/>
+<text x="548.2142857142858" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">–</text>
+<path d="M619.8571428571429 142.5 l7 -15.5 H893.4285714285713 l7 15.5 l-7 15.5 H626.8571428571429Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="760.1428571428571" y="149.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">1</text>
+<path d="M902.4285714285713 142.5 l7 -15.5 H1034.7142857142858 l7 15.5 l-7 15.5 H909.4285714285713Z" fill="#f3f6f8" stroke="#c5d4dc" stroke-width="1.5"/>
+<text x="972.0714285714286" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">–</text>
+<path d="M1043.7142857142858 142.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1050.7142857142858Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="1113.357142857143" y="149.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">8</text>
+<text x="9" y="188.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">WB 写回</text>
+<path d="M196.0 181.5 l7 -15.5 H328.2857142857143 l7 15.5 l-7 15.5 H203.0Z" fill="#f3f6f8" stroke="#c5d4dc" stroke-width="1.5"/>
+<text x="265.6428571428571" y="188.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">–</text>
+<path d="M337.2857142857143 181.5 l7 -15.5 H469.57142857142856 l7 15.5 l-7 15.5 H344.2857142857143Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="406.92857142857144" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">x10←35</text>
+<path d="M478.57142857142856 181.5 l7 -15.5 H610.8571428571429 l7 15.5 l-7 15.5 H485.57142857142856Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="548.2142857142858" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">x6←8</text>
+<path d="M619.8571428571429 181.5 l7 -15.5 H752.1428571428571 l7 15.5 l-7 15.5 H626.8571428571429Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="689.5" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">x28←3</text>
+<path d="M761.1428571428571 181.5 l7 -15.5 H893.4285714285713 l7 15.5 l-7 15.5 H768.1428571428571Z" fill="#f3f6f8" stroke="#c5d4dc" stroke-width="1.5"/>
+<text x="830.7857142857142" y="188.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">–</text>
+<path d="M902.4285714285713 181.5 l7 -15.5 H1034.7142857142858 l7 15.5 l-7 15.5 H909.4285714285713Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="972.0714285714286" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">x29←1</text>
+<path d="M1043.7142857142858 181.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1050.7142857142858Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="1113.357142857143" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">x30←1</text>
+</svg>

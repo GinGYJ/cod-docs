@@ -1,0 +1,6 @@
+mode,cells,model_rtl_exact,board_palette_match,mean_RGB_channel_abs_error,max_cell_RGB_distance
+copy,256,256,256,1.286,12.067
+flip,256,256,256,1.177,12.067
+blur,256,256,256,1.347,12.414
+edge,256,256,256,1.148,12.157
+shift,256,256,256,0.957,9.102

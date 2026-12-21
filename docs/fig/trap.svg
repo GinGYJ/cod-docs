@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290"><title>trap</title><style>text{font-family:Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="e195680" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#195680"/></marker>
+<marker id="e00746D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#00746D"/></marker>
+<marker id="e16354D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16354D"/></marker>
+<marker id="eae4c1d" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae4c1d"/></marker>
+<marker id="e4c6475" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#4c6475"/></marker>
+</defs>
+<text x="9" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="start">时钟周期</text>
+<text x="249.94444444444446" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">176</text>
+<polyline points="195.00,43.00 195.00,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="359.83333333333337" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">177</text>
+<polyline points="304.89,43.00 304.89,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="414.77777777777777" y="4" width="109.88888888888889" height="278" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="469.72222222222223" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">178</text>
+<polyline points="414.78,43.00 414.78,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="524.6666666666666" y="4" width="109.88888888888889" height="278" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="579.6111111111111" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">179</text>
+<polyline points="524.67,43.00 524.67,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="634.5555555555555" y="4" width="109.88888888888889" height="278" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="689.5" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">180</text>
+<polyline points="634.56,43.00 634.56,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="799.3888888888889" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">181</text>
+<polyline points="744.44,43.00 744.44,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="909.2777777777777" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">182</text>
+<polyline points="854.33,43.00 854.33,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="1019.1666666666666" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">183</text>
+<polyline points="964.22,43.00 964.22,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="1129.0555555555554" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">184</text>
+<polyline points="1074.11,43.00 1074.11,280.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="9" y="71.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">当前指令位置</text>
+<path d="M196.0 64.5 l7 -15.5 H296.8888888888889 l7 15.5 l-7 15.5 H203.0Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="249.94444444444446" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">ID</text>
+<path d="M305.8888888888889 64.5 l7 -15.5 H406.77777777777777 l7 15.5 l-7 15.5 H312.8888888888889Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="359.83333333333337" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">EX</text>
+<path d="M415.77777777777777 64.5 l7 -15.5 H516.6666666666666 l7 15.5 l-7 15.5 H422.77777777777777Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="469.7222222222222" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">MEM</text>
+<path d="M525.6666666666666 64.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H532.6666666666666Z" fill="#f3f6f8" stroke="#c5d4dc" stroke-width="1.5"/>
+<text x="799.3888888888889" y="71.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">–</text>
+<path d="M1075.111111111111 64.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">入口 ID</text>
+<text x="9" y="110.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">mem_trap</text>
+<rect x="414.77777777777777" y="91" width="109.88888888888889" height="25" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<polyline points="195.00,116.00 304.89,116.00 304.89,116.00 414.78,116.00 414.78,91.00 524.67,91.00 524.67,116.00 634.56,116.00 634.56,116.00 744.44,116.00 744.44,116.00 854.33,116.00 854.33,116.00 964.22,116.00 964.22,116.00 1074.11,116.00 1074.11,116.00 1184.00,116.00" fill="none" stroke="#ae4c1d" stroke-width="3.3" stroke-linejoin="round"/>
+<text x="9" y="149.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">IF 地址低字节</text>
+<path d="M196.0 142.5 l7 -15.5 H626.5555555555555 l7 15.5 l-7 15.5 H203.0Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="414.77777777777777" y="149.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">A4</text>
+<path d="M635.5555555555555 142.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H642.5555555555555Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="854.3333333333333" y="149.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">A8</text>
+<path d="M1075.111111111111 142.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="149.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">AC</text>
+<text x="9" y="188.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">outstanding</text>
+<rect x="304.8888888888889" y="169" width="109.88888888888889" height="25" rx="0" fill="#e9f2f8" stroke="none" stroke-width="0"/>
+<rect x="414.77777777777777" y="169" width="109.88888888888889" height="25" rx="0" fill="#e9f2f8" stroke="none" stroke-width="0"/>
+<rect x="524.6666666666666" y="169" width="109.88888888888889" height="25" rx="0" fill="#e9f2f8" stroke="none" stroke-width="0"/>
+<rect x="744.4444444444445" y="169" width="109.88888888888889" height="25" rx="0" fill="#e9f2f8" stroke="none" stroke-width="0"/>
+<rect x="854.3333333333333" y="169" width="109.88888888888889" height="25" rx="0" fill="#e9f2f8" stroke="none" stroke-width="0"/>
+<rect x="964.2222222222222" y="169" width="109.88888888888889" height="25" rx="0" fill="#e9f2f8" stroke="none" stroke-width="0"/>
+<polyline points="195.00,194.00 304.89,194.00 304.89,169.00 414.78,169.00 414.78,169.00 524.67,169.00 524.67,169.00 634.56,169.00 634.56,194.00 744.44,194.00 744.44,169.00 854.33,169.00 854.33,169.00 964.22,169.00 964.22,169.00 1074.11,169.00 1074.11,194.00 1184.00,194.00" fill="none" stroke="#195680" stroke-width="3.3" stroke-linejoin="round"/>
+<text x="9" y="227.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">i_done</text>
+<rect x="524.6666666666666" y="208" width="109.88888888888889" height="25" rx="0" fill="#e3f4ef" stroke="none" stroke-width="0"/>
+<rect x="964.2222222222222" y="208" width="109.88888888888889" height="25" rx="0" fill="#e3f4ef" stroke="none" stroke-width="0"/>
+<polyline points="195.00,233.00 304.89,233.00 304.89,233.00 414.78,233.00 414.78,233.00 524.67,233.00 524.67,208.00 634.56,208.00 634.56,233.00 744.44,233.00 744.44,233.00 854.33,233.00 854.33,233.00 964.22,233.00 964.22,208.00 1074.11,208.00 1074.11,233.00 1184.00,233.00" fill="none" stroke="#00746D" stroke-width="3.3" stroke-linejoin="round"/>
+<text x="9" y="266.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">discard</text>
+<rect x="524.6666666666666" y="247" width="109.88888888888889" height="25" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<polyline points="195.00,272.00 304.89,272.00 304.89,272.00 414.78,272.00 414.78,272.00 524.67,272.00 524.67,247.00 634.56,247.00 634.56,272.00 744.44,272.00 744.44,272.00 854.33,272.00 854.33,272.00 964.22,272.00 964.22,272.00 1074.11,272.00 1074.11,272.00 1184.00,272.00" fill="none" stroke="#ae4c1d" stroke-width="3.3" stroke-linejoin="round"/>
+</svg>

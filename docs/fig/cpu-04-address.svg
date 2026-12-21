@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="545" viewBox="0 0 1200 545" role="img"><title>地址翻译与物理缓存的次序</title><rect width="1200" height="545" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="20" y="40.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">(a)  用户虚拟地址与 Sv32 页表</text>
+<rect x="25" y="68" width="353" height="79" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="201.5" y="100.32" font-size="23" fill="#23588b" font-weight="600" text-anchor="middle">VPN[1] · 10 位</text>
+<text x="201.5" y="132.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">31 … 22</text>
+<rect x="378" y="68" width="353" height="79" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="554.5" y="100.32" font-size="23" fill="#23588b" font-weight="600" text-anchor="middle">VPN[0] · 10 位</text>
+<text x="554.5" y="132.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">21 … 12</text>
+<rect x="731" y="68" width="444" height="79" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="953.0" y="100.32" font-size="23" fill="#08736b" font-weight="600" text-anchor="middle">页内偏移 · 12 位</text>
+<text x="953.0" y="132.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">11 … 0</text>
+<rect x="25" y="212" width="249" height="93" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="149.5" y="252.0" font-size="25" fill="#23588b" font-weight="600" text-anchor="middle">ITLB 或 DTLB</text>
+<text x="149.5" y="283.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">VA[15:12] 选行</text>
+<rect x="440" y="212" width="284" height="93" rx="5" fill="#fff0df" stroke="#ae501e" stroke-width="2"/>
+<text x="582.0" y="252.0" font-size="25" fill="#ae501e" font-weight="600" text-anchor="middle">页表遍历</text>
+<text x="582.0" y="283.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">一级或两级 PTE</text>
+<rect x="882" y="212" width="292" height="93" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="1028.0" y="252.0" font-size="25" fill="#08736b" font-weight="600" text-anchor="middle">权限与物理地址</text>
+<text x="1028.0" y="283.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">PPN 拼接原偏移</text>
+<polyline points="455,147 455,160 149,160 149,212" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<polyline points="274,257 440,257" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)"/>
+<text x="357" y="242.8" font-size="20" fill="#ae501e" font-weight="400" text-anchor="middle">缺失</text>
+<polyline points="582,305 582,340 149,340 149,305" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)" stroke-dasharray="8 6"/>
+<text x="360" y="325.8" font-size="20" fill="#ae501e" font-weight="400" text-anchor="middle">填入页号与权限</text>
+<polyline points="274,223 332,223 332,181 920,181 920,212" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<text x="606" y="173.8" font-size="20" fill="#08736b" font-weight="400" text-anchor="middle">命中</text>
+<polyline points="1028,147 1028,212" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<text x="25" y="391.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">(b)  以 1 KiB DCache 为例</text>
+<polyline points="1028,305 1028,416" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<rect x="25" y="418" width="580" height="96" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="315.0" y="458.82" font-size="23" fill="#23588b" font-weight="600" text-anchor="middle">标签 · PA[31:10]</text>
+<text x="315.0" y="491.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">与选中行的标签比较</text>
+<rect x="605" y="418" width="362" height="96" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="786.0" y="458.82" font-size="23" fill="#23588b" font-weight="600" text-anchor="middle">索引 · PA[9:2]</text>
+<text x="786.0" y="491.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">选择 256 行中的一行</text>
+<rect x="967" y="418" width="208" height="96" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="1071.0" y="458.82" font-size="23" fill="#08736b" font-weight="600" text-anchor="middle">PA[1:0]</text>
+<text x="1071.0" y="491.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">字内偏移</text>
+</svg>

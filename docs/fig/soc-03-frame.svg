@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="493" viewBox="0 0 1200 493" role="img"><title>双端口帧缓冲与像素寻址</title><rect width="1200" height="493" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="25" y="38.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">(a)  两个独立时钟共享同一份像素数据</text>
+<rect x="26" y="67" width="257" height="90" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="154.5" y="105.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="middle">CPU · 40 MHz</text>
+<text x="154.5" y="137.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">地址、字节使能、数据</text>
+<rect x="407" y="67" width="381" height="90" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="597.5" y="105.5" font-size="25" fill="#08736b" font-weight="600" text-anchor="middle">双端口 BRAM</text>
+<text x="597.5" y="137.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">7,500 字 × 32 bit</text>
+<rect x="912" y="67" width="259" height="90" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="1041.5" y="105.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="middle">扫描 · 50 MHz</text>
+<text x="1041.5" y="137.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">坐标、颜色、同步</text>
+<polyline points="283,112 407,112" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<polyline points="788,112 912,112" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<text x="345" y="98.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">A 口</text>
+<text x="850" y="98.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">B 口</text>
+<polyline points="25,194 1175,194" stroke="#bdced6" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="25" y="236.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">(b)  屏幕坐标 (23, 10) 对应哪个字节？</text>
+<text x="30" y="288.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="start">逻辑坐标  (5, 2)</text>
+<text x="30" y="334.48" font-size="22" fill="#152e45" font-weight="400" text-anchor="start">字节偏移  2 × 200 + 5 = 405</text>
+<text x="30" y="380.48" font-size="22" fill="#152e45" font-weight="400" text-anchor="start">字编号  2 × 50 + 1 = 101</text>
+<text x="30" y="426.48" font-size="22" fill="#152e45" font-weight="400" text-anchor="start">通道编号  5 mod 4 = 1</text>
+<rect x="426" y="280" width="115" height="83" rx="5" fill="#f3f6f8" stroke="#516575" stroke-width="2"/>
+<text x="483.5" y="313.64" font-size="21" fill="#516575" font-weight="600" text-anchor="middle">字节 0</text>
+<text x="483.5" y="346.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">404</text>
+<rect x="547" y="280" width="115" height="83" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="604.5" y="313.64" font-size="21" fill="#08736b" font-weight="600" text-anchor="middle">字节 1</text>
+<text x="604.5" y="346.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">405</text>
+<rect x="668" y="280" width="115" height="83" rx="5" fill="#f3f6f8" stroke="#516575" stroke-width="2"/>
+<text x="725.5" y="313.64" font-size="21" fill="#516575" font-weight="600" text-anchor="middle">字节 2</text>
+<text x="725.5" y="346.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">406</text>
+<rect x="789" y="280" width="115" height="83" rx="5" fill="#f3f6f8" stroke="#516575" stroke-width="2"/>
+<text x="846.5" y="313.64" font-size="21" fill="#516575" font-weight="600" text-anchor="middle">字节 3</text>
+<text x="846.5" y="346.64" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">407</text>
+<text x="664" y="398.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">同一个 32 位字 · 偏移 404 至 407</text>
+<polyline points="604,363 604,435 937,435 937,370 982,370" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<rect x="982" y="265" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1028" y="265" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1074" y="265" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1120" y="265" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="982" y="311" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1028" y="311" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1074" y="311" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1120" y="311" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="982" y="357" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1028" y="357" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1074" y="357" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1120" y="357" width="46" height="46" rx="0" fill="#08736b" stroke="#08736b" stroke-width="1"/>
+<rect x="982" y="403" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1028" y="403" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1074" y="403" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<rect x="1120" y="403" width="46" height="46" rx="0" fill="#e1f3ee" stroke="#08736b" stroke-width="1"/>
+<text x="1073" y="479.8" font-size="20" fill="#08736b" font-weight="400" text-anchor="middle">4 × 4 屏幕像素</text>
+</svg>
