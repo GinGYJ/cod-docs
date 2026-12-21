@@ -78,4 +78,4 @@ make large-benchmark
 
 [5] 第 22 组．《ThinPAD 系统设计与性能分析》及工程 `cod26-grp22` 的 `report/cpu-final`、`report/peripherals`、`report/npu-simple` 和 `report/npu-final`，2026．
 
-网站早期章节编排参考[CPU 模块报告](https://yukun08042.github.io/cod_docs/cpu/basic/)。所用脉动阵列和基础驱动来自[课程 NPU](https://github.com/thu-cs-lab/cod-npu/tree/6da881dc5645a2ae37eba26207daa4a3c4589acc)。
+章节编排和制图分别参考了往届的 [CPU 模块说明](https://yukun08042.github.io/cod_docs/cpu/basic/)和[数据通路图](https://yukun08042.github.io/cod_docs/cpu/cpu/)。本组数据通路按 `cpu-final` 重新绘制，图源及波形生成程序见 [diagrams](https://github.com/GinGYJ/cod-docs/tree/main/diagrams)。所用脉动阵列和基础驱动来自[课程 NPU](https://github.com/thu-cs-lab/cod-npu/tree/6da881dc5645a2ae37eba26207daa4a3c4589acc)。

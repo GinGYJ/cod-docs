@@ -1,0 +1,71 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\usepackage[strings]{underscore}
+\usetikzlibrary{arrows.meta}
+% 0: connectivity, 1: prefetch, 2: overlap, 3: drain, 4: writeback
+\def\phase{0}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,>=Stealth,thick,
+ every node/.style={font=\sffamily,align=center,inner sep=2pt},
+ block/.style={draw,fill=white,minimum width=104pt,minimum height=38pt},
+ tag/.style={font=\ttfamily\small,fill=white}, flow/.style={->},
+ cross/.style={preaction={draw=white,line width=3pt}}]
+\colorlet{net}{black}
+\colorlet{rd}{black}
+\colorlet{wr}{black}
+\colorlet{ma}{black}
+\colorlet{mb}{black}
+\colorlet{ac}{black}
+\colorlet{d0}{black}
+\colorlet{d1}{black}
+\ifnum\phase>0
+  \colorlet{net}{black!38}
+  \colorlet{rd}{net}\colorlet{wr}{net}\colorlet{ma}{net}\colorlet{mb}{net}
+  \colorlet{ac}{net}\colorlet{d0}{net}\colorlet{d1}{net}
+\fi
+\definecolor{dma}{HTML}{A3400A}
+\definecolor{mul}{HTML}{1E46AD}
+\ifnum\phase=1 \colorlet{rd}{dma}\colorlet{d0}{dma}\fi
+\ifnum\phase=2 \colorlet{rd}{dma}\colorlet{d1}{dma}\colorlet{ma}{mul}\colorlet{ac}{mul}\fi
+\ifnum\phase=3 \colorlet{mb}{mul}\colorlet{ac}{mul}\fi
+\ifnum\phase=4 \colorlet{wr}{dma}\fi
+\node[block] (cpu) at (52,25) {\textbf{rv_core}\\RV32, 40 MHz};
+\node[block] (dec) at (229,25) {Wishbone\\address decode};
+\node[block] (io) at (420,25) {UART, GPIO\\timer, VGA};
+\node[block] (mm) at (608,25) {\textbf{npu_wb}\\MMIO};
+\draw[<->] (cpu)--(dec) node[tag,midway]{32};
+\draw[<->] (dec)--(io);
+\draw[<->] (229,6)--(229,-12)--(608,-12)--(608,6) node[pos=0,above,tag]{0x2000_0000};
+\node[block] (arb) at (52,127) {sram_arbiter\\CPU / DMA};
+\node[block] (ram) at (52,238) {BaseRAM\\ExtRAM};
+\draw[<->] (199,44)--(199,66)--(52,66)--(52,108);
+\draw[dashed,thin] (130,79) rectangle (687,316);
+\node[anchor=west,fill=white] at (144,79) {NPU};
+\node[block,minimum width=190pt] (q) at (566,127) {\textbf{npu_dispatch}\\DMA FIFO 16 \quad SYNC \quad Core FIFO 32};
+\draw[->] (608,44)--(608,108) node[tag,midway]{CMD};
+\node[block] (dma) at (228,127) {\textbf{npu_dma}\\2D DMA};
+\draw[flow] (q)--(dma) node[tag,midway]{DMA_CMD};
+\node[block,minimum height=74pt] (core) at (608,226) {\textbf{npu_core}\\LDTILE / TMUL\\$8\times8$ PE};
+\draw[flow] (608,146)--(608,189);
+\node[block,minimum height=31pt] (ab0) at (405,205) {L0A / L0B [0]};
+\node[block,minimum height=31pt] (ab1) at (405,248) {L0A / L0B [1]};
+\node[block,minimum height=30pt] (c) at (405,290) {L0C \ \ 32 KiB};
+\begin{scope}[line width=1.35pt]
+\draw[flow,rd] (42,219)--(42,146);
+\draw[flow,rd] (104,118)--(176,118);
+\draw[flow,wr] (176,136)--(104,136);
+\draw[flow,wr] (62,146)--(62,219);
+\draw[flow,d0] (264,146)--(264,205)--(353,205) node[tag,midway]{LOAD};
+\draw[flow,d1] (245,146)--(245,248)--(353,248) node[tag,midway]{LOAD};
+\draw[flow,ma] (457,205)--(556,205) node[tag,midway]{A, B};
+\draw[flow,mb] (457,248)--(556,248) node[tag,midway]{A, B};
+\ifnum\phase=2
+ \draw[->,ac] (608,263)--(608,290)--(457,290) node[tag,midway]{INT32};
+\else
+ \draw[<->,ac] (608,263)--(608,290)--(457,290) node[tag,midway]{INT32};
+\fi
+\draw[flow,wr] (353,290)--(207,290)--(207,146) node[tag,pos=.25]{STORE_C};
+\end{scope}
+\end{tikzpicture}
+\end{document}

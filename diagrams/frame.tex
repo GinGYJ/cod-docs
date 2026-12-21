@@ -1,0 +1,31 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\usepackage[strings]{underscore}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,>=Stealth,thick,
+ every node/.style={font=\sffamily,align=center},label/.style={midway,fill=white,font=\ttfamily\small}]
+\draw[fill=black!5] (0,25) rectangle (80,125) (198,25) rectangle (316,125) (435,25) rectangle (524,125);
+\node at (40,75) {Wishbone\\slave\\[6pt]40 MHz};
+\node at (257,75) {Dual-port BRAM\\$7500\times32$\\[6pt]A\qquad\qquad B};
+\node at (479,75) {Scan\\$800\times600$\\[5pt]50 MHz};
+\draw[->] (80,40)--(198,40) node[label] {addr[14:2]};
+\draw[->] (80,64)--(198,64) node[label] {data[31:0]};
+\draw[->] (80,88)--(198,88) node[label] {sel[3:0]};
+\draw[<-] (80,112)--(198,112) node[label] {read[31:0]};
+\draw[<-] (316,40)--(435,40) node[label] {word address};
+\draw[->] (316,112)--(435,112) node[label] {pixels[31:0]};
+\draw[->] (524,45)--(631,45) node[label] {RGB332};
+\draw[->] (524,75)--(631,75) node[label] {hsync};
+\draw[->] (524,105)--(631,105) node[label] {vsync};
+\draw[->] (479,0)--(479,25) node[pos=0,above] {$50(Y\gg2)+(X\gg4)$};
+\node[anchor=east] at (161,162) {\texttt{X[3:2]}};
+\foreach \k/\s/\bit in {0/11/31:24,1/10/23:16,2/01/15:8,3/00/7:0}{
+ \draw (174+\k*72,151) rectangle ++(72,22);
+ \node at (210+\k*72,162) {\texttt{\s}};
+ \node at (210+\k*72,185) {\texttt{[\bit]}};
+}
+\node[anchor=east] at (161,185) {Byte select};
+\end{tikzpicture}
+\end{document}

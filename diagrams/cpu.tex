@@ -1,0 +1,197 @@
+\documentclass[border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\usepackage[strings]{underscore}
+\usetikzlibrary{arrows.meta,calc}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\pdfinfo{/Author(Gin)/Title(RV32 pipeline - cpu-final)/Creator()/Producer()}
+\definecolor{ctrl}{HTML}{274E96}
+\definecolor{byp}{HTML}{9C4416}
+\definecolor{bus}{HTML}{513C81}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[x=1pt,y=-1pt,>=Stealth,line width=.87pt,
+ every node/.style={font=\sffamily\fontsize{13}{15}\selectfont,inner sep=2pt,align=center},
+ w/.style={->,preaction={draw=white,line width=3pt}},
+ c/.style={w,ctrl}, f/.style={w,byp}, io/.style={w,bus},
+ lab/.style={fill=white,font=\ttfamily\fontsize{12}{13}\selectfont},
+ block/.style={draw,fill=white}, reg/.style={draw,fill=black!4},
+ gate/.style={draw=ctrl,fill=blue!3}, name/.style={font=\sffamily\bfseries\fontsize{16}{18}\selectfont}]
+\newcommand{\boxat}[6][block]{\path[#1] (#2,#3) rectangle (#4,#5);
+ \node at ({(#2+#4)/2},{(#3+#5)/2}) {#6};}
+\newcommand{\field}[4]{\node[font=\ttfamily\fontsize{12}{14}\selectfont] at (#1,#2) {#3\,[#4]};}
+\newcommand{\tagat}[3]{\node[lab] at (#1,#2) {#3};}
+\newcommand{\tap}[2]{\fill (#1,#2) circle(2pt);}
+\newcommand{\bank}[5]{\path[reg] (#1,142) rectangle (#2,800);
+ \draw (#1,173)--(#2,173);
+ \node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont] at ({(#1+#2)/2},157) {#3};
+ \node[font=\ttfamily\fontsize{12}{14}\selectfont] at ({(#1+#2)/2},778) {#4\\#5 bits};}
+% Stage boundaries. Fields are grouped by destination, not packed bit order.
+\bank{301}{431}{IF / ID}{if_id_t}{99}
+\bank{692}{856}{ID / EX}{id_ex_t}{222}
+\bank{1250}{1414}{EX / MEM}{ex_mem_t}{184}
+\bank{1742}{1872}{MEM / WB}{wb_*}{38}
+\foreach \x/\t in {183/IF,555/ID,1050/EX,1593/MEM,1912/WB}\node[name] at (\x,157) {\t};
+% Register contents
+\foreach \y/\s/\n in {193/valid/1,225/pc/32,257/insn/32,293/predicted_pc/32,329/page/1,361/error/1}{
+ \field{366}{\y}{id.\s}{\n}
+ \field{774}{\y}{ex.\s}{\n}
+}
+\foreach \y/\s/\n in {401/op/6,433/rd/5,465/load_op/1,497/store_op/1,529/fmt/3,573/rs1/5,605/rs2/5,637/use_imm/1,669/imm/32}
+ {\field{774}{\y}{ex.dec.\s}{\n}}
+\draw[gray,dashed] (695,380)--(853,380) (695,688)--(853,688);
+\field{774}{711}{ex.src1}{32}
+\field{774}{747}{ex.src2}{32}
+\foreach \y/\s/\n in {193/valid/1,225/pc/32,257/insn/32,293/fault/1,329/fault_code/5,361/fault_value/32,401/op/6,433/rd/5,465/load_op/1,497/store_op/1,529/fmt/3,562/csr_op/1,672/result/32,747/store_data/32}
+ {\field{1332}{\y}{mem.\s}{\n}}
+\field{1807}{193}{wb_valid}{1}
+\field{1807}{433}{wb_rd}{5}
+\field{1807}{672}{wb_value}{32}
+% IF
+\boxat[gate]{60}{173}{226}{202}{fetch valid / discard}
+\draw[c] (226,193)--(301,193);
+\draw[block] (26,206)--(48,217)--(48,235)--(26,246)--cycle;
+\boxat{75}{210}{125}{240}{PC}
+\draw[w] (48,225)--(75,225);
+\boxat{154}{210}{224}{240}{PC hold}
+\draw[w] (125,225)--(154,225);
+\draw[w] (224,225)--(301,225) node[lab,midway]{i_va};
+\boxat{79}{250}{218}{375}{ITLB\\ICache\\[5pt]\texttt{i_req}\\\texttt{i_done}}
+\draw[w] (227,225)--(227,243)--(193,243)--(193,250);
+\tap{227}{225}
+\foreach \y/\sig in {257/i_data,329/i_page,361/i_error}
+ \draw[w] (218,\y)--(301,\y) node[lab,midway]{\sig};
+\boxat{75}{414}{218}{495}{rv_predictor\\BHT / BTB\\PC + 4 on fault}
+\draw[w] (150,375)--(150,414) node[lab,midway]{i_data};
+\draw[w] (227,243)--(227,432)--(218,432);\tap{227}{243}
+\tagat{227}{399}{i_va}
+\draw[w] (218,453)--(280,453)--(280,293)--(301,293);
+\draw[w] (240,453)--(240,520)--(10,520)--(10,236)--(26,236);
+\tap{240}{453}\tagat{129}{520}{next_pc}
+\boxat[gate]{59}{574}{249}{697}{rv_if\\outstanding / discard\\saved_pc / saved_satp\\saved_user\\[5pt]i_va, i_user, i_satp}
+\draw[c] (154,574)--(154,546)--(36,546)--(36,265)--(79,265);
+\draw[c] (59,612)--(52,612)--(52,187)--(60,187);
+% IF -> ID, decoder and register file
+\foreach \y in {193,225,257,293,329,361}\draw[w] (431,\y)--(692,\y);
+\tagat{552}{193}{valid \& ADVANCE}
+\boxat{459}{384}{574}{682}{rv_decode\\[5pt]\texttt{decode()}\\[12pt]op, rd\\load / store\\fmt\\[14pt]rs1, rs2\\use_imm\\imm}
+\draw[w] (478,257)--(478,384);\tap{478}{257}
+\foreach \y in {401,433,465,497,529,573,605,637,669}
+ \draw[w] (574,\y)--(692,\y);
+\boxat{452}{699}{572}{782}{rv_wb\\regs[0:31]\\2R / 1W}
+\draw[w] (595,573)--(595,690)--(483,690)--(483,699);\tap{595}{573}
+\draw[w] (613,605)--(613,695)--(541,695)--(541,699);\tap{613}{605}
+\tagat{633}{573}{rs1}\tagat{648}{605}{rs2}
+\draw[w] (572,711)--(692,711) node[lab,midway]{read_a};
+\draw[w] (572,747)--(692,747) node[lab,midway]{read_b};
+% EX: PC comparisons and precise fault metadata
+\foreach \y in {193,225,257,401,433,465,497,529}\draw[w] (856,\y)--(1250,\y);
+\tagat{1030}{193}{valid \& ADVANCE}
+\boxat[gate]{903}{273}{1040}{310}{branch / JALR\\next PC compare}
+\boxat[gate]{1083}{277}{1187}{375}{fault select\\[4pt]op, target\\result, mode}
+\draw[w] (856,293)--(903,293);
+\draw[w] (919,225)--(919,273);\tap{919}{225}
+\draw[w] (1166,257)--(1166,277);\tap{1166}{257}
+\draw[w] (1040,293)--(1083,293);
+\foreach \y in {329,361}\draw[w] (856,\y)--(1083,\y);
+\foreach \y in {293,329,361}\draw[w] (1187,\y)--(1250,\y);
+\draw[w] (1201,401)--(1201,562)--(1250,562);
+\tap{1201}{401}
+\node[lab] at (1201,548){== CSR};
+% EX operands
+\boxat{904}{552}{1012}{618}{forwarding\\rd compare\\MEM $>$ WB}
+\draw[w] (856,573)--(904,573);\draw[w] (856,605)--(904,605);
+\foreach \y/\s in {711/a,747/b}{
+ \draw[block] (932,\y-16)--(968,\y-9)--(968,\y+9)--(932,\y+16)--cycle;
+ \node at (948,\y){\s};
+ \draw[w] (856,\y)--(932,\y);
+}
+\draw[c] (917,618)--(917,684)--(947,684)--(947,698);
+\draw[c] (995,618)--(995,727)--(950,727)--(950,733);
+\draw[block] (1056,622)--(1094,635)--(1094,677)--(1056,690)--cycle;
+\node at (1073,656){rhs};
+\draw[w] (856,669)--(1056,669);
+\draw[c] (856,637)--(1056,637);
+\draw[w] (968,747)--(1250,747);
+\draw[w] (1102,747)--(1102,724)--(1124,724);\tap{1102}{747}
+\draw[w] (1025,747)--(1025,653)--(1056,653);\tap{1025}{747}
+\draw[block] (1124,609)--(1207,637)--(1207,705)--(1124,733)--(1124,689)--(1140,671)--(1124,653)--cycle;
+\node at (1171,672){ALU\\rv_mul};
+\draw[w] (1094,656)--(1107,656)--(1107,634)--(1124,634);
+\draw[w] (968,711)--(1124,711);
+\draw[w] (1207,672)--(1250,672);
+\draw[c] (1153,401)--(1153,619);\tap{1153}{401}
+\draw[c] (1103,225)--(1103,267)--(1066,267)--(1066,594)--(1183,594)--(1183,629);\tap{1103}{225}
+\tagat{1100}{594}{pc}
+\draw[c] (1039,378)--(1039,320)--(965,320)--(965,310);
+\tagat{1005}{377}{a,b,imm,op}
+% MEM
+\boxat[gate]{1485}{179}{1647}{410}{rv_mem / rv_csr\\[8pt]exception, IRQ\\privilege, CSR\\MRET, SFENCE\\FENCE.I\\[9pt]retire / trap\\vector_pc, epc}
+\foreach \y in {193,225,257,293,329,361,401}\draw[w] (1414,\y)--(1485,\y);
+\draw[w] (1647,193)--(1742,193);
+\tagat{1694}{182}{retire}
+\tagat{1694}{205}{\& rd!=0}
+\draw[w] (1414,433)--(1742,433);
+\boxat{1485}{454}{1611}{766}{rv_mem\\[6pt]d_req, d_write\\d_sel, d_data\\d_va\\[20pt]DTLB\\DCache\\[20pt]shift / extend\\LB / LBU\\LH / LHU\\LW}
+\foreach \y in {465,497,529,747}\draw[w] (1414,\y)--(1485,\y);
+\draw[w] (1414,672)--(1454,672)--(1454,570)--(1485,570);\tap{1454}{672}
+\draw[w] (1454,672)--(1454,797)--(1637,797)--(1637,708)--(1665,708);
+\tagat{1553}{797}{mem.result}
+\draw[w] (1454,570)--(1454,389)--(1485,389);\tap{1454}{570}
+\tagat{1454}{377}{operand}
+\draw[c] (1414,562)--(1430,562)--(1430,311)--(1485,311);
+\draw[block] (1665,608)--(1705,632)--(1705,713)--(1665,737)--cycle;
+\node[rotate=90] at (1684,672){mem_value};
+\draw[w] (1611,672)--(1665,672) node[lab,midway]{loaded};
+\draw[w] (1647,330)--(1653,330)--(1653,637)--(1665,637);
+\tagat{1653}{592}{csr_read}
+\draw[w] (1705,672)--(1742,672);
+\draw[c] (1596,454)--(1596,410);
+\draw[c] (1430,443)--(1684,443)--(1684,619);
+\draw[c] (1472,465)--(1472,450)--(1675,450)--(1675,613);
+\tap{1472}{465}\tap{1430}{443}
+\tagat{1675}{490}{load_op}
+\tagat{1684}{527}{csr_op}
+% WB return and bypass network
+\foreach \y in {193,433,672}\draw (1872,\y)--(1910,\y);
+\draw[f] (1910,193)--(1910,891)--(518,891)--(518,782);
+\tap{1910}{433}\tap{1910}{672}
+\tagat{1490}{891}{wb_valid, wb_rd[4:0], wb_value[31:0]}
+\draw[f] (888,891)--(888,590)--(904,590);
+\fill[byp] (888,891) circle(2pt);
+\draw[f] (737,891)--(737,800);\fill[byp] (737,891) circle(2pt);
+\tagat{672}{864}{HOLD: WB bypass}
+\draw[f] (1332,800)--(1332,832)--(1019,832)--(1019,598)--(1012,598);
+\tagat{1183}{832}{mem.valid, mem.rd, mem.result}
+\draw[f] (888,702)--(932,702);\draw[f] (888,755)--(932,755);
+\draw[f] (1019,719)--(1002,719)--(1002,806)--(879,806)--(879,720)--(932,720);
+\draw[f] (879,739)--(932,739);
+% Stall, flush and redirect signals
+\boxat[gate]{477}{42}{1620}{95}{}
+\node at (701,69) {\texttt{rv_control} \qquad ADVANCE / HOLD / FLUSH};
+\node at (1281,69) {\texttt{mem_redirect} \quad $>$ \quad \texttt{!mem_ready} \quad $>$ \quad \texttt{ex_redirect} \quad $>$ \quad \texttt{load_use}};
+\draw[c] (477,60)--(2,60)--(2,215)--(26,215);
+\tagat{204}{60}{redirect, redirect_pc[31:0]}
+\draw[c] (477,84)--(146,84)--(146,173);\tagat{297}{84}{id_advance}
+\draw[c] (366,95)--(366,142);\draw[ctrl] (366,95)--(366,84);
+\draw[c] (777,95)--(777,142);\tagat{777}{113}{ex_action[1:0]}
+\draw[c] (1332,95)--(1332,142);\tagat{1332}{113}{mem_action[1:0]}
+\draw[c] (574,448)--(669,448)--(669,95);
+\tagat{623}{114}{id.valid, decoded}
+\draw[c] (856,449)--(873,449)--(873,95);\tagat{873}{131}{ex}
+\draw[c] (1003,273)--(1003,95);\tagat{1058}{113}{ex_redirect, ex_target}
+\draw[c] (1554,179)--(1554,95);\tagat{1547}{114}{mem_ready, mem_redirect, mem_target}
+\draw[c] (951,273)--(951,10)--(24,10)--(24,457)--(75,457);
+\tagat{485}{10}{update.branch, update.taken, update.jalr, update.pc[31:0], update.target[31:0]}
+% Memory interfaces
+\draw[bus,<->] (103,697)--(103,942)--(765,942);
+\tagat{386}{942}{i_req / i_done, i_data, i_page, i_error}
+\boxat{765}{919}{1244}{965}{rv_core \quad physical word caches / page walk \quad D $>$ I\\Wishbone master}
+\draw[bus,<->,preaction={draw=white,line width=3pt}] (1526,766)--(1526,942)--(1244,942);
+\tagat{1384}{942}{d_done, d_read, d_page, d_error}
+\draw[bus,<->] (1004,965)--(1004,997);
+\boxat{765}{997}{1244}{1031}{cod_soc \qquad SRAM arbiter / MMIO}
+\draw[bus,<->] (765,1014)--(547,1014) node[midway,lab]{BaseRAM / ExtRAM};
+\draw[bus,<->] (1244,1014)--(1526,1014) node[midway,lab]{UART / timer / GPIO / VGA / NPU};
+\end{tikzpicture}
+\end{document}

@@ -1,4 +1,4 @@
-site_name: ThinPAD · RV32 与 INT8 NPU
+site_name: 计算机组成原理大实验 · 第 22 组
 site_author: Gin
 site_description: 第 22 组 ThinPAD 实验报告。五级流水线、8×8 权重驻留阵列、双缓冲与实板测量。
 site_url: https://gingyj.github.io/cod-docs/
@@ -14,14 +14,14 @@ theme:
     logo: material/memory
   palette:
     - scheme: default
-      primary: custom
-      accent: teal
+      primary: indigo
+      accent: indigo
       toggle:
         icon: material/weather-night
         name: 夜间模式
     - scheme: slate
-      primary: custom
-      accent: teal
+      primary: indigo
+      accent: indigo
       toggle:
         icon: material/weather-sunny
         name: 日间模式
@@ -43,10 +43,10 @@ markdown_extensions:
   - toc:
       permalink: true
 nav:
-  - 实验概览: index.md
+  - 实验报告: index.md
   - RV32 处理器:
       - 五级流水线数据通路: cpu.md
-      - 数据前传与停顿: hazards.md
+      - 数据前递与停顿: hazards.md
       - 分支预测与存储系统: memory.md
       - 异常、中断与 Sv32: privilege.md
       - 专项实验与整机回归: tests.md
@@ -59,6 +59,6 @@ nav:
       - 片上分块与双缓冲: kernel.md
       - 矩阵乘法实板性能: perf.md
       - 四阶段对比与周期分解: analysis.md
-  - 答辩与复现:
+  - 附录:
       - 思考题: questions.md
       - 验证范围与复现: defense.md
