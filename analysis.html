@@ -29,7 +29,7 @@
 
 
 
-        <title>四阶段对比与周期分解 - ThinPAD · RV32 与 INT8 NPU</title>
+        <title>四阶段对比与周期分解 - 计算机组成原理大实验 · 第 22 组</title>
 
 
 
@@ -71,7 +71,7 @@
 
 
 
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
 
 
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
 
 
-        <a href="#_1" class="md-skip">
+        <a href="#npu" class="md-skip">
           跳转至
         </a>
 
@@ -96,7 +96,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-header__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-header__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
 
 
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
@@ -110,7 +110,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            ThinPAD · RV32 与 INT8 NPU
+            计算机组成原理大实验 · 第 22 组
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -129,7 +129,7 @@
 
 
 
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
 
       <label class="md-header__button md-icon" title="夜间模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -139,7 +139,7 @@
 
 
 
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
 
       <label class="md-header__button md-icon" title="日间模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -232,13 +232,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-nav__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-nav__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
 
 
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
 
     </a>
-    ThinPAD · RV32 与 INT8 NPU
+    计算机组成原理大实验 · 第 22 组
   </label>
 
     <div class="md-nav__source">
@@ -269,7 +269,7 @@
   <span class="md-ellipsis">
 
 
-    实验概览
+    实验报告
 
 
 
@@ -376,7 +376,7 @@
   <span class="md-ellipsis">
 
 
-    数据前传与停顿
+    数据前递与停顿
 
 
 
@@ -829,10 +829,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
 
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
 
-        六组有代表性的形状
+        不同矩阵规模下的测试结果
 
     </span>
   </a>
@@ -851,29 +851,29 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#dma" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        DMA 和阵列的工作时序
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        各模块的忙周期数
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-
-        两条队列怎样并行
-
-    </span>
-  </a>
-
-</li>
-
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-
-        同一时钟下观察各模块
-
-    </span>
-  </a>
-
-</li>
-
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
         进一步提速的限制
@@ -929,7 +929,7 @@
   <span class="md-ellipsis">
 
 
-    答辩与复现
+    附录
 
 
 
@@ -945,7 +945,7 @@
             <span class="md-nav__icon md-icon"></span>
 
 
-    答辩与复现
+    附录
 
 
           </label>
@@ -1041,10 +1041,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
 
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
 
-        六组有代表性的形状
+        不同矩阵规模下的测试结果
 
     </span>
   </a>
@@ -1063,29 +1063,29 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#dma" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        DMA 和阵列的工作时序
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        各模块的忙周期数
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-
-        两条队列怎样并行
-
-    </span>
-  </a>
-
-</li>
-
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-
-        同一时钟下观察各模块
-
-    </span>
-  </a>
-
-</li>
-
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
         进一步提速的限制
@@ -1112,11 +1112,11 @@
 
 
 
-<h1 id="_1">双缓冲节省了多少周期<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="npu">NPU 优化前后的周期数<a class="headerlink" href="#npu" title="Permanent link">&para;</a></h1>
 <p>四个阶段固定 40 MHz、8×8 阵列和预生成测试向量。选择同一个 M×N×K，比较每一步的时间和搬运量。每个点取五轮中的后三轮，编号和单轮周期可在<a href="measurements/rtl-stages.csv">原始对照数据</a>中查到。</p>
 <div class="lab" id="comparison">下表列出具有代表性的六种形状。</div>
 
-<h2 id="_2">六组有代表性的形状<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_1">不同矩阵规模下的测试结果<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1179,8 +1179,6 @@
 </tr>
 </tbody>
 </table>
-<p><a href="fig/npu-cost.svg"><img alt="128×64×512 的活动周期。各色区间互斥，灰色也包含装权、软件配置等非 TMUL 活动。" src="fig/npu-cost.svg" /></a></p>
-<p><span class="caption">128×64×512 的活动周期。各色区间互斥，灰色也包含装权、软件配置等非 TMUL 活动。</span></p>
 <h2 id="12864512">128×64×512 的访存量与重叠<a class="headerlink" href="#12864512" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1225,15 +1223,15 @@
 </table>
 <p>固定 M=128、N=64，K 从 128 增至 512，计算量增至四倍，写回量仍为 8,192 字，最终利用率从 28.82% 经 42.72% 升至 56.30%。若改为 128×128×128，输出分为两块，每块都要重读 A，利用率回到 29.02%。</p>
 <p>矩阵规模本身会改变利用率。在 32³ 上，同一套程序的利用率从 5.32% 升至 7.07%。大矩阵另有更高的计算访存比。CPU 随机初始化的补测与本表最终值相差 37 拍，两个程序的初始化和指令布局不同，分阶段加速比均由本表内部计算。</p>
-<h2 id="_3">两条队列怎样并行<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="dma">DMA 和阵列的工作时序<a class="headerlink" href="#dma" title="Permanent link">&para;</a></h2>
 <p>两组 RTL 记录都从各自的计时起点开始。把游标放在第 2,050 拍，两版阵列都在计算。此时顺序队列的 DMA 空闲，双缓冲版的 DMA 已经在装下一块。</p>
 <div class="lab" id="timeline">前 6,000 拍的活动见下方完整时间线。</div>
 
-<p><a href="fig/npu-06-gantt.svg"><img alt="128×64×512 的 RTL 活动区间。上图比较完整算子，下图放大初始几轮。" src="fig/npu-06-gantt.svg" /></a></p>
-<p><span class="caption">128×64×512 的 RTL 活动区间。上图比较完整算子，下图放大初始几轮。</span></p>
+<p><a href="fig/timeline.svg"><img alt="顺序队列和双队列的完整 RTL 活动区间" src="fig/timeline.svg" /></a></p>
+<p><span class="caption">128×64×512 矩阵乘法。上两行为顺序队列，下两行为双队列。横轴单位为千拍。</span></p>
 <p>在上图的预生成输入实验中，每轮搬入 384 字，理想读成本为 384×3=1,152 拍。八组 TMUL 各为 144 拍，加上装权和切换约需 1,240 拍。相邻输入批次的启动间隔由 2,401 拍缩短到 1,241 拍，接近两条路径中较长的一条。73,728 个 TMUL 忙周期中有 67,602 拍与 DMA 重叠，重叠率为 91.69%。</p>
 <p><a href="measurements/rtl-single.csv">顺序队列活动区间</a> · <a href="measurements/rtl-dual.csv">双缓冲活动区间</a>。区间包含起始拍，排除结束拍。两个文件均来自 RTL 仿真。</p>
-<h2 id="_4">同一时钟下观察各模块<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_2">各模块的忙周期数<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>下表取目标 CPU 生成输入的整机 RTL 第三轮，分母统一为 116,447 拍。每行独立判断相应信号是否有效，跨行可以重叠。MMIO 计数包含从请求到应答的整个等待区间。</p>
 <table>
 <thead>
@@ -1277,10 +1275,10 @@
 </tr>
 </tbody>
 </table>
-<p>100,284 拍控制访问中，有 100,035 拍同时发生 DMA 或 TMUL。把 CPU 等待全部消除也无法直接省下这么多时间。真正暴露在末尾的是串行写回。每行先用两拍读取并锁存 L0C，再写八个 32 位字，共 <strong>1,024×(2+8×4)=34,816 拍</strong>，约占总时间的 29.9%。这也是重叠率很高而端到端利用率仍为 56.28% 的主要原因。</p>
+<p>100,284 拍控制访问中，有 100,035 拍同时发生 DMA 或 TMUL。把 CPU 等待全部消除也无法直接省下这么多时间。最后一次乘加完成后，DMA 才能开始写回。每行先用两拍读取并锁存 L0C，再写八个 32 位字，共 <strong>1,024×(2+8×4)=34,816 拍</strong>，约占总时间的 29.9%。这也是重叠率很高而端到端利用率仍为 56.28% 的主要原因。</p>
 <p><a href="measurements/rtl-course.csv">补测五轮计数器记录</a> · <a href="perf.html">实板计时与验证</a></p>
-<h2 id="_5">进一步提速的限制<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>NPU 的关键改进是让每份数据参与更多次计算，再把搬运与计算重叠起来。小矩阵没有足够的后续输入可预取。4³、8³ 加入双缓冲后分别比顺序队列多 159、163 拍。若要进一步优化，我们会先做一个固定 128×64×512 的写回实验，在写当前行时预读下一行，检查能否隐藏每行两拍的准备成本。即使全部隐藏也只节省约 2,048 拍，进一步突破还需要提高实际写带宽或让不同输出块交叠。</p><script id="samples" type="application/json">{"shapes":{"4 × 4 × 4":[{"cycles_avg":1290.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0775},{"cycles_avg":1611.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0621},{"cycles_avg":1099.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.091},{"cycles_avg":1258.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0795}],"8 × 8 × 8":[{"cycles_avg":1559.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.5131},{"cycles_avg":1874.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.427},{"cycles_avg":1332.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.6008},{"cycles_avg":1495.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.5351}],"16 × 16 × 16":[{"cycles_avg":3489.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":1.8343},{"cycles_avg":3511.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":1.8228},{"cycles_avg":2570.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":2.4903},{"cycles_avg":2600.0,"read_words":128.0,"dma_tmul_overlap":63.0,"util_percent":2.4612}],"24 × 24 × 24":[{"cycles_avg":6043.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":3.5744},{"cycles_avg":6098.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":3.5421},{"cycles_avg":4651.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":4.6438},{"cycles_avg":4562.0,"read_words":288.0,"dma_tmul_overlap":239.0,"util_percent":4.7348}],"32 × 32 × 32":[{"cycles_avg":9630.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":5.3167},{"cycles_avg":9804.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":5.2224},{"cycles_avg":7702.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":6.6476},{"cycles_avg":7239.0,"read_words":512.0,"dma_tmul_overlap":573.0,"util_percent":7.0728}],"64 × 64 × 64":[{"cycles_avg":39313.0,"read_words":3072.0,"dma_tmul_overlap":0.0,"util_percent":10.4189},{"cycles_avg":36224.0,"read_words":2048.0,"dma_tmul_overlap":0.0,"util_percent":11.3074},{"cycles_avg":30314.0,"read_words":2048.0,"dma_tmul_overlap":0.0,"util_percent":13.5119},{"cycles_avg":25485.0,"read_words":2048.0,"dma_tmul_overlap":4434.0,"util_percent":16.0722}],"128 × 64 × 128":[{"cycles_avg":117902.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":13.8963},{"cycles_avg":85405.0,"read_words":6144.0,"dma_tmul_overlap":0.0,"util_percent":19.1839},{"cycles_avg":74098.0,"read_words":6144.0,"dma_tmul_overlap":0.0,"util_percent":22.1113},{"cycles_avg":56842.0,"read_words":6144.0,"dma_tmul_overlap":16146.0,"util_percent":28.8238}],"128 × 64 × 256":[{"cycles_avg":197653.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":16.5785},{"cycles_avg":134445.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":24.3728},{"cycles_avg":112514.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":29.1235},{"cycles_avg":76698.0,"read_words":12288.0,"dma_tmul_overlap":33298.0,"util_percent":42.7234}],"128 × 64 × 512":[{"cycles_avg":357141.0,"read_words":49152.0,"dma_tmul_overlap":0.0,"util_percent":18.3502},{"cycles_avg":232525.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":28.1845},{"cycles_avg":189346.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":34.6118},{"cycles_avg":116410.0,"read_words":24576.0,"dma_tmul_overlap":67602.0,"util_percent":56.2976}],"128 × 128 × 128":[{"cycles_avg":234264.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":13.9876},{"cycles_avg":170098.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":19.2642},{"cycles_avg":147416.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":22.2283},{"cycles_avg":112929.0,"read_words":12288.0,"dma_tmul_overlap":32292.0,"util_percent":29.0165}],"1 × 12 × 4":[{"cycles_avg":1806.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0415},{"cycles_avg":1747.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0429},{"cycles_avg":1133.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0662},{"cycles_avg":1286.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0583}],"67 × 20 × 12":[{"cycles_avg":10903.0,"read_words":321.0,"dma_tmul_overlap":0.0,"util_percent":2.3044},{"cycles_avg":9145.0,"read_words":261.0,"dma_tmul_overlap":0.0,"util_percent":2.7474},{"cycles_avg":7973.0,"read_words":261.0,"dma_tmul_overlap":0.0,"util_percent":3.1513},{"cycles_avg":7924.0,"read_words":261.0,"dma_tmul_overlap":247.0,"util_percent":3.1707}],"133 × 68 × 20":[{"cycles_avg":64893.0,"read_words":2965.0,"dma_tmul_overlap":0.0,"util_percent":4.3552},{"cycles_avg":58842.0,"read_words":2010.0,"dma_tmul_overlap":0.0,"util_percent":4.8031},{"cycles_avg":51051.0,"read_words":2010.0,"dma_tmul_overlap":0.0,"util_percent":5.5361},{"cycles_avg":49647.0,"read_words":2010.0,"dma_tmul_overlap":2199.0,"util_percent":5.6927}]},"single":[[540,1390,"LOAD"],[1391,1439,"LOAD"],[1440,1488,"LOAD"],[1489,1537,"LOAD"],[1538,1586,"LOAD"],[1587,1635,"LOAD"],[1636,1684,"LOAD"],[1685,1733,"LOAD"],[1734,1791,"LOAD"],[3032,3800,"LOAD"],[3801,3849,"LOAD"],[3850,3898,"LOAD"],[3899,3947,"LOAD"],[3948,3996,"LOAD"],[3997,4045,"LOAD"],[4046,4094,"LOAD"],[4095,4143,"LOAD"],[4144,4192,"LOAD"],[5433,6201,"LOAD"],[1793,1801,"b_ld_en"],[1802,1946,"TMUL"],[1948,1956,"b_ld_en"],[1957,2101,"TMUL"],[2103,2111,"b_ld_en"],[2112,2256,"TMUL"],[2258,2266,"b_ld_en"],[2267,2411,"TMUL"],[2413,2421,"b_ld_en"],[2422,2566,"TMUL"],[2568,2576,"b_ld_en"],[2577,2721,"TMUL"],[2723,2731,"b_ld_en"],[2732,2876,"TMUL"],[2878,2886,"b_ld_en"],[2887,3031,"TMUL"],[4194,4202,"b_ld_en"],[4203,4347,"TMUL"],[4349,4357,"b_ld_en"],[4358,4502,"TMUL"],[4504,4512,"b_ld_en"],[4513,4657,"TMUL"],[4659,4667,"b_ld_en"],[4668,4812,"TMUL"],[4814,4822,"b_ld_en"],[4823,4967,"TMUL"],[4969,4977,"b_ld_en"],[4978,5122,"TMUL"],[5124,5132,"b_ld_en"],[5133,5277,"TMUL"],[5279,5287,"b_ld_en"],[5288,5432,"TMUL"]],"dual":[[655,1514,"LOAD"],[1515,1563,"LOAD"],[1564,1645,"LOAD"],[1646,1708,"LOAD"],[1709,1757,"LOAD"],[1758,1812,"LOAD"],[1813,1875,"LOAD"],[1876,1931,"LOAD"],[1932,1980,"LOAD"],[1982,2750,"LOAD"],[2751,2799,"LOAD"],[2800,2848,"LOAD"],[2849,2897,"LOAD"],[2898,2946,"LOAD"],[2947,2999,"LOAD"],[3000,3051,"LOAD"],[3052,3100,"LOAD"],[3101,3149,"LOAD"],[3223,3991,"LOAD"],[3992,4040,"LOAD"],[4041,4089,"LOAD"],[4090,4138,"LOAD"],[4139,4187,"LOAD"],[4188,4240,"LOAD"],[4241,4292,"LOAD"],[4293,4341,"LOAD"],[4342,4390,"LOAD"],[4464,5232,"LOAD"],[5233,5281,"LOAD"],[5282,5330,"LOAD"],[5331,5379,"LOAD"],[5380,5428,"LOAD"],[5429,5481,"LOAD"],[5482,5533,"LOAD"],[5534,5582,"LOAD"],[5583,5631,"LOAD"],[5705,6473,"LOAD"],[1983,1991,"b_ld_en"],[1992,2136,"TMUL"],[2138,2146,"b_ld_en"],[2147,2291,"TMUL"],[2293,2301,"b_ld_en"],[2302,2446,"TMUL"],[2448,2456,"b_ld_en"],[2457,2601,"TMUL"],[2603,2611,"b_ld_en"],[2612,2756,"TMUL"],[2758,2766,"b_ld_en"],[2767,2911,"TMUL"],[2913,2921,"b_ld_en"],[2922,3066,"TMUL"],[3068,3076,"b_ld_en"],[3077,3221,"TMUL"],[3224,3232,"b_ld_en"],[3233,3377,"TMUL"],[3379,3387,"b_ld_en"],[3388,3532,"TMUL"],[3534,3542,"b_ld_en"],[3543,3687,"TMUL"],[3689,3697,"b_ld_en"],[3698,3842,"TMUL"],[3844,3852,"b_ld_en"],[3853,3997,"TMUL"],[3999,4007,"b_ld_en"],[4008,4152,"TMUL"],[4154,4162,"b_ld_en"],[4163,4307,"TMUL"],[4309,4317,"b_ld_en"],[4318,4462,"TMUL"],[4465,4473,"b_ld_en"],[4474,4618,"TMUL"],[4620,4628,"b_ld_en"],[4629,4773,"TMUL"],[4775,4783,"b_ld_en"],[4784,4928,"TMUL"],[4930,4938,"b_ld_en"],[4939,5083,"TMUL"],[5085,5093,"b_ld_en"],[5094,5238,"TMUL"],[5240,5248,"b_ld_en"],[5249,5393,"TMUL"],[5395,5403,"b_ld_en"],[5404,5548,"TMUL"],[5550,5558,"b_ld_en"],[5559,5703,"TMUL"],[5706,5714,"b_ld_en"],[5715,5859,"TMUL"],[5861,5869,"b_ld_en"],[5870,6014,"TMUL"]]}</script>
+<h2 id="_3">进一步提速的限制<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>小矩阵没有足够的后续输入可预取。4³、8³ 加入双缓冲后分别比顺序队列多 159、163 拍。若要进一步优化，我们会先做一个固定 128×64×512 的写回实验，在写当前行时预读下一行，检查能否隐藏每行两拍的准备成本。即使全部隐藏也只节省约 2,048 拍，进一步突破还需要提高实际写带宽或让不同输出块交叠。</p><script id="samples" type="application/json">{"shapes":{"4 × 4 × 4":[{"cycles_avg":1290.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0775},{"cycles_avg":1611.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0621},{"cycles_avg":1099.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.091},{"cycles_avg":1258.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0795}],"8 × 8 × 8":[{"cycles_avg":1559.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.5131},{"cycles_avg":1874.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.427},{"cycles_avg":1332.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.6008},{"cycles_avg":1495.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.5351}],"16 × 16 × 16":[{"cycles_avg":3489.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":1.8343},{"cycles_avg":3511.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":1.8228},{"cycles_avg":2570.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":2.4903},{"cycles_avg":2600.0,"read_words":128.0,"dma_tmul_overlap":63.0,"util_percent":2.4612}],"24 × 24 × 24":[{"cycles_avg":6043.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":3.5744},{"cycles_avg":6098.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":3.5421},{"cycles_avg":4651.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":4.6438},{"cycles_avg":4562.0,"read_words":288.0,"dma_tmul_overlap":239.0,"util_percent":4.7348}],"32 × 32 × 32":[{"cycles_avg":9630.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":5.3167},{"cycles_avg":9804.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":5.2224},{"cycles_avg":7702.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":6.6476},{"cycles_avg":7239.0,"read_words":512.0,"dma_tmul_overlap":573.0,"util_percent":7.0728}],"64 × 64 × 64":[{"cycles_avg":39313.0,"read_words":3072.0,"dma_tmul_overlap":0.0,"util_percent":10.4189},{"cycles_avg":36224.0,"read_words":2048.0,"dma_tmul_overlap":0.0,"util_percent":11.3074},{"cycles_avg":30314.0,"read_words":2048.0,"dma_tmul_overlap":0.0,"util_percent":13.5119},{"cycles_avg":25485.0,"read_words":2048.0,"dma_tmul_overlap":4434.0,"util_percent":16.0722}],"128 × 64 × 128":[{"cycles_avg":117902.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":13.8963},{"cycles_avg":85405.0,"read_words":6144.0,"dma_tmul_overlap":0.0,"util_percent":19.1839},{"cycles_avg":74098.0,"read_words":6144.0,"dma_tmul_overlap":0.0,"util_percent":22.1113},{"cycles_avg":56842.0,"read_words":6144.0,"dma_tmul_overlap":16146.0,"util_percent":28.8238}],"128 × 64 × 256":[{"cycles_avg":197653.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":16.5785},{"cycles_avg":134445.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":24.3728},{"cycles_avg":112514.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":29.1235},{"cycles_avg":76698.0,"read_words":12288.0,"dma_tmul_overlap":33298.0,"util_percent":42.7234}],"128 × 64 × 512":[{"cycles_avg":357141.0,"read_words":49152.0,"dma_tmul_overlap":0.0,"util_percent":18.3502},{"cycles_avg":232525.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":28.1845},{"cycles_avg":189346.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":34.6118},{"cycles_avg":116410.0,"read_words":24576.0,"dma_tmul_overlap":67602.0,"util_percent":56.2976}],"128 × 128 × 128":[{"cycles_avg":234264.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":13.9876},{"cycles_avg":170098.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":19.2642},{"cycles_avg":147416.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":22.2283},{"cycles_avg":112929.0,"read_words":12288.0,"dma_tmul_overlap":32292.0,"util_percent":29.0165}],"1 × 12 × 4":[{"cycles_avg":1806.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0415},{"cycles_avg":1747.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0429},{"cycles_avg":1133.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0662},{"cycles_avg":1286.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0583}],"67 × 20 × 12":[{"cycles_avg":10903.0,"read_words":321.0,"dma_tmul_overlap":0.0,"util_percent":2.3044},{"cycles_avg":9145.0,"read_words":261.0,"dma_tmul_overlap":0.0,"util_percent":2.7474},{"cycles_avg":7973.0,"read_words":261.0,"dma_tmul_overlap":0.0,"util_percent":3.1513},{"cycles_avg":7924.0,"read_words":261.0,"dma_tmul_overlap":247.0,"util_percent":3.1707}],"133 × 68 × 20":[{"cycles_avg":64893.0,"read_words":2965.0,"dma_tmul_overlap":0.0,"util_percent":4.3552},{"cycles_avg":58842.0,"read_words":2010.0,"dma_tmul_overlap":0.0,"util_percent":4.8031},{"cycles_avg":51051.0,"read_words":2010.0,"dma_tmul_overlap":0.0,"util_percent":5.5361},{"cycles_avg":49647.0,"read_words":2010.0,"dma_tmul_overlap":2199.0,"util_percent":5.6927}]},"single":[[540,1390,"LOAD"],[1391,1439,"LOAD"],[1440,1488,"LOAD"],[1489,1537,"LOAD"],[1538,1586,"LOAD"],[1587,1635,"LOAD"],[1636,1684,"LOAD"],[1685,1733,"LOAD"],[1734,1791,"LOAD"],[3032,3800,"LOAD"],[3801,3849,"LOAD"],[3850,3898,"LOAD"],[3899,3947,"LOAD"],[3948,3996,"LOAD"],[3997,4045,"LOAD"],[4046,4094,"LOAD"],[4095,4143,"LOAD"],[4144,4192,"LOAD"],[5433,6201,"LOAD"],[1793,1801,"b_ld_en"],[1802,1946,"TMUL"],[1948,1956,"b_ld_en"],[1957,2101,"TMUL"],[2103,2111,"b_ld_en"],[2112,2256,"TMUL"],[2258,2266,"b_ld_en"],[2267,2411,"TMUL"],[2413,2421,"b_ld_en"],[2422,2566,"TMUL"],[2568,2576,"b_ld_en"],[2577,2721,"TMUL"],[2723,2731,"b_ld_en"],[2732,2876,"TMUL"],[2878,2886,"b_ld_en"],[2887,3031,"TMUL"],[4194,4202,"b_ld_en"],[4203,4347,"TMUL"],[4349,4357,"b_ld_en"],[4358,4502,"TMUL"],[4504,4512,"b_ld_en"],[4513,4657,"TMUL"],[4659,4667,"b_ld_en"],[4668,4812,"TMUL"],[4814,4822,"b_ld_en"],[4823,4967,"TMUL"],[4969,4977,"b_ld_en"],[4978,5122,"TMUL"],[5124,5132,"b_ld_en"],[5133,5277,"TMUL"],[5279,5287,"b_ld_en"],[5288,5432,"TMUL"]],"dual":[[655,1514,"LOAD"],[1515,1563,"LOAD"],[1564,1645,"LOAD"],[1646,1708,"LOAD"],[1709,1757,"LOAD"],[1758,1812,"LOAD"],[1813,1875,"LOAD"],[1876,1931,"LOAD"],[1932,1980,"LOAD"],[1982,2750,"LOAD"],[2751,2799,"LOAD"],[2800,2848,"LOAD"],[2849,2897,"LOAD"],[2898,2946,"LOAD"],[2947,2999,"LOAD"],[3000,3051,"LOAD"],[3052,3100,"LOAD"],[3101,3149,"LOAD"],[3223,3991,"LOAD"],[3992,4040,"LOAD"],[4041,4089,"LOAD"],[4090,4138,"LOAD"],[4139,4187,"LOAD"],[4188,4240,"LOAD"],[4241,4292,"LOAD"],[4293,4341,"LOAD"],[4342,4390,"LOAD"],[4464,5232,"LOAD"],[5233,5281,"LOAD"],[5282,5330,"LOAD"],[5331,5379,"LOAD"],[5380,5428,"LOAD"],[5429,5481,"LOAD"],[5482,5533,"LOAD"],[5534,5582,"LOAD"],[5583,5631,"LOAD"],[5705,6473,"LOAD"],[1983,1991,"b_ld_en"],[1992,2136,"TMUL"],[2138,2146,"b_ld_en"],[2147,2291,"TMUL"],[2293,2301,"b_ld_en"],[2302,2446,"TMUL"],[2448,2456,"b_ld_en"],[2457,2601,"TMUL"],[2603,2611,"b_ld_en"],[2612,2756,"TMUL"],[2758,2766,"b_ld_en"],[2767,2911,"TMUL"],[2913,2921,"b_ld_en"],[2922,3066,"TMUL"],[3068,3076,"b_ld_en"],[3077,3221,"TMUL"],[3224,3232,"b_ld_en"],[3233,3377,"TMUL"],[3379,3387,"b_ld_en"],[3388,3532,"TMUL"],[3534,3542,"b_ld_en"],[3543,3687,"TMUL"],[3689,3697,"b_ld_en"],[3698,3842,"TMUL"],[3844,3852,"b_ld_en"],[3853,3997,"TMUL"],[3999,4007,"b_ld_en"],[4008,4152,"TMUL"],[4154,4162,"b_ld_en"],[4163,4307,"TMUL"],[4309,4317,"b_ld_en"],[4318,4462,"TMUL"],[4465,4473,"b_ld_en"],[4474,4618,"TMUL"],[4620,4628,"b_ld_en"],[4629,4773,"TMUL"],[4775,4783,"b_ld_en"],[4784,4928,"TMUL"],[4930,4938,"b_ld_en"],[4939,5083,"TMUL"],[5085,5093,"b_ld_en"],[5094,5238,"TMUL"],[5240,5248,"b_ld_en"],[5249,5393,"TMUL"],[5395,5403,"b_ld_en"],[5404,5548,"TMUL"],[5550,5558,"b_ld_en"],[5559,5703,"TMUL"],[5706,5714,"b_ld_en"],[5715,5859,"TMUL"],[5861,5869,"b_ld_en"],[5870,6014,"TMUL"]]}</script>
 
 
 

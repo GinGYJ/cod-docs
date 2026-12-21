@@ -29,7 +29,7 @@
 
 
 
-        <title>数据前传与停顿 - ThinPAD · RV32 与 INT8 NPU</title>
+        <title>数据前递与停顿 - 计算机组成原理大实验 · 第 22 组</title>
 
 
 
@@ -71,7 +71,7 @@
 
 
 
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
 
 
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -96,7 +96,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-header__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-header__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
 
 
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
@@ -110,13 +110,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            ThinPAD · RV32 与 INT8 NPU
+            计算机组成原理大实验 · 第 22 组
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
 
-              数据前传与停顿
+              数据前递与停顿
 
           </span>
         </div>
@@ -129,7 +129,7 @@
 
 
 
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
 
       <label class="md-header__button md-icon" title="夜间模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -139,7 +139,7 @@
 
 
 
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
 
       <label class="md-header__button md-icon" title="日间模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -232,13 +232,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-nav__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-nav__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
 
 
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
 
     </a>
-    ThinPAD · RV32 与 INT8 NPU
+    计算机组成原理大实验 · 第 22 组
   </label>
 
     <div class="md-nav__source">
@@ -269,7 +269,7 @@
   <span class="md-ellipsis">
 
 
-    实验概览
+    实验报告
 
 
 
@@ -387,7 +387,7 @@
   <span class="md-ellipsis">
 
 
-    数据前传与停顿
+    数据前递与停顿
 
 
 
@@ -405,7 +405,7 @@
   <span class="md-ellipsis">
 
 
-    数据前传与停顿
+    数据前递与停顿
 
 
 
@@ -431,10 +431,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
 
         <li class="md-nav__item">
-  <a href="#9" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
-        依赖测试的 9 拍记录
+        数据相关测试
 
     </span>
   </a>
@@ -442,10 +442,10 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
 
-        同拍出现多种冲突时的处理
+        暂停和清空的优先级
 
     </span>
   </a>
@@ -896,7 +896,7 @@
   <span class="md-ellipsis">
 
 
-    答辩与复现
+    附录
 
 
 
@@ -912,7 +912,7 @@
             <span class="md-nav__icon md-icon"></span>
 
 
-    答辩与复现
+    附录
 
 
           </label>
@@ -1008,10 +1008,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
 
         <li class="md-nav__item">
-  <a href="#9" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
-        依赖测试的 9 拍记录
+        数据相关测试
 
     </span>
   </a>
@@ -1019,10 +1019,10 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
 
-        同拍出现多种冲突时的处理
+        暂停和清空的优先级
 
     </span>
   </a>
@@ -1046,17 +1046,17 @@
 
 
 
-<h1 id="_1">数据前递与冲突优先级<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p><code>rv_control</code> 只比较有效指令实际使用的非零源。紧邻 load、CSR 依赖插入一拍，其余算术相关通过 EX 两路独立旁路解决。MEM 等待时，ID/EX 保留当拍可见的 WB 新值，避免恢复后读到旧操作数。</p>
-<h2 id="9">依赖测试的 9 拍记录<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
-<p>以下是依赖测试预热后的连续 9 拍。拖动时间轴，核对 ID 保留、EX 气泡以及两路前递。图中只显示有效指令，写回列显示真正写入的寄存器。</p>
+<h1 id="_1">数据前递及流水线控制<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>我们在 <code>rv_ex</code> 中对两个源操作数分别做前递。下面以 <code>LW、ADDI、ADD、SUB、MUL</code> 这五条指令为例，说明<a href="cpu.html">数据通路图</a>中两路选择器的取值。</p>
+<h2 id="_2">数据相关测试<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>下表只列有效指令，波形保留了所有采样值。PC 取低 8 位，PC 和操作数用十六进制表示，寄存器编号用十进制表示。</p>
 <div class="lab" id="trace">逐拍信号见下方时序图。</div>
 
 <p><a href="fig/forward.svg"><img alt="依赖程序的连续采样。第 59 拍暂停前端，第 60 拍 EX 出现气泡，随后连续三条算术指令无需等待。" src="fig/forward.svg" /></a></p>
 <p><span class="caption">依赖程序的连续采样。第 59 拍暂停前端，第 60 拍 EX 出现气泡，随后连续三条算术指令无需等待。</span></p>
 <p>在 <code>0x80400000</code> 预写 1，连续运行三轮。上图选取缓存预热后的窗口，各次有效取指和数据读均在一拍完成。第 59 拍 LW 只算出地址，下一条 ADDI 已需要其结果。控制器保持 ID，放行 LW，在 EX 留出一拍。第 60 拍读命中，第 61 拍 ADDI 从 WB 取 1 并产生 2。</p>
 <p>第 62 拍 ADD 的两个源同时取到 2，结果为 4。第 63 拍 SUB 同时选择 MEM 的 4 和 WB 的 2。第 64 拍 MUL 取 4 和 2，第 66 拍写入 x31 的结果为 8。单拍命中仍需一次气泡，因为载入的数据在 MEM 末尾才可用。</p>
-<h2 id="_2">同拍出现多种冲突时的处理<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_3">暂停和清空的优先级<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><code>rv_control</code> 首先处理较老的 MEM 重定向，取消两条年轻指令。若 MEM 尚未就绪，则保持 EX 和 MEM。其后才处理 EX 纠错或紧邻的 load、CSR 依赖。两者都让原 EX 向前走，前者丢弃错误路径，后者留下 ID 重试。译码将未使用的源索引置零，依赖比较排除 x0，立即数字段不会造成误停顿。</p>
 <table>
 <thead>

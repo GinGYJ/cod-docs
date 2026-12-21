@@ -29,7 +29,7 @@
 
 
 
-        <title>异常、中断与 Sv32 - ThinPAD · RV32 与 INT8 NPU</title>
+        <title>异常、中断与 Sv32 - 计算机组成原理大实验 · 第 22 组</title>
 
 
 
@@ -71,7 +71,7 @@
 
 
 
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
 
 
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -96,7 +96,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-header__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-header__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
 
 
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
@@ -110,7 +110,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            ThinPAD · RV32 与 INT8 NPU
+            计算机组成原理大实验 · 第 22 组
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -129,7 +129,7 @@
 
 
 
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
 
       <label class="md-header__button md-icon" title="夜间模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -139,7 +139,7 @@
 
 
 
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
 
       <label class="md-header__button md-icon" title="日间模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -232,13 +232,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-nav__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
+    <a href="index.html" title="计算机组成原理大实验 · 第 22 组" class="md-nav__button md-logo" aria-label="计算机组成原理大实验 · 第 22 组" data-md-component="logo">
 
 
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
 
     </a>
-    ThinPAD · RV32 与 INT8 NPU
+    计算机组成原理大实验 · 第 22 组
   </label>
 
     <div class="md-nav__source">
@@ -269,7 +269,7 @@
   <span class="md-ellipsis">
 
 
-    实验概览
+    实验报告
 
 
 
@@ -378,7 +378,7 @@
   <span class="md-ellipsis">
 
 
-    数据前传与停顿
+    数据前递与停顿
 
 
 
@@ -490,7 +490,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
 
-        提交边界
+        异常及中断处理
 
     </span>
   </a>
@@ -498,10 +498,10 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#div" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
-        非法 DIV 的改道延迟
+        非法指令测试
 
     </span>
   </a>
@@ -523,7 +523,7 @@
   <a href="#v3" class="md-nav__link">
     <span class="md-ellipsis">
 
-        v3 双入口实测
+        监控程序 v3 的地址翻译
 
     </span>
   </a>
@@ -918,7 +918,7 @@
   <span class="md-ellipsis">
 
 
-    答辩与复现
+    附录
 
 
 
@@ -934,7 +934,7 @@
             <span class="md-nav__icon md-icon"></span>
 
 
-    答辩与复现
+    附录
 
 
           </label>
@@ -1033,7 +1033,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
 
-        提交边界
+        异常及中断处理
 
     </span>
   </a>
@@ -1041,10 +1041,10 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#div" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
-        非法 DIV 的改道延迟
+        非法指令测试
 
     </span>
   </a>
@@ -1066,7 +1066,7 @@
   <a href="#v3" class="md-nav__link">
     <span class="md-ellipsis">
 
-        v3 双入口实测
+        监控程序 v3 的地址翻译
 
     </span>
   </a>
@@ -1092,24 +1092,52 @@
 
 <h1 id="sv32">机器态异常、中断与 Sv32<a class="headerlink" href="#sv32" title="Permanent link">&para;</a></h1>
 <p>M/U 双特权级，机器态陷入，支持直接和向量入口。取指与访存各有 16 项直接映射 TLB，支持两级页表与 4 MiB 大页。两代码页、两数据页交替访问时，单项 TLB 的 39,978 拍降至 7,227 拍。</p>
-<h2 id="_1">提交边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>异常随流水寄存器到 MEM，较老的重定向优先。陷入时更新 mepc、mcause、mtval 和 mstatus。同步异常进入 mtvec 基址，向量模式下的中断再加原因号的四倍。已发出的访存先完成，避免返回后重复写外设。</p>
+<h2 id="_1">异常及中断处理<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>rv_mem</code> 在 MEM 阶段处理异常和中断。若 EX 同时发生预测错误，则以 MEM 给出的地址为准。陷入时更新 mepc、mcause、mtval 和 mstatus。同步异常进入 mtvec 基址，向量模式下的中断再加原因号的四倍。已发出的访存先完成，避免返回后重复写外设。</p>
 <p><a href="fig/irq.svg"><img alt="串口接收触发外部中断。第 6,902 拍出现陷入，当前指令未提交，下一拍开始取处理程序入口。" src="fig/irq.svg" /></a></p>
 <p><span class="caption">串口接收触发外部中断。第 6,902 拍出现陷入，当前指令未提交，下一拍开始取处理程序入口。</span></p>
 <p>定时器以系统时钟四分频递增，<code>mtime≥mtimecmp</code> 时提出请求。UART 和 GPIO 合并为机器外部中断，同时有效时外部中断优先于定时器。串口测试注入字符 X，记录到原因 <code>0x8000000B</code>，处理程序读取接收数据后输出 I。</p>
-<h2 id="div">非法 DIV 的改道延迟<a class="headerlink" href="#div" title="Permanent link">&para;</a></h2>
+<h2 id="_2">非法指令测试<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p><a href="fig/trap.svg"><img alt="非法 DIV 的连续时序。旧路径的在途请求先应答并丢弃，入口地址低字节为 A8。" src="fig/trap.svg" /></a></p>
 <p><span class="caption">非法 DIV 的连续时序。旧路径的在途请求先应答并丢弃，入口地址低字节为 A8。</span></p>
 <p>记 a 为非法指令位于 ID 的周期，b 为首次向处理入口发起有效取指的周期。无停顿时 a+1 到 EX，a+2 在 MEM 以异常码 2 陷入，a+3 从入口取指，故 <strong>b−a=3</strong>。若 MEM 长时间等待或旧取指尚未结束，实际间隔会加长。</p>
 <p>本次采样中 a=176，第 178 拍确认陷入，第 179 拍才收到旧请求的应答。第 180 拍发起 <code>0x800000A8</code> 的取指，因此 <strong>b−a=4</strong>。第 183 拍得到指令，第 184 拍进入 ID。若把“开始请求”和“指令已返回”混作一个时刻，会把入口自身的缓存缺失也算进重定向代价。</p>
 <h2 id="tlb">两级页表与两侧 TLB<a class="headerlink" href="#tlb" title="Permanent link">&para;</a></h2>
 <p>在开启分页的用户态，虚拟地址分成两个 10 位页号和 12 位页内偏移。MMU 先查对应端口的 TLB，缺失时由根页表向下读 PTE。一级叶子支持对齐的 4 MiB 大页，填充时折算为当前 4 KiB 子页。每次访问仍检查权限，包括 U、X、读写权限和 A、D 位。软件负责维护 A、D，数据访问还考虑 MPRV 和 MXR。</p>
-<p><a href="fig/cpu-04-address.svg"><img alt="取指、访存各自查表，遍历器通过物理地址读取页表。" src="fig/cpu-04-address.svg" /></a></p>
-<p><span class="caption">取指、访存各自查表，遍历器通过物理地址读取页表。</span></p>
+<table>
+<thead>
+<tr>
+<th>请求</th>
+<th>虚拟地址</th>
+<th>地址翻译</th>
+<th>缓存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取指</td>
+<td><code>i_va</code></td>
+<td>ITLB，16 项</td>
+<td>ICache，512 B</td>
+</tr>
+<tr>
+<td>读写数据</td>
+<td><code>d_va</code></td>
+<td>DTLB，16 项</td>
+<td>DCache，1 KiB</td>
+</tr>
+<tr>
+<td>读取 PTE</td>
+<td>直接使用页表项的物理地址</td>
+<td>无</td>
+<td>不经过 DCache</td>
+</tr>
+</tbody>
+</table>
 <p>单项 TLB 在两个页面交替访问时会反复替换。改为两侧各 16 项，VA[15:12] 选行，标签组合虚拟页号高位和 satp 上下文。成功访问 satp 或执行 SFENCE.VMA 后清除旧映射。两代码页、两数据页的测试从 39,978 降至 7,227 拍，ITLB 缺失 1/7,171，DTLB 缺失 2/2,048。改写页表并刷新后，同一虚拟地址读数由 7 变为 11。</p>
 <p><a href="fig/tlb.svg"><img alt="虚拟地址 0x2000 首次访问。第 203、207 拍取得两级表项，第 211 拍数据返回。" src="fig/tlb.svg" /></a></p>
 <p><span class="caption">虚拟地址 0x2000 首次访问。第 203、207 拍取得两级表项，第 211 拍数据返回。</span></p>
-<h2 id="v3">v3 双入口实测<a class="headerlink" href="#v3" title="Permanent link">&para;</a></h2>
+<h2 id="v3">监控程序 v3 的地址翻译<a class="headerlink" href="#v3" title="Permanent link">&para;</a></h2>
 <p>监控程序 v3 的根页表位于 <code>0x80002000</code>。要执行物理地址 <code>0x80100000</code> 的程序，G 可以传入下列两个虚拟地址。每个 PTE 占四字节，两者的页内偏移均为零。</p>
 <table>
 <thead>
