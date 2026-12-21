@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="251" viewBox="0 0 1200 251"><title>predict</title><style>text{font-family:Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="e195680" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#195680"/></marker>
+<marker id="e00746D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#00746D"/></marker>
+<marker id="e16354D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16354D"/></marker>
+<marker id="eae4c1d" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae4c1d"/></marker>
+<marker id="e4c6475" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#4c6475"/></marker>
+</defs>
+<text x="9" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="start">采样拍号</text>
+<rect x="195.0" y="4" width="109.88888888888889" height="239" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="249.94444444444446" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">21</text>
+<polyline points="195.00,43.00 195.00,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="359.83333333333337" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">38</text>
+<polyline points="304.89,43.00 304.89,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="469.72222222222223" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">42</text>
+<polyline points="414.78,43.00 414.78,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="524.6666666666666" y="4" width="109.88888888888889" height="239" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="579.6111111111111" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">4130</text>
+<polyline points="524.67,43.00 524.67,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="634.5555555555555" y="4" width="109.88888888888889" height="239" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="689.5" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">33</text>
+<polyline points="634.56,43.00 634.56,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="744.4444444444445" y="4" width="109.88888888888889" height="239" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="799.3888888888889" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">45</text>
+<polyline points="744.44,43.00 744.44,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="909.2777777777777" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">55</text>
+<polyline points="854.33,43.00 854.33,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="1019.1666666666666" y="30.48" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">57</text>
+<polyline points="964.22,43.00 964.22,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="1074.111111111111" y="4" width="109.88888888888889" height="239" rx="0" fill="#fff2e6" stroke="none" stroke-width="0"/>
+<text x="1129.0555555555554" y="30.48" font-size="22" fill="#ae4c1d" font-weight="600" text-anchor="middle">5196</text>
+<polyline points="1074.11,43.00 1074.11,241.00" fill="none" stroke="#c5d4dc" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="9" y="71.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">程序 / 指令</text>
+<path d="M196.0 64.5 l7 -15.5 H296.8888888888889 l7 15.5 l-7 15.5 H203.0Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="249.94444444444446" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">BNE</text>
+<path d="M305.8888888888889 64.5 l7 -15.5 H406.77777777777777 l7 15.5 l-7 15.5 H312.8888888888889Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="359.83333333333337" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">BNE</text>
+<path d="M415.77777777777777 64.5 l7 -15.5 H516.6666666666666 l7 15.5 l-7 15.5 H422.77777777777777Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="469.7222222222222" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">BNE</text>
+<path d="M525.6666666666666 64.5 l7 -15.5 H626.5555555555555 l7 15.5 l-7 15.5 H532.6666666666666Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="579.6111111111111" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">BNE</text>
+<path d="M635.5555555555555 64.5 l7 -15.5 H736.4444444444445 l7 15.5 l-7 15.5 H642.5555555555555Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="689.5" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">调用</text>
+<path d="M745.4444444444445 64.5 l7 -15.5 H846.3333333333333 l7 15.5 l-7 15.5 H752.4444444444445Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="799.3888888888889" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">返回</text>
+<path d="M855.3333333333333 64.5 l7 -15.5 H956.2222222222222 l7 15.5 l-7 15.5 H862.3333333333333Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="909.2777777777777" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">调用</text>
+<path d="M965.2222222222222 64.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H972.2222222222222Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1019.1666666666666" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">返回</text>
+<path d="M1075.111111111111 64.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="71.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">改址</text>
+<text x="9" y="110.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">EX 处 PC</text>
+<path d="M196.0 103.5 l7 -15.5 H296.8888888888889 l7 15.5 l-7 15.5 H203.0Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="249.94444444444446" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">08</text>
+<path d="M305.8888888888889 103.5 l7 -15.5 H406.77777777777777 l7 15.5 l-7 15.5 H312.8888888888889Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="359.83333333333337" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">08</text>
+<path d="M415.77777777777777 103.5 l7 -15.5 H516.6666666666666 l7 15.5 l-7 15.5 H422.77777777777777Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="469.7222222222222" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">08</text>
+<path d="M525.6666666666666 103.5 l7 -15.5 H626.5555555555555 l7 15.5 l-7 15.5 H532.6666666666666Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="579.6111111111111" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">08</text>
+<path d="M635.5555555555555 103.5 l7 -15.5 H736.4444444444445 l7 15.5 l-7 15.5 H642.5555555555555Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="689.5" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">14</text>
+<path d="M745.4444444444445 103.5 l7 -15.5 H846.3333333333333 l7 15.5 l-7 15.5 H752.4444444444445Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="799.3888888888889" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">3C</text>
+<path d="M855.3333333333333 103.5 l7 -15.5 H956.2222222222222 l7 15.5 l-7 15.5 H862.3333333333333Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="909.2777777777777" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">14</text>
+<path d="M965.2222222222222 103.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H972.2222222222222Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1019.1666666666666" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">3C</text>
+<path d="M1075.111111111111 103.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#e9f2f8" stroke="#195680" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="110.64" font-size="21" fill="#195680" font-weight="500" text-anchor="middle">14</text>
+<text x="9" y="149.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">预测下一 PC</text>
+<path d="M196.0 142.5 l7 -15.5 H296.8888888888889 l7 15.5 l-7 15.5 H203.0Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="249.94444444444446" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">0C</text>
+<path d="M305.8888888888889 142.5 l7 -15.5 H406.77777777777777 l7 15.5 l-7 15.5 H312.8888888888889Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="359.83333333333337" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">10</text>
+<path d="M415.77777777777777 142.5 l7 -15.5 H516.6666666666666 l7 15.5 l-7 15.5 H422.77777777777777Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="469.7222222222222" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">10</text>
+<path d="M525.6666666666666 142.5 l7 -15.5 H626.5555555555555 l7 15.5 l-7 15.5 H532.6666666666666Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="579.6111111111111" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">10</text>
+<path d="M635.5555555555555 142.5 l7 -15.5 H736.4444444444445 l7 15.5 l-7 15.5 H642.5555555555555Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="689.5" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">18</text>
+<path d="M745.4444444444445 142.5 l7 -15.5 H846.3333333333333 l7 15.5 l-7 15.5 H752.4444444444445Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="799.3888888888889" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">40</text>
+<path d="M855.3333333333333 142.5 l7 -15.5 H956.2222222222222 l7 15.5 l-7 15.5 H862.3333333333333Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="909.2777777777777" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">38</text>
+<path d="M965.2222222222222 142.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H972.2222222222222Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="1019.1666666666666" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">18</text>
+<path d="M1075.111111111111 142.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="149.64" font-size="21" fill="#4c6475" font-weight="500" text-anchor="middle">38</text>
+<text x="9" y="188.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">实际下一 PC</text>
+<path d="M196.0 181.5 l7 -15.5 H296.8888888888889 l7 15.5 l-7 15.5 H203.0Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="249.94444444444446" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">10</text>
+<path d="M305.8888888888889 181.5 l7 -15.5 H406.77777777777777 l7 15.5 l-7 15.5 H312.8888888888889Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="359.83333333333337" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">10</text>
+<path d="M415.77777777777777 181.5 l7 -15.5 H516.6666666666666 l7 15.5 l-7 15.5 H422.77777777777777Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="469.7222222222222" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">10</text>
+<path d="M525.6666666666666 181.5 l7 -15.5 H626.5555555555555 l7 15.5 l-7 15.5 H532.6666666666666Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="579.6111111111111" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">0C</text>
+<path d="M635.5555555555555 181.5 l7 -15.5 H736.4444444444445 l7 15.5 l-7 15.5 H642.5555555555555Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="689.5" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">38</text>
+<path d="M745.4444444444445 181.5 l7 -15.5 H846.3333333333333 l7 15.5 l-7 15.5 H752.4444444444445Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="799.3888888888889" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">18</text>
+<path d="M855.3333333333333 181.5 l7 -15.5 H956.2222222222222 l7 15.5 l-7 15.5 H862.3333333333333Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="909.2777777777777" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">38</text>
+<path d="M965.2222222222222 181.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H972.2222222222222Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="1019.1666666666666" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">18</text>
+<path d="M1075.111111111111 181.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#e3f4ef" stroke="#00746D" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="188.64" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">40</text>
+<text x="9" y="227.98" font-size="22" fill="#16354D" font-weight="500" text-anchor="start">ex_redirect</text>
+<path d="M196.0 220.5 l7 -15.5 H296.8888888888889 l7 15.5 l-7 15.5 H203.0Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="249.94444444444446" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">1</text>
+<path d="M305.8888888888889 220.5 l7 -15.5 H406.77777777777777 l7 15.5 l-7 15.5 H312.8888888888889Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="359.83333333333337" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">0</text>
+<path d="M415.77777777777777 220.5 l7 -15.5 H516.6666666666666 l7 15.5 l-7 15.5 H422.77777777777777Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="469.7222222222222" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">0</text>
+<path d="M525.6666666666666 220.5 l7 -15.5 H626.5555555555555 l7 15.5 l-7 15.5 H532.6666666666666Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="579.6111111111111" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">1</text>
+<path d="M635.5555555555555 220.5 l7 -15.5 H736.4444444444445 l7 15.5 l-7 15.5 H642.5555555555555Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="689.5" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">1</text>
+<path d="M745.4444444444445 220.5 l7 -15.5 H846.3333333333333 l7 15.5 l-7 15.5 H752.4444444444445Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="799.3888888888889" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">1</text>
+<path d="M855.3333333333333 220.5 l7 -15.5 H956.2222222222222 l7 15.5 l-7 15.5 H862.3333333333333Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="909.2777777777777" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">0</text>
+<path d="M965.2222222222222 220.5 l7 -15.5 H1066.111111111111 l7 15.5 l-7 15.5 H972.2222222222222Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="1019.1666666666666" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">0</text>
+<path d="M1075.111111111111 220.5 l7 -15.5 H1176.0 l7 15.5 l-7 15.5 H1082.111111111111Z" fill="#fff2e6" stroke="#ae4c1d" stroke-width="1.5"/>
+<text x="1129.0555555555557" y="227.64" font-size="21" fill="#ae4c1d" font-weight="500" text-anchor="middle">1</text>
+</svg>

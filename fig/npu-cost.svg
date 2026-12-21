@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="302" viewBox="0 0 1200 302"><title>四个版本的周期构成</title><style>text{font-family:Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="e195680" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#195680"/></marker>
+<marker id="e00746D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#00746D"/></marker>
+<marker id="e16354D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16354D"/></marker>
+<marker id="eae4c1d" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae4c1d"/></marker>
+<marker id="e4c6475" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#4c6475"/></marker>
+</defs>
+<text x="23" y="88.82" font-size="23" fill="#16354D" font-weight="600" text-anchor="start">基准</text>
+<text x="229" y="88.82" font-size="23" fill="#16354D" font-weight="500" text-anchor="end">357,141</text>
+<rect x="253" y="61" width="426.2804046581042" height="40" rx="0" fill="#195680" stroke="none" stroke-width="0"/>
+<text x="466.1402023290521" y="88.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">182,326</text>
+<rect x="679.2804046581042" y="61" width="191.52995595577096" height="40" rx="0" fill="#00746D" stroke="none" stroke-width="0"/>
+<text x="775.0453826359897" y="88.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">81,920</text>
+<rect x="870.8103606138752" y="61" width="217.1896393861248" height="40" rx="0" fill="#bccbd2" stroke="none" stroke-width="0"/>
+<text x="979.4051803069376" y="88.14" font-size="21" fill="#16354D" font-weight="500" text-anchor="middle">92,895</text>
+<text x="23" y="144.82" font-size="23" fill="#16354D" font-weight="600" text-anchor="start">扩容</text>
+<text x="229" y="144.82" font-size="23" fill="#16354D" font-weight="500" text-anchor="end">232,525</text>
+<rect x="253" y="117" width="253.82628989670746" height="40" rx="0" fill="#195680" stroke="none" stroke-width="0"/>
+<text x="379.91314494835376" y="144.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">108,565</text>
+<rect x="506.82628989670746" y="117" width="172.37696036019386" height="40" rx="0" fill="#00746D" stroke="none" stroke-width="0"/>
+<text x="593.0147700768044" y="144.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">73,728</text>
+<rect x="679.2032502569014" y="117" width="117.44302670373887" height="40" rx="0" fill="#bccbd2" stroke="none" stroke-width="0"/>
+<text x="737.9247636087708" y="144.14" font-size="21" fill="#16354D" font-weight="500" text-anchor="middle">50,232</text>
+<text x="23" y="200.82" font-size="23" fill="#16354D" font-weight="600" text-anchor="start">顺序队列</text>
+<text x="229" y="200.82" font-size="23" fill="#16354D" font-weight="500" text-anchor="end">189,346</text>
+<rect x="253" y="173" width="254.08113322189274" height="40" rx="0" fill="#195680" stroke="none" stroke-width="0"/>
+<text x="380.04056661094637" y="200.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">108,674</text>
+<rect x="507.08113322189274" y="173" width="172.37696036019386" height="40" rx="0" fill="#00746D" stroke="none" stroke-width="0"/>
+<text x="593.2696134019897" y="200.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">73,728</text>
+<rect x="679.4580935820866" y="173" width="16.2351564228134" height="40" rx="0" fill="#bccbd2" stroke="none" stroke-width="0"/>
+<text x="23" y="256.82" font-size="23" fill="#16354D" font-weight="600" text-anchor="start">双缓冲</text>
+<text x="229" y="256.82" font-size="23" fill="#16354D" font-weight="500" text-anchor="end">116,410</text>
+<rect x="253" y="229" width="97.29637594115489" height="40" rx="0" fill="#195680" stroke="none" stroke-width="0"/>
+<rect x="350.2963759411549" y="229" width="14.322662477844885" height="40" rx="0" fill="#00746D" stroke="none" stroke-width="0"/>
+<rect x="364.61903841899976" y="229" width="158.05429788234898" height="40" rx="0" fill="#ae4c1d" stroke="none" stroke-width="0"/>
+<text x="443.6461873601743" y="256.14" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">67,602</text>
+<rect x="522.6733363013487" y="229" width="2.4946589722266554" height="40" rx="0" fill="#bccbd2" stroke="none" stroke-width="0"/>
+<rect x="251" y="13" width="24" height="20" rx="3" fill="#195680" stroke="none" stroke-width="1.6"/>
+<text x="287" y="30.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="start">仅 DMA</text>
+<rect x="481" y="13" width="24" height="20" rx="3" fill="#00746D" stroke="none" stroke-width="1.6"/>
+<text x="517" y="30.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="start">仅 TMUL</text>
+<rect x="711" y="13" width="24" height="20" rx="3" fill="#ae4c1d" stroke="none" stroke-width="1.6"/>
+<text x="747" y="30.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="start">两者重叠</text>
+<rect x="941" y="13" width="24" height="20" rx="3" fill="#bccbd2" stroke="none" stroke-width="1.6"/>
+<text x="977" y="30.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="start">两者均空闲</text>
+<text x="1180" y="293.8" font-size="20" fill="#4c6475" font-weight="400" text-anchor="end">单位为拍，按活动状态归类，段内位置不表示发生先后。</text>
+</svg>

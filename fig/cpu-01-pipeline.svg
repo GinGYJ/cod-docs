@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img"><title>五级数据通路与反向控制</title><rect width="1200" height="420" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<rect x="24" y="151" width="180" height="98" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="114.0" y="195.2" font-size="30" fill="#23588b" font-weight="600" text-anchor="middle">IF</text>
+<text x="114.0" y="225.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">取指与预测</text>
+<polyline points="204,200 266,200" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<text x="235" y="137.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">id</text>
+<text x="114" y="282.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">PC、指令</text>
+<rect x="267" y="151" width="180" height="98" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="357.0" y="195.2" font-size="30" fill="#23588b" font-weight="600" text-anchor="middle">ID</text>
+<text x="357.0" y="225.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">译码与读寄存器</text>
+<polyline points="447,200 509,200" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<text x="478" y="137.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">ex</text>
+<text x="357" y="282.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">控制、操作数</text>
+<rect x="510" y="151" width="180" height="98" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="600.0" y="195.2" font-size="30" fill="#23588b" font-weight="600" text-anchor="middle">EX</text>
+<text x="600.0" y="225.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">运算与校验</text>
+<polyline points="690,200 752,200" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<text x="721" y="137.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">mem</text>
+<text x="600" y="282.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">结果、地址</text>
+<rect x="753" y="151" width="180" height="98" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="843.0" y="195.2" font-size="30" fill="#08736b" font-weight="600" text-anchor="middle">MEM</text>
+<text x="843.0" y="225.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">访存与提交</text>
+<polyline points="933,200 995,200" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<text x="964" y="137.48" font-size="22" fill="#152e45" font-weight="600" text-anchor="middle">wb_*</text>
+<text x="843" y="282.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">写回值</text>
+<rect x="996" y="151" width="180" height="98" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="1086.0" y="195.2" font-size="30" fill="#23588b" font-weight="600" text-anchor="middle">WB</text>
+<text x="1086.0" y="225.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">写寄存器</text>
+<polyline points="843,151 843,36 78,36 78,150" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)"/>
+<text x="468" y="25.14" font-size="21" fill="#ae501e" font-weight="400" text-anchor="middle">MEM 改道优先 · 陷入、返回或刷新</text>
+<polyline points="600,151 600,92 150,92 150,150" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)" stroke-dasharray="8 6"/>
+<text x="372" y="79.14" font-size="21" fill="#ae501e" font-weight="400" text-anchor="middle">EX 预测错误 · 实际下一 PC</text>
+<polyline points="800,249 800,315 681,315 681,249" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<polyline points="1086,249 1086,375 279,375 279,249" stroke="#23588b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a23588b)"/>
+<polyline points="1086,335 523,335 523,249" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<circle cx="1086" cy="335" r="5" fill="#08736b"/>
+<text x="947" y="313.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="middle">前递至 EX</text>
+<text x="700" y="405.14" font-size="21" fill="#23588b" font-weight="400" text-anchor="middle">WB 同拍读写直通至 ID</text>
+</svg>

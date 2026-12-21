@@ -1,0 +1,13 @@
+revision,predictor,icache,program,cycles,ifetch_bus,data_bus,ic_hits,ic_misses,if_wait,interlocks
+6625b83,pc+4,0,cache_probe,38912,21504,8192,0,7168,,
+6625b83,pc+4,0,control_probe,28688,21516,0,0,7172,,
+6625b83,pc+4,1,cache_probe,18454,23,8192,8183,8,,
+6625b83,pc+4,1,control_probe,10263,21,0,10235,7,,
+6625b83,static,0,cache_probe,34824,18438,8192,0,6146,,
+6625b83,static,0,control_probe,20492,15369,0,0,5123,,
+6625b83,static,1,cache_probe,16408,21,8192,6140,7,,
+6625b83,static,1,control_probe,6164,18,0,6140,6,,
+1e6a8af,bht+btb,0,cache_probe,34824,18438,8192,0,6146,20486,0
+1e6a8af,bht+btb,0,control_probe,16404,12303,0,0,4101,12303,0
+1e6a8af,bht+btb,1,cache_probe,16408,21,8192,6140,7,23,2046
+1e6a8af,bht+btb,1,control_probe,4120,18,0,4096,6,18,0

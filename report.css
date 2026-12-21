@@ -1,0 +1,117 @@
+/* 正文配色与 MkDocs Material 的日夜主题同步。 */
+[data-md-color-scheme] {
+  --sea: #006e67;
+  --ctrl: #2066b5;
+  --data: #c35a16;
+  --background: var(--md-default-bg-color);
+  --foreground: var(--md-default-fg-color);
+  --line: color-mix(in srgb, var(--foreground) 34%, var(--background));
+  --fine: color-mix(in srgb, var(--foreground) 13%, var(--background));
+  --wash: color-mix(in srgb, var(--sea) 6%, var(--background));
+}
+[data-md-color-scheme="slate"] {
+  --sea: #67d9ca;
+  --ctrl: #75b7ff;
+  --data: #ffac6d;
+}
+.md-typeset a, .md-typeset .eyebrow {color:var(--sea)}
+.md-typeset h1 {font-size:1.8rem;line-height:1.35;margin-top:.23rem}
+.md-typeset .lead {font-size:.89rem;margin:.5rem 0 1rem}
+.md-typeset .caption {max-width:42rem;margin:-.3rem auto 1.2rem;line-height:1.6}
+.md-typeset img[src$=".svg"] {background:white;border:1px solid var(--fine)}
+.md-typeset a:hover {text-decoration:underline;text-underline-offset:.2em}
+.md-typeset table:not([class]) th {white-space:normal}
+.md-typeset .md-typeset__table {max-width:100%;overflow-x:auto}
+.md-typeset :is(.results,.lab) {font-variant-numeric:tabular-nums}
+.md-typeset .results {
+  display:flex;flex-wrap:wrap;gap:.85rem 2.1rem;font-size:.75rem;
+  margin:.9rem 0;color:var(--md-default-fg-color--light)
+}
+.results b {display:block;font-size:1.3rem;line-height:1.3;color:var(--sea)}
+.md-typeset .lab {
+  scroll-margin-top:4rem;
+  padding:1rem;border:1px solid var(--fine);border-radius:.65rem;
+  background:var(--background);font-size:.75rem;line-height:1.5;margin:1.15rem 0;
+  container-type:inline-size;
+}
+.lab .lab-heading, .lab .legend, .lab .buttons, .lab label, .lab .stepper {
+  display:flex;gap:.5rem;align-items:center
+}
+.lab .lab-heading {flex-wrap:wrap;gap:.5rem .75rem;color:var(--md-default-fg-color--light)}
+.lab .lab-heading strong {font-size:.91rem;color:var(--foreground)}
+.lab .lab-heading b, .lab .lab-heading .legend {margin-left:auto}
+.lab .lab-heading b {color:var(--sea)}
+.lab .lab-heading label {margin-left:auto;flex-wrap:wrap}
+.lab .legend {gap:.3rem;font-size:.67rem}
+.lab .legend i {width:1rem;border-top:2px dashed var(--ctrl)}
+.lab .legend i+i {margin-left:.55rem;border-top:2px solid var(--data)}
+.lab svg {display:block;width:100%;margin:.65rem 0}
+.lab .buttons {margin:.8rem 0 .5rem;gap:.35rem}
+.lab button, .lab select {
+  appearance:auto;cursor:pointer;font:inherit;color:var(--foreground);
+  background:var(--background);border:1px solid var(--fine);border-radius:.38rem;
+  min-height:2rem;transition:background .15s,color .15s;border-color:var(--line)
+}
+.lab select {padding:.1rem .45rem;min-width:4rem;max-width:100%}
+.lab .buttons button {flex:1;padding:.18rem 0}
+.lab button:hover:not(:disabled) {background:var(--wash);border-color:var(--sea)}
+.lab .buttons button[aria-pressed="true"] {background:var(--sea);color:var(--background);border-color:var(--sea);font-weight:700}
+.lab :is(button,input,select):focus-visible {outline:2px solid var(--ctrl);outline-offset:2px}
+.lab button:disabled {opacity:.4;cursor:default}
+.lab .note {margin-top:.7rem;border-left:3px solid var(--sea);padding:.58rem .7rem;background:var(--wash);line-height:1.7}
+.lab .stepper {margin:.65rem 0}
+.lab .stepper button {min-width:2.1rem;font-size:1rem}
+.lab .stepper input {accent-color:var(--sea);flex:auto;min-width:0;cursor:pointer}
+.lab .pair, .lab .stages {display:grid;gap:.35rem;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}
+.lab .pair>div, .lab .stages>div {background:color-mix(in srgb,var(--ink,var(--line)) 9%,var(--background));padding:.55rem .15rem;border-radius:.4rem}
+.lab .pair .load {--ink:var(--data)}
+.lab .pair .compute,.lab .live {--ink:var(--ctrl)}
+.lab .stages {grid-template-columns:repeat(5,minmax(0,1fr))}
+.lab :is(.pair,.stages) b {display:block;font-size:.91rem;margin:.15rem auto}
+.lab .stages span,.lab .stages small {font:500 .69rem var(--md-code-font)}
+.lab .empty {color:var(--md-default-fg-color--light)}
+.lab .lanes {display:flex;gap:2px;max-width:10rem;margin:.45rem auto;padding:0 .25rem}
+.lab .lanes i {height:.6rem;flex:1;background:var(--ink,var(--fine));border-radius:2px}
+.lab .lanes .pad {background:repeating-linear-gradient(135deg,var(--fine) 0 2px,var(--background) 2px 5px)}
+.lab .capture {display:block;max-width:32rem;margin:.75rem auto}
+.lab .capture img {aspect-ratio:4/3}
+.lab .bars {margin:1rem 0}
+.lab .bars>div {display:grid;grid-template-columns:4.2rem 1fr 3.65rem;gap:.5rem;align-items:center;margin:.55rem 0}
+.lab .bars b {text-align:right}
+.lab .track {background:var(--fine);border-radius:3px;overflow:hidden}
+.lab .track i {display:block;height:.8rem;background:var(--ctrl)}
+.lab .bars>div:last-child i {background:var(--sea)}
+.lab .timing {margin:.75rem 0;font-size:.7rem}
+.lab .timing-row {display:grid;grid-template-columns:2rem 1fr 2rem;gap:.35rem;align-items:center}
+.lab .timing-row b {text-align:right;font-weight:500}
+.lab .timing-row .track {position:relative;height:.72rem}
+.lab .timing-row .track i {position:absolute;height:100%;min-width:1px}
+.lab .timing-row .track::after {content:"";position:absolute;left:var(--cursor);height:100%;width:2px;background:var(--foreground);box-shadow:0 0 0 1px var(--background)}
+.lab .timing-row .LOAD i {background:var(--data)}
+.lab .timing-row .b_ld_en i {background:var(--sea)}
+@container (max-width: 440px) {
+  .lab .lab-heading .legend {margin:0}
+  .lab .stages {gap:.13rem}
+  .lab .stages b {font-size:.68rem}
+  .lab .stages span,.lab .stages small {font-size:.59rem}
+  .lab label {font-size:.68rem}
+  .lab .lab-heading label {margin-left:0}
+  .lab select {font-size:16px}
+  .lab .bars>div {gap:.18rem;grid-template-columns:3.6rem 1fr 3.45rem}
+  .lab .buttons {gap:.2rem}
+  .lab button {font-size:.7rem}
+}
+@media (max-width:640px) {
+  .md-typeset h1 {font-size:1.32rem}
+  .md-typeset .lab {padding:.6rem .42rem}
+  .md-typeset .lead {font-size:.81rem}
+  .md-typeset .results {gap:.75rem}
+  .results b {font-size:1rem}
+}
+@media (pointer:coarse) {
+  .lab button, .lab select {min-height:44px}
+}
+@media print {
+  .lab .controls,.lab .buttons {display:none}
+  .md-typeset .lab {break-inside:avoid}
+}

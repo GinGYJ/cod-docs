@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img"><title>两位分支预测与 JALR 目标表</title><rect width="1200" height="490" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="22" y="36.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">(a)  条件分支方向 · BHT</text>
+<rect x="60" y="90" width="164" height="92" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="142.0" y="130.86" font-size="29" fill="#23588b" font-weight="600" text-anchor="middle">00</text>
+<text x="142.0" y="161.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">强不跳</text>
+<polyline points="224,114 365,114" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<polyline points="366,158 225,158" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)"/>
+<text x="295" y="93.8" font-size="20" fill="#08736b" font-weight="400" text-anchor="middle">跳转</text>
+<text x="295" y="188.8" font-size="20" fill="#ae501e" font-weight="400" text-anchor="middle">不跳</text>
+<rect x="366" y="90" width="164" height="92" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="448.0" y="130.86" font-size="29" fill="#23588b" font-weight="600" text-anchor="middle">01</text>
+<text x="448.0" y="161.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">弱不跳</text>
+<polyline points="530,114 671,114" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<polyline points="672,158 531,158" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)"/>
+<text x="601" y="93.8" font-size="20" fill="#08736b" font-weight="400" text-anchor="middle">跳转</text>
+<text x="601" y="188.8" font-size="20" fill="#ae501e" font-weight="400" text-anchor="middle">不跳</text>
+<rect x="672" y="90" width="164" height="92" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="754.0" y="130.86" font-size="29" fill="#08736b" font-weight="600" text-anchor="middle">10</text>
+<text x="754.0" y="161.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">弱跳</text>
+<polyline points="836,114 977,114" stroke="#08736b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a08736b)"/>
+<polyline points="978,158 837,158" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)"/>
+<text x="907" y="93.8" font-size="20" fill="#08736b" font-weight="400" text-anchor="middle">跳转</text>
+<text x="907" y="188.8" font-size="20" fill="#ae501e" font-weight="400" text-anchor="middle">不跳</text>
+<rect x="978" y="90" width="164" height="92" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="1060.0" y="130.86" font-size="29" fill="#08736b" font-weight="600" text-anchor="middle">11</text>
+<text x="1060.0" y="161.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">强跳</text>
+<text x="600" y="232.48" font-size="22" fill="#516575" font-weight="400" text-anchor="middle">首次解析按实际方向写入 01 或 10。向两端饱和，最高位给出预测方向。</text>
+<polyline points="24,260 1176,260" stroke="#bdced6" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="22" y="306.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">(b)  间接跳转目标 · BTB</text>
+<rect x="25" y="342" width="200" height="94" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="125.0" y="382.16" font-size="24" fill="#23588b" font-weight="600" text-anchor="middle">JALR 的 PC</text>
+<text x="125.0" y="414.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">PC[7:2] 选行</text>
+<rect x="294" y="342" width="258" height="94" rx="5" fill="#ebf2fa" stroke="#23588b" stroke-width="2"/>
+<text x="423.0" y="382.16" font-size="24" fill="#23588b" font-weight="600" text-anchor="middle">64 行直接映射</text>
+<text x="423.0" y="414.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">有效位 / 标签 / 目标</text>
+<rect x="622" y="342" width="240" height="94" rx="5" fill="#e1f3ee" stroke="#08736b" stroke-width="2"/>
+<text x="742.0" y="382.16" font-size="24" fill="#08736b" font-weight="600" text-anchor="middle">比较 PC[31:8]</text>
+<text x="742.0" y="414.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">命中取上次目标</text>
+<rect x="930" y="342" width="242" height="94" rx="5" fill="#fff0df" stroke="#ae501e" stroke-width="2"/>
+<text x="1051.0" y="382.16" font-size="24" fill="#ae501e" font-weight="600" text-anchor="middle">EX 校验</text>
+<text x="1051.0" y="414.14" font-size="21" fill="#152e45" font-weight="400" text-anchor="middle">(rs1 + imm) &amp; ~1</text>
+<polyline points="225,389 294,389" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<polyline points="552,389 622,389" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<polyline points="862,389 930,389" stroke="#152e45" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#a152e45)"/>
+<polyline points="1051,436 1051,469 421,469 421,436" stroke="#ae501e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#aae501e)" stroke-dasharray="8 6"/>
+<text x="732" y="459.46" font-size="19" fill="#ae501e" font-weight="400" text-anchor="middle">仅在指令前进时更新</text>
+</svg>

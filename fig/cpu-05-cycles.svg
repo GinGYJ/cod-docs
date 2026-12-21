@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="472" viewBox="0 0 1200 472" role="img"><title>同程序的归一化周期</title><rect width="1200" height="472" fill="white"/><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="a152e45" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#152e45"/></marker>
+<marker id="a23588b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#23588b"/></marker>
+<marker id="a08736b" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#08736b"/></marker>
+<marker id="aae501e" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae501e"/></marker>
+<marker id="a516575" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#516575"/></marker>
+</defs>
+<text x="24" y="36.16" font-size="24" fill="#152e45" font-weight="600" text-anchor="start">完成同一任务所需的周期</text>
+<text x="1170" y="35.480000000000004" font-size="22" fill="#516575" font-weight="400" text-anchor="end">各行的对照周期 = 100%</text>
+<polyline points="235.0,75 235.0,397" stroke="#bdced6" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="408.25,75 408.25,397" stroke="#bdced6" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="581.5,75 581.5,397" stroke="#bdced6" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="754.75,75 754.75,397" stroke="#bdced6" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="928.0,75 928.0,397" stroke="#bdced6" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="207" y="101.82" font-size="23" fill="#152e45" font-weight="600" text-anchor="end">静态预测</text>
+<rect x="235" y="80" width="693" height="28" rx="3" fill="#f3f6f8" stroke="none" stroke-width="0"/>
+<rect x="235" y="80" width="416.21864951768487" height="28" rx="3" fill="#08736b" stroke="none" stroke-width="0"/>
+<text x="665.2186495176849" y="101.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="start">60.1%</text>
+<text x="1160" y="102.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="end">1.66×</text>
+<text x="207" y="155.82" font-size="23" fill="#152e45" font-weight="600" text-anchor="end">BHT</text>
+<rect x="235" y="134" width="693" height="28" rx="3" fill="#f3f6f8" stroke="none" stroke-width="0"/>
+<rect x="235" y="134" width="463.19922128487997" height="28" rx="3" fill="#08736b" stroke="none" stroke-width="0"/>
+<text x="712.19922128488" y="155.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="start">66.8%</text>
+<text x="1160" y="156.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="end">1.50×</text>
+<text x="207" y="209.82" font-size="23" fill="#152e45" font-weight="600" text-anchor="end">BTB</text>
+<rect x="235" y="188" width="693" height="28" rx="3" fill="#f3f6f8" stroke="none" stroke-width="0"/>
+<rect x="235" y="188" width="385.90823503949787" height="28" rx="3" fill="#08736b" stroke="none" stroke-width="0"/>
+<text x="634.9082350394979" y="209.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="start">55.7%</text>
+<text x="1160" y="210.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="end">1.80×</text>
+<text x="207" y="263.82" font-size="23" fill="#152e45" font-weight="600" text-anchor="end">DCache</text>
+<rect x="235" y="242" width="693" height="28" rx="3" fill="#f3f6f8" stroke="none" stroke-width="0"/>
+<rect x="235" y="242" width="316.03846153846155" height="28" rx="3" fill="#08736b" stroke="none" stroke-width="0"/>
+<text x="565.0384615384615" y="263.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="start">45.6%</text>
+<text x="1160" y="264.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="end">2.19×</text>
+<text x="207" y="317.82" font-size="23" fill="#152e45" font-weight="600" text-anchor="end">多项 TLB</text>
+<rect x="235" y="296" width="693" height="28" rx="3" fill="#f3f6f8" stroke="none" stroke-width="0"/>
+<rect x="235" y="296" width="125.27667717244485" height="28" rx="3" fill="#08736b" stroke="none" stroke-width="0"/>
+<text x="374.27667717244486" y="317.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="start">18.1%</text>
+<text x="1160" y="318.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="end">5.53×</text>
+<text x="207" y="371.82" font-size="23" fill="#152e45" font-weight="600" text-anchor="end">Zmmul</text>
+<rect x="235" y="350" width="693" height="28" rx="3" fill="#f3f6f8" stroke="none" stroke-width="0"/>
+<rect x="235" y="350" width="48.991243641571074" height="28" rx="3" fill="#08736b" stroke="none" stroke-width="0"/>
+<text x="297.9912436415711" y="371.14" font-size="21" fill="#08736b" font-weight="600" text-anchor="start">7.1%</text>
+<text x="1160" y="372.5" font-size="25" fill="#23588b" font-weight="600" text-anchor="end">14.15×</text>
+<polyline points="235,404 235,411" stroke="#516575" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="235" y="436.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">0</text>
+<polyline points="408.25,404 408.25,411" stroke="#516575" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="408.25" y="436.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">25%</text>
+<polyline points="581.5,404 581.5,411" stroke="#516575" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="581.5" y="436.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">50%</text>
+<polyline points="754.75,404 754.75,411" stroke="#516575" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="754.75" y="436.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">75%</text>
+<polyline points="928,404 928,411" stroke="#516575" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<text x="928" y="436.14" font-size="21" fill="#516575" font-weight="400" text-anchor="middle">100%</text>
+<polyline points="235,404 928,404" stroke="#516575" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+</svg>

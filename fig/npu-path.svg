@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="516" viewBox="0 0 1200 516"><title>NPU 数据通路与调度机制</title><style>text{font-family:Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="e195680" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#195680"/></marker>
+<marker id="e00746D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#00746D"/></marker>
+<marker id="e16354D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16354D"/></marker>
+<marker id="eae4c1d" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae4c1d"/></marker>
+<marker id="e4c6475" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#4c6475"/></marker>
+</defs>
+<text x="24" y="31.82" font-size="23" fill="#16354D" font-weight="600" text-anchor="start">控制路径</text>
+<rect x="505" y="14" width="24" height="20" rx="3" fill="#f3f6f8" stroke="#4c6475" stroke-width="1.6"/>
+<text x="542" y="31.14" font-size="21" fill="#4c6475" font-weight="500" text-anchor="start">课程计算结构</text>
+<rect x="740" y="14" width="24" height="20" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="1.6"/>
+<text x="777" y="31.14" font-size="21" fill="#195680" font-weight="500" text-anchor="start">调整或扩容</text>
+<rect x="965" y="14" width="24" height="20" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="1.6"/>
+<text x="1002" y="31.14" font-size="21" fill="#00746D" font-weight="500" text-anchor="start">本组新增</text>
+<rect x="24" y="69" width="164" height="80" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="106.0" y="102.16" font-size="24" fill="#195680" font-weight="600" text-anchor="middle">CPU</text>
+<text x="106.0" y="133.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">软件分块</text>
+<rect x="240" y="69" width="206" height="80" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="343.0" y="102.16" font-size="24" fill="#195680" font-weight="600" text-anchor="middle">MMIO 接口</text>
+<text x="343.0" y="133.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">命令参数快照</text>
+<polyline points="188.00,109.00 240.00,109.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<rect x="506" y="58" width="262" height="102" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="2"/>
+<text x="637.0" y="101.82" font-size="23" fill="#00746D" font-weight="600" text-anchor="middle">DMA 队列 · 16 项</text>
+<text x="637.0" y="133.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">LOAD / STORE</text>
+<rect x="889" y="58" width="286" height="102" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="2"/>
+<text x="1032.0" y="101.82" font-size="23" fill="#00746D" font-weight="600" text-anchor="middle">计算队列 · 32 项</text>
+<text x="1032.0" y="133.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">LDTILE / TMUL</text>
+<polyline points="446.00,109.00 506.00,109.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<polyline points="475.00,109.00 475.00,182.00 1030.00,182.00 1030.00,160.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<polyline points="768.00,100.00 889.00,100.00" fill="none" stroke="#ae4c1d" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="827" y="85.14" font-size="21" fill="#ae4c1d" font-weight="600" text-anchor="middle">SYNC</text>
+<text x="25" y="216.82" font-size="23" fill="#16354D" font-weight="600" text-anchor="start">数据路径</text>
+<polyline points="641.00,160.00 641.00,208.00 290.00,208.00 290.00,295.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)" stroke-dasharray="6 6"/>
+<polyline points="1060.00,160.00 1060.00,215.00 844.00,215.00 844.00,265.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)" stroke-dasharray="6 6"/>
+<rect x="24" y="295" width="157" height="96" rx="3" fill="#f3f6f8" stroke="#4c6475" stroke-width="2"/>
+<text x="102.5" y="336.5" font-size="25" fill="#4c6475" font-weight="600" text-anchor="middle">SRAM</text>
+<text x="102.5" y="367.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">行优先</text>
+<rect x="216" y="295" width="159" height="96" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="2"/>
+<text x="295.5" y="335.82" font-size="23" fill="#00746D" font-weight="600" text-anchor="middle">二维 DMA</text>
+<text x="295.5" y="367.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">行距与补零</text>
+<polyline points="181.00,326.00 216.00,326.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<polyline points="216.00,366.00 181.00,366.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<rect x="449" y="233" width="231" height="82" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="564.5" y="266.82" font-size="23" fill="#195680" font-weight="600" text-anchor="middle">L0A 双组</text>
+<text x="564.5" y="298.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">2 × 128 行 × 8 B</text>
+<rect x="449" y="351" width="231" height="82" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="564.5" y="384.82" font-size="23" fill="#195680" font-weight="600" text-anchor="middle">L0B 双组</text>
+<text x="564.5" y="416.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">2 × 64 行 × 8 B</text>
+<polyline points="375.00,317.00 412.00,317.00 412.00,273.00 449.00,273.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<polyline points="375.00,368.00 412.00,368.00 412.00,393.00 449.00,393.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<rect x="744" y="265" width="198" height="156" rx="3" fill="#f3f6f8" stroke="#4c6475" stroke-width="2"/>
+<text x="843.0" y="336.16" font-size="24" fill="#4c6475" font-weight="600" text-anchor="middle">8 × 8 阵列</text>
+<text x="843.0" y="367.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">权重驻留</text>
+<polyline points="680.00,289.00 744.00,289.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<polyline points="680.00,389.00 744.00,389.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<rect x="1005" y="267" width="170" height="153" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="1090.0" y="337.0" font-size="25" fill="#195680" font-weight="600" text-anchor="middle">L0C</text>
+<text x="1090.0" y="367.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">32 KiB 累加</text>
+<polyline points="942.00,345.00 1005.00,345.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<polyline points="1090.00,420.00 1090.00,473.00 294.00,473.00 294.00,391.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<text x="650" y="500.14" font-size="21" fill="#00746D" font-weight="600" text-anchor="middle">全部 K 段完成后写回 C</text>
+</svg>

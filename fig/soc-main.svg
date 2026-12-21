@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="463" viewBox="0 0 1200 463"><title>系统结构与共享存储通路</title><style>text{font-family:Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style><defs>
+<marker id="e195680" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#195680"/></marker>
+<marker id="e00746D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#00746D"/></marker>
+<marker id="e16354D" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16354D"/></marker>
+<marker id="eae4c1d" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ae4c1d"/></marker>
+<marker id="e4c6475" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#4c6475"/></marker>
+</defs>
+<text x="28" y="35.16" font-size="24" fill="#195680" font-weight="600" text-anchor="start">CPU 与 NPU · 40 MHz</text>
+<text x="1170" y="35.16" font-size="24" fill="#ae4c1d" font-weight="600" text-anchor="end">SRAM · 共享仲裁</text>
+<polyline points="25.00,54.00 910.00,54.00" fill="none" stroke="#195680" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="935.00,54.00 1175.00,54.00" fill="none" stroke="#ae4c1d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="25" y="90" width="232" height="93" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="141.0" y="130.0" font-size="25" fill="#195680" font-weight="600" text-anchor="middle">RV32 CPU</text>
+<text x="141.0" y="160.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">IF · ID · EX · MEM · WB</text>
+<rect x="25" y="241" width="232" height="93" rx="3" fill="#e9f2f8" stroke="#195680" stroke-width="2"/>
+<text x="141.0" y="280.32" font-size="23" fill="#195680" font-weight="600" text-anchor="middle">MMU 与 I / D 缓存</text>
+<text x="141.0" y="311.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">Sv32 · 物理字寻址</text>
+<polyline points="141.00,183.00 141.00,241.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<rect x="326" y="90" width="183" height="244" rx="3" fill="#f3f6f8" stroke="#16354D" stroke-width="2"/>
+<text x="417.5" y="205.16" font-size="24" fill="#16354D" font-weight="600" text-anchor="middle">Wishbone</text>
+<text x="417.5" y="236.14" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">物理地址译码</text>
+<polyline points="257.00,287.00 326.00,287.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<rect x="583" y="80" width="285" height="81" rx="3" fill="#f3f6f8" stroke="#4c6475" stroke-width="2"/>
+<text x="725.5" y="112.98" font-size="22" fill="#4c6475" font-weight="600" text-anchor="middle">GPIO / UART / 定时器</text>
+<text x="725.5" y="144.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">轮询与中断</text>
+<rect x="583" y="185" width="285" height="81" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="2"/>
+<text x="725.5" y="219.0" font-size="25" fill="#00746D" font-weight="600" text-anchor="middle">8 × 8 NPU</text>
+<text x="725.5" y="249.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">队列 · 双缓冲 · DMA</text>
+<rect x="583" y="290" width="285" height="81" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="2"/>
+<text x="725.5" y="324.0" font-size="25" fill="#00746D" font-weight="600" text-anchor="middle">双端口显存</text>
+<text x="725.5" y="354.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">200 × 150 · RGB332</text>
+<polyline points="509.00,120.00 583.00,120.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<polyline points="509.00,225.00 583.00,225.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<polyline points="509.00,311.00 583.00,311.00" fill="none" stroke="#195680" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e195680)"/>
+<rect x="940" y="290" width="235" height="81" rx="3" fill="#e3f4ef" stroke="#00746D" stroke-width="2"/>
+<text x="1057.5" y="324.0" font-size="25" fill="#00746D" font-weight="600" text-anchor="middle">VGA 扫描</text>
+<text x="1057.5" y="354.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">50 MHz · 800×600</text>
+<polyline points="868.00,330.00 940.00,330.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<rect x="940" y="80" width="235" height="81" rx="3" fill="#fff2e6" stroke="#ae4c1d" stroke-width="2"/>
+<text x="1057.5" y="113.66" font-size="24" fill="#ae4c1d" font-weight="600" text-anchor="middle">Base / Ext RAM</text>
+<text x="1057.5" y="144.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">2 × 4 MiB</text>
+<rect x="940" y="185" width="235" height="81" rx="3" fill="#fff2e6" stroke="#ae4c1d" stroke-width="2"/>
+<text x="1057.5" y="219.0" font-size="25" fill="#ae4c1d" font-weight="600" text-anchor="middle">逐字仲裁</text>
+<text x="1057.5" y="249.64" font-size="21" fill="#16354D" font-weight="400" text-anchor="middle">CPU 与 DMA</text>
+<polyline points="1058.00,185.00 1058.00,161.00" fill="none" stroke="#ae4c1d" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#eae4c1d)"/>
+<polyline points="868.00,245.00 940.00,245.00" fill="none" stroke="#00746D" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#e00746D)"/>
+<polyline points="394.00,90.00 394.00,68.00 899.00,68.00 899.00,206.00 940.00,206.00" fill="none" stroke="#ae4c1d" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#eae4c1d)"/>
+<text x="1070" y="426.14" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">显示端口独立扫描</text>
+<text x="728" y="426.14" font-size="21" fill="#00746D" font-weight="500" text-anchor="middle">DMA 直达 SRAM 仲裁器</text>
+<text x="28" y="426.14" font-size="21" fill="#4c6475" font-weight="400" text-anchor="start">实线表示请求或数据方向，省略应答和返回数据。</text>
+</svg>

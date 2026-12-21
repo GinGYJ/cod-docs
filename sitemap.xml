@@ -2,58 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://gingyj.github.io/cod-docs/index.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/analysis.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/cpu.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/defense.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/hazards.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/kernel.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/memory.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/monitor.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/npu.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/perf.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/privilege.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/questions.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/soc.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://gingyj.github.io/cod-docs/tests.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://gingyj.github.io/cod-docs/video.html</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
 </urlset>

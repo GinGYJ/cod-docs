@@ -2,104 +2,108 @@
 <!doctype html>
 <html lang="zh" class="no-js">
   <head>
-    
+
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-      
+
+        <meta name="description" content="第 22 组 ThinPAD 实验报告。五级流水线、8×8 权重驻留阵列、双缓冲与实板测量。">
+
+
         <meta name="author" content="Gin">
-      
-      
+
+
         <link rel="canonical" href="https://gingyj.github.io/cod-docs/analysis.html">
-      
-      
+
+
         <link rel="prev" href="perf.html">
-      
-      
+
+
         <link rel="next" href="questions.html">
-      
-      
-        
-      
-      
+
+
+
+
+
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
-    
-    
-      
-        <title>周期分解与 Roofline - ThinPAD · RV32 与 INT8 NPU</title>
-      
-    
-    
+
+
+
+
+        <title>四阶段对比与周期分解 - ThinPAD · RV32 与 INT8 NPU</title>
+
+
+
       <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
-      
-        
+
+
         <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
-      
-      
 
 
-    
-    
-      
+
+
+
+
+
         <script src="https://unpkg.com/iframe-worker/shim"></script>
-      
-    
-    
-      
-    
-    
-      <link rel="stylesheet" href="style.css">
-    
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
 
-    
-    
+
+
+
+
+
+      <link rel="stylesheet" href="style.css">
+
+      <link rel="stylesheet" href="report.css">
+
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
   </head>
-  
-  
-    
-    
-      
-    
-    
-    
-    
+
+
+
+
+
+
+
+
+
     <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal">
-  
-    
+
+
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#roofline" class="md-skip">
+
+
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
-      
+
     </div>
     <div data-md-component="announce">
-      
-    </div>
-    
-    
-      
 
-  
+    </div>
+
+
+
+
+
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-header__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
-      
-  
+
+
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      
+
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
@@ -111,49 +115,49 @@
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
-            
-              周期分解与 Roofline
-            
+
+              四阶段对比与周期分解
+
           </span>
         </div>
       </div>
     </div>
-    
-      
+
+
         <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
+
+
+
+
     <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="夜间模式"  type="radio" name="__palette" id="__palette_0">
-    
+
       <label class="md-header__button md-icon" title="夜间模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
-    
-  
-    
-    
-    
+
+
+
+
+
     <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="teal"  aria-label="日间模式"  type="radio" name="__palette" id="__palette_1">
-    
+
       <label class="md-header__button md-icon" title="日间模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
-    
-  
+
+
 </form>
-      
-    
-    
+
+
+
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
+
+
+
+
+
         <label class="md-header__button md-icon" for="__search">
-          
+
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         </label>
         <div class="md-search" data-md-component="search" role="dialog">
@@ -162,19 +166,19 @@
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        
+
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
+
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="查找">
-        
+
         <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
-          
+
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
-      
+
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -188,13 +192,13 @@
     </div>
   </div>
 </div>
-      
-    
-    
+
+
+
       <div class="md-header__source">
         <a href="https://github.com/GinGYJ/cod-docs" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
-    
+
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
@@ -202,45 +206,45 @@
   </div>
 </a>
       </div>
-    
+
   </nav>
-  
+
 </header>
-    
+
     <div class="md-container" data-md-component="container">
-      
-      
-        
-          
-        
-      
+
+
+
+
+
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
-          
-            
-              
+
+
+
               <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
-                    
+
 
 
 
 <nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="index.html" title="ThinPAD · RV32 与 INT8 NPU" class="md-nav__button md-logo" aria-label="ThinPAD · RV32 与 INT8 NPU" data-md-component="logo">
-      
-  
+
+
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
 
     </a>
     ThinPAD · RV32 与 INT8 NPU
   </label>
-  
+
     <div class="md-nav__source">
       <a href="https://github.com/GinGYJ/cod-docs" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
-    
+
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
@@ -248,908 +252,1035 @@
   </div>
 </a>
     </div>
-  
+
   <ul class="md-nav__list" data-md-scrollfix>
-    
-      
-      
-  
-  
-  
-  
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    实验概览
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    实验概览
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RV32 处理器
-  
 
-    
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+
+
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    RV32 处理器
+
+
+
   </span>
-  
-  
+
+
 
             <span class="md-nav__icon md-icon"></span>
           </label>
-        
+
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            
-  
+
+
     RV32 处理器
-  
+
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="cpu.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    五级流水线数据通路
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    五级流水线数据通路
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="hazards.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    数据前传与停顿
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    数据前传与停顿
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="memory.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    分支预测与存储系统
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    分支预测与存储系统
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="privilege.html" class="md-nav__link">
-        
-  
-  
+
+
+
   <span class="md-ellipsis">
-    
-  
+
+
     异常、中断与 Sv32
-  
 
-    
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
-      <a href="soc.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    总线与外设
-  
+      <a href="tests.html" class="md-nav__link">
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    专项实验与整机回归
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
+
+
+
           </ul>
         </nav>
-      
+
     </li>
-  
 
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整机验证
-  
 
-    
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+
+
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    系统与外设
+
+
+
   </span>
-  
-  
+
+
 
             <span class="md-nav__icon md-icon"></span>
           </label>
-        
+
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            
-  
-    整机验证
-  
+
+
+    系统与外设
+
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="soc.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    总线、SRAM 与 GPIO
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="video.html" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    按键与 VGA 实板演示
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="monitor.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    监控程序运行结果展示
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    监控程序与处理器实测
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="tests.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    功能回归与性能探针
-  
 
-    
-  </span>
-  
-  
 
-      </a>
-    </li>
-  
 
-              
-            
           </ul>
         </nav>
-      
+
     </li>
-  
 
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    INT8 矩阵加速器
-  
 
-    
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+
+
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    INT8 矩阵加速器
+
+
+
   </span>
-  
-  
+
+
 
             <span class="md-nav__icon md-icon"></span>
           </label>
-        
+
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            
-  
+
+
     INT8 矩阵加速器
-  
+
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="npu.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    硬件与数据流
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    硬件与数据流
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="kernel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    分块与软件调度
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    片上分块与双缓冲
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="perf.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    性能评测与优化
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    矩阵乘法实板性能
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    周期分解与 Roofline
-  
 
-    
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+
+
+
+
+
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+
+
+
+  <span class="md-ellipsis">
+
+
+    四阶段对比与周期分解
+
+
+
   </span>
-  
-  
+
+
 
           <span class="md-nav__icon md-icon"></span>
         </label>
-      
-      <a href="analysis.html" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    周期分解与 Roofline
-  
 
-    
+      <a href="analysis.html" class="md-nav__link md-nav__link--active">
+
+
+
+  <span class="md-ellipsis">
+
+
+    四阶段对比与周期分解
+
+
+
   </span>
-  
-  
+
+
 
       </a>
-      
-        
+
+
 
 <nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-    
-  
-  
+
+
+
+
+
+
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
+
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        先看一次命令的真实节奏
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#323-51068" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        32³ 的 51,068 拍花在哪里
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="32³ 的 51,068 拍花在哪里">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        从计数器检验优化解释
-      
+
+        六组有代表性的形状
+
     </span>
   </a>
-  
+
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
+
         <li class="md-nav__item">
-  <a href="#roofline_1" class="md-nav__link">
+  <a href="#12864512" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Roofline · 用实际搬运量定上界
-      
+
+        128×64×512 的访存量与重叠
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        下一步实验
-      
+
+        两条队列怎样并行
+
     </span>
   </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
 
-              
-            
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        同一时钟下观察各模块
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        进一步提速的限制
+
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+
+    </li>
+
+
+
+
           </ul>
         </nav>
-      
+
     </li>
-  
 
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    答辩与复现
-  
 
-    
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+
+
+
+  <span class="md-ellipsis">
+
+
+    答辩与复现
+
+
+
   </span>
-  
-  
+
+
 
             <span class="md-nav__icon md-icon"></span>
           </label>
-        
+
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
-            
-  
+
+
     答辩与复现
-  
+
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="questions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    思考题
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    思考题
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
-              
-                
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="defense.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    现场演示与分工
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    验证范围与复现
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-              
-            
+
+
+
           </ul>
         </nav>
-      
-    </li>
-  
 
-    
+    </li>
+
+
+
   </ul>
 </nav>
                   </div>
                 </div>
               </div>
-            
-            
-              
+
+
+
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
-                    
+
 
 <nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-    
-  
-  
+
+
+
+
+
+
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
+
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        先看一次命令的真实节奏
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#323-51068" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        32³ 的 51,068 拍花在哪里
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="32³ 的 51,068 拍花在哪里">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        从计数器检验优化解释
-      
+
+        六组有代表性的形状
+
     </span>
   </a>
-  
+
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
+
         <li class="md-nav__item">
-  <a href="#roofline_1" class="md-nav__link">
+  <a href="#12864512" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Roofline · 用实际搬运量定上界
-      
+
+        128×64×512 的访存量与重叠
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        下一步实验
-      
+
+        两条队列怎样并行
+
     </span>
   </a>
-  
+
 </li>
-      
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        同一时钟下观察各模块
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        进一步提速的限制
+
+    </span>
+  </a>
+
+</li>
+
     </ul>
-  
+
 </nav>
                   </div>
                 </div>
               </div>
-            
-          
-          
+
+
+
             <div class="md-content" data-md-component="content">
-              
+
               <article class="md-content__inner md-typeset">
-                
-                  
 
 
 
-<h1 id="roofline">周期分解与 Roofline<a class="headerlink" href="#roofline" title="Permanent link">&para;</a></h1>
-<h2 id="_1">先看一次命令的真实节奏<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p><a href="fig/gantt.svg"><img alt="第 12 号窗口的逐拍甘特图" src="fig/gantt.svg" /></a></p>
-<p><a href="data/gantt.csv">原始活动位图</a> 中窗口从 0 编号。12 是 4³ overlap 的第三次运行。上图截取偏移 500～1199，活动可重叠。第 648～651 拍读 L0B，第 649～652 拍注入 B，首次 A 写在第 687 拍。本例中 CPU 发起 A 写时，权重已装完。第 793～804 拍 TMUL 非空闲，前四拍读 A，801～804 拍写 C。之后 CPU 再分 lane 读回。</p>
-<p>这个窗口说明调整代码顺序只提供重叠机会。没有同时拉高的信号，就不能把缩短的时间全部解释成并行搬运。</p>
-<h2 id="323-51068">32³ 的 51,068 拍花在哪里<a class="headerlink" href="#323-51068" title="Permanent link">&para;</a></h2>
-<p>取 <a href="data/profile.csv">profile.csv</a> 第 72 号窗口，即 32³ overlap 第三次。仿真器按下表顺序每拍只归一类。若 MMIO 与计算同时发生，优先计入 MMIO。</p>
+
+
+<h1 id="_1">双缓冲节省了多少周期<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>四个阶段固定 40 MHz、8×8 阵列和预生成测试向量。选择同一个 M×N×K，比较每一步的时间和搬运量。每个点取五轮中的后三轮，编号和单轮周期可在<a href="measurements/rtl-stages.csv">原始对照数据</a>中查到。</p>
+<div class="lab" id="comparison">下表列出具有代表性的六种形状。</div>
+
+<h2 id="_2">六组有代表性的形状<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>互斥分类</th>
-<th style="text-align: right;">周期</th>
-<th style="text-align: right;">占比</th>
+<th>M×N×K</th>
+<th style="text-align: right;">初始版本</th>
+<th style="text-align: right;">扩大 L0</th>
+<th style="text-align: right;">顺序队列</th>
+<th style="text-align: right;">双缓冲</th>
+<th style="text-align: right;">加速比</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>MMIO 搬运 A/B/C</td>
-<td style="text-align: right;">7,680</td>
-<td style="text-align: right;">15.04%</td>
+<td>32×32×32</td>
+<td style="text-align: right;">9,630</td>
+<td style="text-align: right;">9,804</td>
+<td style="text-align: right;">7,702</td>
+<td style="text-align: right;">7,239</td>
+<td style="text-align: right;">1.33×</td>
 </tr>
 <tr>
-<td>MMIO 命令与状态</td>
-<td style="text-align: right;">1,199</td>
-<td style="text-align: right;">2.35%</td>
+<td>64×64×64</td>
+<td style="text-align: right;">39,313</td>
+<td style="text-align: right;">36,224</td>
+<td style="text-align: right;">30,314</td>
+<td style="text-align: right;">25,485</td>
+<td style="text-align: right;">1.54×</td>
 </tr>
 <tr>
-<td>装权重或乘法，且无 MMIO</td>
-<td style="text-align: right;">2,257</td>
-<td style="text-align: right;">4.42%</td>
+<td>128×64×128</td>
+<td style="text-align: right;">117,902</td>
+<td style="text-align: right;">85,405</td>
+<td style="text-align: right;">74,098</td>
+<td style="text-align: right;">56,842</td>
+<td style="text-align: right;">2.07×</td>
 </tr>
 <tr>
-<td>SRAM 取指总线</td>
-<td style="text-align: right;">4,202</td>
-<td style="text-align: right;">8.23%</td>
+<td>128×64×256</td>
+<td style="text-align: right;">197,653</td>
+<td style="text-align: right;">134,445</td>
+<td style="text-align: right;">112,514</td>
+<td style="text-align: right;">76,698</td>
+<td style="text-align: right;">2.58×</td>
 </tr>
 <tr>
-<td>SRAM 数据总线</td>
-<td style="text-align: right;">11,467</td>
-<td style="text-align: right;">22.45%</td>
+<td>128×64×512</td>
+<td style="text-align: right;">357,141</td>
+<td style="text-align: right;">232,525</td>
+<td style="text-align: right;">189,346</td>
+<td style="text-align: right;"><strong>116,410</strong></td>
+<td style="text-align: right;"><strong>3.07×</strong></td>
 </tr>
 <tr>
-<td>其他 CPU 执行、等待与控制</td>
-<td style="text-align: right;">24,263</td>
-<td style="text-align: right;">47.51%</td>
+<td>128×128×128</td>
+<td style="text-align: right;">234,264</td>
+<td style="text-align: right;">170,098</td>
+<td style="text-align: right;">147,416</td>
+<td style="text-align: right;">112,929</td>
+<td style="text-align: right;">2.07×</td>
 </tr>
 </tbody>
 </table>
-<p>最后一项是剩余周期，包含软件寻址、循环、仲裁空隙和流水线等待，不能直接解释为纯算术耗时。另看非互斥活动，权重注入 256 拍，TMUL 非空闲 2,560 拍，L0A 读 2,048 拍、L0B 读 256 拍、L0C 读 2,816 拍、写 2,048 拍。L0C 读含 1,792 次累加旧行和 1,024 次 CPU 读回。这些活动与上表重叠。</p>
-<h3 id="_2">从计数器检验优化解释<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<p>32³ 的 tall 与 overlap 同样执行 64 次乘法，TMUL 均占 2,560 拍，数据总线均为 11,467 拍。总计减少 4,421 拍，其中取指总线从 7,621 下降到 4,202，控制访问少 219 拍，独占计算少 111 拍，其余少 672 拍。两种代码的命令写法和指令布局也不同，无法仅凭这组实验隔离重叠本身的贡献。</p>
-<h2 id="roofline_1">Roofline · 用实际搬运量定上界<a class="headerlink" href="#roofline_1" title="Permanent link">&para;</a></h2>
-<p><a href="fig/roof.svg"><img alt="按 SRAM 有效数据量估算的 Roofline" src="fig/roof.svg" /></a></p>
-<p>以 CPU 和 SRAM 之间的矩阵有效载荷为边界，忽略代码、栈和总线空拍。对 H=M≤64 的 overlap，每组四列重读一次 A，B 只读一遍，C 写回一次。总字节数为 <strong>Q = MK × N/4 + KN + 4MN</strong>。运算强度 I = 2MNK / Q。若 M 超过 64，B 项还需乘 ⌈M/64⌉。</p>
-<p>单主总线理想连续读每 4 拍 4 B，以 20 MHz 得到乐观上界 20 MB/s。写事务更慢，实际还与取指、外设争用。模型为 P ≤ min(640, 20I) MOPS。折点为 32 op/B，位于图示范围右侧。斜线是协议上界，未用实测算力反推带宽。</p>
-<p>32³ 时 A、B、C 分别搬运 8192、1024、4096 B，I≈4.923 op/B，带宽上界约 98.46 MOPS。实际 25.67 MOPS 低于该值。单看阵列，65,536 / 32 = 2,048 个满载周期，约为 TMUL 忙周期的 80%。多数端到端时间用在阵列之外。</p>
-<h2 id="_3">下一步实验<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>先把命令写法固定，只改变等待位置，按同一计时口径对照。再尝试减少取指冲突和逐字 MMIO，记录每块控制访问与数据访问次数。如果引入 DMA，需要同时处理地址范围、完成同步与 SRAM 写记录的一致性。现有数据不足以声称这些改动已产生收益。</p>
+<p><a href="fig/npu-cost.svg"><img alt="128×64×512 的活动周期。各色区间互斥，灰色也包含装权、软件配置等非 TMUL 活动。" src="fig/npu-cost.svg" /></a></p>
+<p><span class="caption">128×64×512 的活动周期。各色区间互斥，灰色也包含装权、软件配置等非 TMUL 活动。</span></p>
+<h2 id="12864512">128×64×512 的访存量与重叠<a class="headerlink" href="#12864512" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th style="text-align: right;">DMA 读 / 写（字）</th>
+<th style="text-align: right;">实际 MOPS</th>
+<th style="text-align: right;">峰值利用率</th>
+<th style="text-align: right;">重叠周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始 <code>1e29994</code></td>
+<td style="text-align: right;">49,152 / 8,192</td>
+<td style="text-align: right;">939.529</td>
+<td style="text-align: right;">18.35%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>扩容 <code>f640ed4</code></td>
+<td style="text-align: right;">24,576 / 8,192</td>
+<td style="text-align: right;">1,443.046</td>
+<td style="text-align: right;">28.18%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>队列 <code>f3168b2</code></td>
+<td style="text-align: right;">24,576 / 8,192</td>
+<td style="text-align: right;">1,772.123</td>
+<td style="text-align: right;">34.61%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>双缓冲 <code>1e6a8af</code></td>
+<td style="text-align: right;">24,576 / 8,192</td>
+<td style="text-align: right;">2,882.436</td>
+<td style="text-align: right;">56.30%</td>
+<td style="text-align: right;">67,602</td>
+</tr>
+</tbody>
+</table>
+<p>固定 M=128、N=64，K 从 128 增至 512，计算量增至四倍，写回量仍为 8,192 字，最终利用率从 28.82% 经 42.72% 升至 56.30%。若改为 128×128×128，输出分为两块，每块都要重读 A，利用率回到 29.02%。</p>
+<p>矩阵规模本身会改变利用率。在 32³ 上，同一套程序的利用率从 5.32% 升至 7.07%。大矩阵另有更高的计算访存比。CPU 随机初始化的补测与本表最终值相差 37 拍，两个程序的初始化和指令布局不同，分阶段加速比均由本表内部计算。</p>
+<h2 id="_3">两条队列怎样并行<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>两组 RTL 记录都从各自的计时起点开始。把游标放在第 2,050 拍，两版阵列都在计算。此时顺序队列的 DMA 空闲，双缓冲版的 DMA 已经在装下一块。</p>
+<div class="lab" id="timeline">前 6,000 拍的活动见下方完整时间线。</div>
+
+<p><a href="fig/npu-06-gantt.svg"><img alt="128×64×512 的 RTL 活动区间。上图比较完整算子，下图放大初始几轮。" src="fig/npu-06-gantt.svg" /></a></p>
+<p><span class="caption">128×64×512 的 RTL 活动区间。上图比较完整算子，下图放大初始几轮。</span></p>
+<p>在上图的预生成输入实验中，每轮搬入 384 字，理想读成本为 384×3=1,152 拍。八组 TMUL 各为 144 拍，加上装权和切换约需 1,240 拍。相邻输入批次的启动间隔由 2,401 拍缩短到 1,241 拍，接近两条路径中较长的一条。73,728 个 TMUL 忙周期中有 67,602 拍与 DMA 重叠，重叠率为 91.69%。</p>
+<p><a href="measurements/rtl-single.csv">顺序队列活动区间</a> · <a href="measurements/rtl-dual.csv">双缓冲活动区间</a>。区间包含起始拍，排除结束拍。两个文件均来自 RTL 仿真。</p>
+<h2 id="_4">同一时钟下观察各模块<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>下表取目标 CPU 生成输入的整机 RTL 第三轮，分母统一为 116,447 拍。每行独立判断相应信号是否有效，跨行可以重叠。MMIO 计数包含从请求到应答的整个等待区间。</p>
+<table>
+<thead>
+<tr>
+<th>观察量</th>
+<th style="text-align: right;">拍数</th>
+<th style="text-align: right;">占比</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阵列乘加 / 装权</td>
+<td style="text-align: right;">73,728 / 4,096</td>
+<td style="text-align: right;">63.31% / 3.52%</td>
+<td>乘加含流水填充与排空</td>
+</tr>
+<tr>
+<td>任一 L0 读写</td>
+<td style="text-align: right;">78,848</td>
+<td style="text-align: right;">67.71%</td>
+<td>对四路读写使能取并集</td>
+</tr>
+<tr>
+<td>DMA 忙 / 总线请求</td>
+<td style="text-align: right;">109,227 / 107,179</td>
+<td style="text-align: right;">93.80% / 92.04%</td>
+<td>包含输入和输出</td>
+</tr>
+<tr>
+<td>CPU 访问控制寄存器</td>
+<td style="text-align: right;">100,284</td>
+<td style="text-align: right;">86.12%</td>
+<td>队满反压及 WAIT 占主要部分</td>
+</tr>
+<tr>
+<td>CPU 的 MEM 等待</td>
+<td style="text-align: right;">101,267</td>
+<td style="text-align: right;">86.96%</td>
+<td>包含外设及其他访存等待</td>
+</tr>
+</tbody>
+</table>
+<p>100,284 拍控制访问中，有 100,035 拍同时发生 DMA 或 TMUL。把 CPU 等待全部消除也无法直接省下这么多时间。真正暴露在末尾的是串行写回。每行先用两拍读取并锁存 L0C，再写八个 32 位字，共 <strong>1,024×(2+8×4)=34,816 拍</strong>，约占总时间的 29.9%。这也是重叠率很高而端到端利用率仍为 56.28% 的主要原因。</p>
+<p><a href="measurements/rtl-course.csv">补测五轮计数器记录</a> · <a href="perf.html">实板计时与验证</a></p>
+<h2 id="_5">进一步提速的限制<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>NPU 的关键改进是让每份数据参与更多次计算，再把搬运与计算重叠起来。小矩阵没有足够的后续输入可预取。4³、8³ 加入双缓冲后分别比顺序队列多 159、163 拍。若要进一步优化，我们会先做一个固定 128×64×512 的写回实验，在写当前行时预读下一行，检查能否隐藏每行两拍的准备成本。即使全部隐藏也只节省约 2,048 拍，进一步突破还需要提高实际写带宽或让不同输出块交叠。</p><script id="samples" type="application/json">{"shapes":{"4 × 4 × 4":[{"cycles_avg":1290.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0775},{"cycles_avg":1611.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0621},{"cycles_avg":1099.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.091},{"cycles_avg":1258.0,"read_words":8.0,"dma_tmul_overlap":0.0,"util_percent":0.0795}],"8 × 8 × 8":[{"cycles_avg":1559.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.5131},{"cycles_avg":1874.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.427},{"cycles_avg":1332.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.6008},{"cycles_avg":1495.0,"read_words":32.0,"dma_tmul_overlap":0.0,"util_percent":0.5351}],"16 × 16 × 16":[{"cycles_avg":3489.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":1.8343},{"cycles_avg":3511.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":1.8228},{"cycles_avg":2570.0,"read_words":128.0,"dma_tmul_overlap":0.0,"util_percent":2.4903},{"cycles_avg":2600.0,"read_words":128.0,"dma_tmul_overlap":63.0,"util_percent":2.4612}],"24 × 24 × 24":[{"cycles_avg":6043.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":3.5744},{"cycles_avg":6098.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":3.5421},{"cycles_avg":4651.0,"read_words":288.0,"dma_tmul_overlap":0.0,"util_percent":4.6438},{"cycles_avg":4562.0,"read_words":288.0,"dma_tmul_overlap":239.0,"util_percent":4.7348}],"32 × 32 × 32":[{"cycles_avg":9630.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":5.3167},{"cycles_avg":9804.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":5.2224},{"cycles_avg":7702.0,"read_words":512.0,"dma_tmul_overlap":0.0,"util_percent":6.6476},{"cycles_avg":7239.0,"read_words":512.0,"dma_tmul_overlap":573.0,"util_percent":7.0728}],"64 × 64 × 64":[{"cycles_avg":39313.0,"read_words":3072.0,"dma_tmul_overlap":0.0,"util_percent":10.4189},{"cycles_avg":36224.0,"read_words":2048.0,"dma_tmul_overlap":0.0,"util_percent":11.3074},{"cycles_avg":30314.0,"read_words":2048.0,"dma_tmul_overlap":0.0,"util_percent":13.5119},{"cycles_avg":25485.0,"read_words":2048.0,"dma_tmul_overlap":4434.0,"util_percent":16.0722}],"128 × 64 × 128":[{"cycles_avg":117902.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":13.8963},{"cycles_avg":85405.0,"read_words":6144.0,"dma_tmul_overlap":0.0,"util_percent":19.1839},{"cycles_avg":74098.0,"read_words":6144.0,"dma_tmul_overlap":0.0,"util_percent":22.1113},{"cycles_avg":56842.0,"read_words":6144.0,"dma_tmul_overlap":16146.0,"util_percent":28.8238}],"128 × 64 × 256":[{"cycles_avg":197653.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":16.5785},{"cycles_avg":134445.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":24.3728},{"cycles_avg":112514.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":29.1235},{"cycles_avg":76698.0,"read_words":12288.0,"dma_tmul_overlap":33298.0,"util_percent":42.7234}],"128 × 64 × 512":[{"cycles_avg":357141.0,"read_words":49152.0,"dma_tmul_overlap":0.0,"util_percent":18.3502},{"cycles_avg":232525.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":28.1845},{"cycles_avg":189346.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":34.6118},{"cycles_avg":116410.0,"read_words":24576.0,"dma_tmul_overlap":67602.0,"util_percent":56.2976}],"128 × 128 × 128":[{"cycles_avg":234264.0,"read_words":24576.0,"dma_tmul_overlap":0.0,"util_percent":13.9876},{"cycles_avg":170098.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":19.2642},{"cycles_avg":147416.0,"read_words":12288.0,"dma_tmul_overlap":0.0,"util_percent":22.2283},{"cycles_avg":112929.0,"read_words":12288.0,"dma_tmul_overlap":32292.0,"util_percent":29.0165}],"1 × 12 × 4":[{"cycles_avg":1806.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0415},{"cycles_avg":1747.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0429},{"cycles_avg":1133.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0662},{"cycles_avg":1286.0,"read_words":13.0,"dma_tmul_overlap":0.0,"util_percent":0.0583}],"67 × 20 × 12":[{"cycles_avg":10903.0,"read_words":321.0,"dma_tmul_overlap":0.0,"util_percent":2.3044},{"cycles_avg":9145.0,"read_words":261.0,"dma_tmul_overlap":0.0,"util_percent":2.7474},{"cycles_avg":7973.0,"read_words":261.0,"dma_tmul_overlap":0.0,"util_percent":3.1513},{"cycles_avg":7924.0,"read_words":261.0,"dma_tmul_overlap":247.0,"util_percent":3.1707}],"133 × 68 × 20":[{"cycles_avg":64893.0,"read_words":2965.0,"dma_tmul_overlap":0.0,"util_percent":4.3552},{"cycles_avg":58842.0,"read_words":2010.0,"dma_tmul_overlap":0.0,"util_percent":4.8031},{"cycles_avg":51051.0,"read_words":2010.0,"dma_tmul_overlap":0.0,"util_percent":5.5361},{"cycles_avg":49647.0,"read_words":2010.0,"dma_tmul_overlap":2199.0,"util_percent":5.6927}]},"single":[[540,1390,"LOAD"],[1391,1439,"LOAD"],[1440,1488,"LOAD"],[1489,1537,"LOAD"],[1538,1586,"LOAD"],[1587,1635,"LOAD"],[1636,1684,"LOAD"],[1685,1733,"LOAD"],[1734,1791,"LOAD"],[3032,3800,"LOAD"],[3801,3849,"LOAD"],[3850,3898,"LOAD"],[3899,3947,"LOAD"],[3948,3996,"LOAD"],[3997,4045,"LOAD"],[4046,4094,"LOAD"],[4095,4143,"LOAD"],[4144,4192,"LOAD"],[5433,6201,"LOAD"],[1793,1801,"b_ld_en"],[1802,1946,"TMUL"],[1948,1956,"b_ld_en"],[1957,2101,"TMUL"],[2103,2111,"b_ld_en"],[2112,2256,"TMUL"],[2258,2266,"b_ld_en"],[2267,2411,"TMUL"],[2413,2421,"b_ld_en"],[2422,2566,"TMUL"],[2568,2576,"b_ld_en"],[2577,2721,"TMUL"],[2723,2731,"b_ld_en"],[2732,2876,"TMUL"],[2878,2886,"b_ld_en"],[2887,3031,"TMUL"],[4194,4202,"b_ld_en"],[4203,4347,"TMUL"],[4349,4357,"b_ld_en"],[4358,4502,"TMUL"],[4504,4512,"b_ld_en"],[4513,4657,"TMUL"],[4659,4667,"b_ld_en"],[4668,4812,"TMUL"],[4814,4822,"b_ld_en"],[4823,4967,"TMUL"],[4969,4977,"b_ld_en"],[4978,5122,"TMUL"],[5124,5132,"b_ld_en"],[5133,5277,"TMUL"],[5279,5287,"b_ld_en"],[5288,5432,"TMUL"]],"dual":[[655,1514,"LOAD"],[1515,1563,"LOAD"],[1564,1645,"LOAD"],[1646,1708,"LOAD"],[1709,1757,"LOAD"],[1758,1812,"LOAD"],[1813,1875,"LOAD"],[1876,1931,"LOAD"],[1932,1980,"LOAD"],[1982,2750,"LOAD"],[2751,2799,"LOAD"],[2800,2848,"LOAD"],[2849,2897,"LOAD"],[2898,2946,"LOAD"],[2947,2999,"LOAD"],[3000,3051,"LOAD"],[3052,3100,"LOAD"],[3101,3149,"LOAD"],[3223,3991,"LOAD"],[3992,4040,"LOAD"],[4041,4089,"LOAD"],[4090,4138,"LOAD"],[4139,4187,"LOAD"],[4188,4240,"LOAD"],[4241,4292,"LOAD"],[4293,4341,"LOAD"],[4342,4390,"LOAD"],[4464,5232,"LOAD"],[5233,5281,"LOAD"],[5282,5330,"LOAD"],[5331,5379,"LOAD"],[5380,5428,"LOAD"],[5429,5481,"LOAD"],[5482,5533,"LOAD"],[5534,5582,"LOAD"],[5583,5631,"LOAD"],[5705,6473,"LOAD"],[1983,1991,"b_ld_en"],[1992,2136,"TMUL"],[2138,2146,"b_ld_en"],[2147,2291,"TMUL"],[2293,2301,"b_ld_en"],[2302,2446,"TMUL"],[2448,2456,"b_ld_en"],[2457,2601,"TMUL"],[2603,2611,"b_ld_en"],[2612,2756,"TMUL"],[2758,2766,"b_ld_en"],[2767,2911,"TMUL"],[2913,2921,"b_ld_en"],[2922,3066,"TMUL"],[3068,3076,"b_ld_en"],[3077,3221,"TMUL"],[3224,3232,"b_ld_en"],[3233,3377,"TMUL"],[3379,3387,"b_ld_en"],[3388,3532,"TMUL"],[3534,3542,"b_ld_en"],[3543,3687,"TMUL"],[3689,3697,"b_ld_en"],[3698,3842,"TMUL"],[3844,3852,"b_ld_en"],[3853,3997,"TMUL"],[3999,4007,"b_ld_en"],[4008,4152,"TMUL"],[4154,4162,"b_ld_en"],[4163,4307,"TMUL"],[4309,4317,"b_ld_en"],[4318,4462,"TMUL"],[4465,4473,"b_ld_en"],[4474,4618,"TMUL"],[4620,4628,"b_ld_en"],[4629,4773,"TMUL"],[4775,4783,"b_ld_en"],[4784,4928,"TMUL"],[4930,4938,"b_ld_en"],[4939,5083,"TMUL"],[5085,5093,"b_ld_en"],[5094,5238,"TMUL"],[5240,5248,"b_ld_en"],[5249,5393,"TMUL"],[5395,5403,"b_ld_en"],[5404,5548,"TMUL"],[5550,5558,"b_ld_en"],[5559,5703,"TMUL"],[5706,5714,"b_ld_en"],[5715,5859,"TMUL"],[5861,5869,"b_ld_en"],[5870,6014,"TMUL"]]}</script>
 
 
 
@@ -1162,32 +1293,32 @@
 
 
 
-                
+
               </article>
             </div>
-          
-          
+
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
-        
+
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
+
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
   回到页面顶部
 </button>
-        
+
       </main>
-      
+
         <footer class="md-footer">
-  
-    
-      
+
+
+
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
-        
-          
-          <a href="perf.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 性能评测与优化">
+
+
+          <a href="perf.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 矩阵乘法实板性能">
             <div class="md-footer__button md-icon">
-              
+
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
             </div>
             <div class="md-footer__title">
@@ -1195,13 +1326,13 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                性能评测与优化
+                矩阵乘法实板性能
               </div>
             </div>
           </a>
-        
-        
-          
+
+
+
           <a href="questions.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 思考题">
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -1212,39 +1343,43 @@
               </div>
             </div>
             <div class="md-footer__button md-icon">
-              
+
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
             </div>
           </a>
-        
+
       </nav>
-    
-  
+
+
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-  
+
+
 </div>
-      
+
     </div>
   </div>
 </footer>
-      
+
     </div>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    
-    
-    
-      
-      
+
+
+
+
+
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "navigation.footer", "navigation.sections", "toc.follow", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
-    
-    
+
+
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-    
+
+        <script src="flow.js"></script>
+
+        <script src="experiments.js"></script>
+
+
   </body>
 </html>
