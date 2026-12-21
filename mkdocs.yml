@@ -59,6 +59,11 @@ nav:
       - 片上分块与双缓冲: kernel.md
       - 矩阵乘法实板性能: perf.md
       - 四阶段对比与周期分解: analysis.md
+  - 调试与验证:
+      - 遇到的问题及解决方法: debug.md
+      - Vivado 仿真波形: xsim.md
+      - 197 号板实测记录: board-results.md
   - 附录:
       - 思考题: questions.md
       - 验证范围与复现: defense.md
+      - 小组分工与实验心得: group.md

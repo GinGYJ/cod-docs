@@ -79,3 +79,5 @@ SBSET 的位序号取 rs2 低五位。CTZ 对零返回 32，PCNT 统计置位数
 | `0xFCC–0xFCF` | 相关气泡、取指等待、访存等待、总线占用 |
 
 非法写入测试通过，加入计数器前后五个专项窗口周期保持一致。等待事件可重叠。[计数器 RTL 波形](fig/counter.svg) · [七个窗口的事件数据](measurements/rtl-events.csv)
+
+[Vivado 仿真波形 · 乘法、位操作和计数器](xsim.md#mul)

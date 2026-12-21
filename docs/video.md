@@ -47,3 +47,5 @@ CPU 以字节地址 `0x30000000 + 200y + x` 写逻辑像素。颜色从高到低
 两次抓取的 JPEG 文件逐字节相同。合并写缩短了 CPU 生成一帧图案的时间，独立扫描端的刷新率仍由 50 MHz 像素时钟和行场总长度决定。
 
 [视频逐格核对](measurements/board-video.csv) · [填屏与 CPU 计时](measurements/board-probes.csv)
+
+[Vivado 仿真波形 · 显存字节使能与读回](xsim.md#vga)

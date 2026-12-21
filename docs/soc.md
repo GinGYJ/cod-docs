@@ -39,3 +39,5 @@
 单步时，LED 显示 PC[17:2]，数码管显示 PC[7:0]。BTN6 负责复位。连续运行时，LED 与数码管显示软件写入的值。
 
 [下载 GPIO 实板记录](measurements/board-gpio.csv) · [查看按键如何改变矩阵](video.md)
+
+[Vivado 仿真波形 · 按键中断及挂起位清除](xsim.md#gpio)

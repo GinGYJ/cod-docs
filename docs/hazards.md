@@ -29,3 +29,5 @@
 | 正常执行 | 接收下一条 | 推进 | 推进 |
 
 这里的清空是将有效位置零。波形中即使仍能看到上一条的 PC，也要先看有效位。可下载[波形采样](measurements/rtl-wave.csv)和[信号对照](measurements/rtl-signals.csv)，筛选程序名 `dep`。
+
+[Vivado 仿真波形 · LW、ADDI 及两路前递](xsim.md#dep)

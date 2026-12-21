@@ -44,3 +44,5 @@
 命令写入得到应答时，硬件只保证参数已经入队。驱动在 [WAIT 返回](kernel.md)后才读 C。测试先让 CPU 把参考结果的按位取反值写进输出区，使 DCache 中有意保留旧值。DMA 写回后再逐项读出，可以同时发现结果漏写和失效遗漏。
 
 [ICache 开关对照数据](measurements/rtl-fetch.csv) · [总线与 SRAM 仲裁](soc.md)
+
+[Vivado 仿真波形 · BHT、BTB 和 DCache](xsim.md#branch)
