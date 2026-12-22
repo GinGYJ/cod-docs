@@ -1121,10 +1121,38 @@
     </span>
   </a>
 
+    <nav class="md-nav" aria-label="小组分工">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        高雅菁、荆美甜
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        李若宇
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
 
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
         实验心得
@@ -1185,10 +1213,38 @@
     </span>
   </a>
 
+    <nav class="md-nav" aria-label="小组分工">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        高雅菁、荆美甜
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        李若宇
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
 
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
         实验心得
@@ -1220,30 +1276,97 @@
 <table>
 <thead>
 <tr>
-<th>姓名</th>
-<th>学号</th>
-<th>负责的设计、实现与验证工作</th>
+<th>组员</th>
+<th>负责内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>　</td>
-<td>　</td>
-<td>　</td>
+<td>高雅菁、荆美甜</td>
+<td>共同完成 CPU 的设计、实现与验证，负责 NPU 软件和总线接入</td>
 </tr>
 <tr>
-<td>　</td>
-<td>　</td>
-<td>　</td>
-</tr>
-<tr>
-<td>　</td>
-<td>　</td>
-<td>　</td>
+<td>李若宇</td>
+<td>负责 NPU 优化，包括片上存储、数据搬运和计算调度</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_3">实验心得<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="_3">高雅菁、荆美甜<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>具体工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cpu.html">五级流水线</a></td>
+<td>实现取指、译码、执行、访存、写回五个阶段，设计级间寄存器，完成寄存器堆、ALU 和访存通路的连接。</td>
+</tr>
+<tr>
+<td><a href="hazards.html">流水线控制</a></td>
+<td>实现 MEM 和 WB 到 EX 的两路前递、WB 到 ID 的写回旁路，处理 load-use 和 CSR 相关、访存等待、分支误判及异常引起的暂停和清空。</td>
+</tr>
+<tr>
+<td><a href="cpu.html">指令扩展与性能计数</a></td>
+<td>实现 Zmmul 的四条乘法指令、SBSET、CTZ、PCNT 及 16 项性能计数器。</td>
+</tr>
+<tr>
+<td><a href="memory.html">动态分支预测</a></td>
+<td>用 128 项两位饱和计数器预测条件分支方向，用 64 项 BTB 预测 JALR 目标，在 EX 阶段校验并更新预测结果。</td>
+</tr>
+<tr>
+<td><a href="memory.html">指令与数据缓存</a></td>
+<td>实现 512 B ICache 和 1 KiB 写穿 DCache，处理读缺失填充、部分写失效、FENCE.I 及 DMA 写回后的一致性问题。</td>
+</tr>
+<tr>
+<td><a href="privilege.html">异常、中断与虚拟内存</a></td>
+<td>实现 M/U 态切换、CSR 访问、异常及中断处理、MRET、Sv32 两级页表遍历和各 16 项的 ITLB、DTLB。</td>
+</tr>
+<tr>
+<td><a href="soc.html">总线与访存</a></td>
+<td>完成 Wishbone 地址译码、SRAM 和串口接入，处理取指、数据访存以及 NPU 的 DMA 请求对 SRAM 的竞争。</td>
+</tr>
+<tr>
+<td><a href="tests.html">CPU 验证</a></td>
+<td>编写数据相关、分支、缓存、分页及乘法等专项测试，运行三版监控程序，核对仿真波形和上板周期数。</td>
+</tr>
+<tr>
+<td><a href="kernel.html">NPU 软件与接口</a></td>
+<td>实现 NPU 寄存器的内存映射和读写接口，编写矩阵分块、DMA 搬运、装权、乘加、同步及结果校验程序。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">李若宇<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>具体工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="npu.html">阵列与片上存储</a></td>
+<td>调整计算阵列参数，扩充 L0A、L0B 和 L0C，使 128×64 输出块的部分和可以留在片上累加。</td>
+</tr>
+<tr>
+<td><a href="kernel.html">数据搬运与调度</a></td>
+<td>实现二维 DMA、输入尾块补零及命令队列。将搬运与计算拆为两条队列，配合两组输入缓冲和同步标记，在计算当前块时预取下一块。</td>
+</tr>
+<tr>
+<td><a href="analysis.html">性能分析</a></td>
+<td>比较扩容、顺序队列和双缓冲各阶段的周期数及访存量，统计 DMA 与乘加的重叠时间，分析结果写回所占的开销。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">实验心得<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>这次实验中，我们体会最深的是，接口设计和模块封装对后续扩展的影响很大。刚开始把五级流水线接起来时，我们最关心的是每一级需要传哪些信号。接入 SRAM 和外设后才发现，两个模块即使把信号都接对了，也可能对同一拍发生的事情有不同的理解。</p>
+<p>例如，访存没有收到应答时，EX 和 MEM 都要暂停，但 WB 还会完成一次写回。如果把“暂停”简单地理解成所有寄存器保持不变，等流水线恢复时，原来可以从 WB 前递的值已经取不到了。最后我们在 ID/EX 暂停期间保留命中的写回值。这件事让我们意识到，约定接口时，除了信号的方向和位宽，还得说清楚数据在哪一拍有效、谁负责保存、什么时候可以撤掉。</p>
+<p>封装带来的好处在增加 DCache 时尤其明显。ICache 和 DCache 都是直接映射、每行一个字，我们把索引、标签比较、填充和失效写在同一个 <code>rv_word_cache</code> 模块里。两边实例化时分别指定 128 行和 256 行，写穿、部分写以及 DMA 写回时如何处理，则由外层的 <code>rv_core</code> 决定。这样，增加数据缓存时可以直接复用已有的存储和查找逻辑，流水线仍然通过原来的请求和应答信号访存。</p>
+<p>NPU 也有类似的例子。软件写命令收到应答，只能说明命令已经入队。要读到 SRAM 里的新结果，还得等 <code>WAIT</code> 返回。把这两个时刻区分清楚，再把命令提交和等待分别封装成函数，驱动就可以连续提交下一块的搬运和计算命令。后来把顺序队列拆成两条队列时，主要改动集中在分块循环和同步位置，调用矩阵乘法的程序仍然只需传入矩阵地址和规模。</p>
+<p>如果重新做一次，我们会在分头写模块之前，先一起画出几种最容易出错的时序，例如应答晚一拍、队列刚好写满、暂停和写回同时发生。把这些情况直接写成测试用例，联调时就能沿着接口逐段检查，也方便以后替换模块时做回归测试。</p>
 
 
 
